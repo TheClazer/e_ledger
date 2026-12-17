@@ -23,7 +23,7 @@ Chain in the demo: AM/NS Hazira and JSW Vijayanagar (mills, HR coil) sell to Utt
 | System test across all programs | `tests/system_test.mjs` -> `results/system_test.json` | 29 of 29 pass |
 | Older single-page demo (one server, browser prover) | `app/`, `run.sh` | Works, superseded by the separate programs for the demo |
 | Report, paper, poster | `docs/` | Written; updated with the system test numbers (commit 3de358e) |
-| **Web screens for registry, firm nodes, EU checker** | `registry/public`, `node/public`, `eu-checker/public` | **Not written. Next job.** |
+| Web screens for registry, firm nodes, EU checker (React, built with esbuild; source in `ui/src`) | `registry/public`, `node/public`, `eu-checker/public` | Built, checked in the browser; demo clicks in `demo/DEMO.md` |
 
 ## 3. Run it
 
@@ -136,11 +136,11 @@ Errors: 422 = the rules refuse it (no proof can exist, `rule` names the broken r
 ## 8. Next steps, in order
 
 1. **Run the system test on your machine** (section 3). Fix anything Windows-specific in the `.sh` scripts if you are not on WSL.
-2. **Write the three screens.** Plain HTML + JS in each `public/` folder; the servers already serve `public/index.html`. Never Streamlit. Keep each screen about the system working, not a dashboard of numbers.
+2. ~~Write the three screens.~~ Done: React screens in `ui/src` (four colours: ink, paper, green, rust; detail in tabs and hover), built by `npm run ui` into each `public/` folder. The system test passes on Windows too (`results/system_test.windows.json`).
    - **Registry** (`registry/public/index.html`): live log from `/api/events` (entry number, kind, accepted or refused, reason, short hash, verify ms), counters from `/api/state`, an "online since" line. Shows that it holds only hashes.
    - **Firm node** (`node/public/index.html`): header with firm name, GSTIN and a registry online/offline pill; lots table; outbox with queued/accepted/refused; deliveries; activity feed from `events`. Buttons by role: mill (draw, raise invoice), coater (plan and order with the planner result, galvanise, declare), and a cheats panel. Poll `/api/status` every second.
    - **EU checker** (`eu-checker/public/index.html`): drop or pick a declaration file, big tick or cross, the 4 checks, cost default vs proven, and a "what you can see" box.
-3. **Rehearse the demo** with the 4 windows and time it. Add `demo/DEMO.md` with the exact clicks once the screens exist.
+3. **Rehearse the demo** with the 4 windows and time it, following `demo/DEMO.md`.
 4. **Optional hardening if time allows:** request authentication between programs (each node signs its HTTP calls with its key), TLS, a `--audit` replay run shown in the demo, a fourth firm (TMT re-roller) to show the chain is not fixed to three.
 
 ## 9. Known limits (say these if a judge asks)

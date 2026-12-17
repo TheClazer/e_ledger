@@ -13,7 +13,7 @@ Picking the project up? Read [HANDOFF.md](HANDOFF.md) first: state, how to run, 
 | Firm wallets that prove locally | `lib/wallet.mjs`, browser worker in `app/` | Built |
 | CBAM cost of a lot at proven value vs India's default | `lib/cbam.mjs` | Built |
 | Plant-level CBAM numbers on 255 CCTS gazette units | `analysis/cbam_plants.py` -> `results/cbam_plants.json` | Built |
-| Separate programs for the chain: registry server, one node per firm, e-invoice bridge, coil planner, EU checker | `registry/`, `node/`, `bridge/`, `planner/`, `eu-checker/`, `demo/` | Built, system test passes (APIs; screens not written yet) |
+| Separate programs for the chain: registry server, one node per firm, e-invoice bridge, coil planner, EU checker | `registry/`, `node/`, `bridge/`, `planner/`, `eu-checker/`, `demo/` | Built, system test passes; screens for registry, firm nodes and EU checker (`ui/src`, `demo/DEMO.md`) |
 
 ## Run
 
@@ -56,7 +56,6 @@ Node endpoints: `GET /api/status`; `POST /api/issue`, `/api/process`, `/api/sell
 System test, 17 Dec 2026 (`results/system_test.json`): 29 of 29 checks pass. Planner picks 1,000 t Hazira + 50 t JSW (solve 12.6 ms), proven GI coil 2.57 t CO2/t; CBAM about EUR 65/t against EUR 245/t at India's default (2026), about Rs 181 lakh saved on 1,000 t. E-invoice file to buyer's book about 1.5 s. Declaration proof about 0.8 s, EU check about 0.16 s. Registry killed: the coater still proves and queues, the log replays in under 1 s and the queue drains; a node killed right after the registry accepted its proof reconciles on restart without a double count. All four cheats are refused.
 
 Not done yet:
-- Web screens for the registry, firm nodes and EU checker (`registry/public`, `node/public`, `eu-checker/public`). Today the programs are driven by curl, the test, and the logs in `var/logs`.
 - The registry and nodes trust localhost: no TLS or request authentication between programs yet.
 - The IRN is computed as the IRP describes it; a live setup would take the IRN the IRP returns.
 

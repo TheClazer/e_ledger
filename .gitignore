@@ -9,3 +9,4 @@ app/public/app.js.map
 
 # runtime state of the demo chain: firm keys, books, outboxes, registry log
 var/
+*/public/app.js.map
