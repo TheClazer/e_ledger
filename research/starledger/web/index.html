@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StarLedger: green steel stars that survive a purchase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/style.css">
+<style>:root{color-scheme:light}:root[data-theme=dark]{color-scheme:light}</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">StarLedger</span>
+  <nav>
+    <a href="#chain">Live chain</a>
+    <a href="#attacks">Try to cheat</a>
+    <a href="#plants">All 255 plants</a>
+    <a href="#cbam">CBAM</a>
+    <a href="#desk">Buy certified</a>
+    <a href="#evidence">Measured</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <h1 id="h1">India's 5-star green steel is mostly steel someone else made.</h1>
+  <p class="lede">The Green Steel Taxonomy rates a tonne of finished steel by everything it carries, including the coil, scrap or iron the plant bought. The CCTS gazette, the only plant-level number India publishes, counts what happens inside the gate. Read the gazette as stars and you get 23.8 million tonnes of 5-star steel. Carry the bought-in steel across the purchase invoice and almost none of it holds.</p>
+  <figure class="strip" id="strip" aria-label="Breakdown of 23.84 million tonnes of apparent 5-star steel"></figure>
+  <p class="source">Source: CCTS draft notification G.S.R. 517(E), 26 June 2026, 255 iron and steel units, FY 2023-24 verified intensities. Supplier links from company annual reports and compliance filings. Thresholds: Ministry of Steel, Green Steel Taxonomy, December 2024.</p>
+</section>
+
+<section id="chain" class="band">
+  <div class="band-head">
+    <h2>Carry the carbon on the invoice</h2>
+    <p>A GST e-invoice already has room for a batch number and free attribute fields, and the government's invoice portal signs the whole payload. StarLedger puts each lot's embodied carbon there and checks that carbon is conserved at every mill, every sale and every coating line. Below is a real chain: AM/NS Hazira sells hot-rolled coil to Uttam Galva at Khopoli, which galvanises it for a buyer. Plant intensities are the gazette's; lot sizes are for the demo. The case is real: AM/NS's own brochure (July 2026) rates its hot-rolled 4-star and its cold-rolled and plates 3-star, all below the plant's gazette average of 2.27, so its uncertified steel has to carry more.</p>
+  </div>
+  <div class="controls">
+    <label>Hazira certifies a lot of hot-rolled coil at
+      <select id="certI">
+        <option value="none">plant average (no certificate)</option>
+        <option value="1.97" selected>1.97, like the certified coil CEEW reports</option>
+        <option value="1.6">1.60, the 5-star line</option>
+        <option value="1.2">1.20, an aggressive allocation</option>
+      </select>
+    </label>
+    <label>Khopoli's coil comes from
+      <select id="src">
+        <option value="dom" selected>Hazira, on a GST e-invoice</option>
+        <option value="impV">an import, foreign figure verified</option>
+        <option value="impD">an import, foreign figure only declared</option>
+      </select>
+    </label>
+    <label>Coating yield
+      <select id="yield">
+        <option value="1.0">1.00 t coil per t product</option>
+        <option value="1.05" selected>1.05 t coil per t product</option>
+        <option value="1.08">1.08 t coil per t product</option>
+      </select>
+    </label>
+    <button id="run" class="primary">Run the chain</button>
+  </div>
+  <div class="flow" id="flow"></div>
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+  <details class="json"><summary>The e-invoice the buyer receives</summary><pre id="invjson"></pre></details>
+</section>
+
+<section id="attacks" class="band alt">
+  <div class="band-head">
+    <h2>Try to cheat it</h2>
+    <p>Each button runs the same chain with Hazira's certified lot at 1.50 t/t, so the galvanised coil is honestly 4-star, then lets one party lie in a specific way. The buyer only holds the signed invoice and the shared record. Pick an attack and see what the buyer's check says.</p>
+  </div>
+  <div class="attack-grid" id="attackGrid"></div>
+  <div class="attack-out" id="attackOut" aria-live="polite"><p class="hint">Pick an attack.</p></div>
+</section>
+
+<section id="plants" class="band">
+  <div class="band-head">
+    <h2>Every steel unit in the gazette</h2>
+    <p>For a unit that buys its steel, the star depends on the coil it buys. The last two columns tell its buyer what intensity of input it can accept and still keep the star it is claiming.</p>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search a plant, district or state" aria-label="Search plants">
+    <select id="roleF" aria-label="Filter by type">
+      <option value="">All units</option>
+      <option value="buy">Units that buy their steel or iron</option>
+      <option value="five">Read as 5-star from the gazette</option>
+    </select>
+    <span id="count" class="count"></span>
+  </div>
+  <div class="tablewrap"><table id="tbl"><thead><tr>
+    <th>Unit</th><th>State</th><th class="n">Output, Mt</th><th class="n">Gazette, t/t</th><th>Gazette read as</th><th>What it does</th><th class="n">Input allowed for 3-star</th><th class="n">Input allowed for 5-star</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="source">The industry's own product declarations agree. JSW Steel's EPD puts its coated GA/GI coil at 2.76 t CO2e/t cradle to gate (S-P-05017), while the gazette lists JSW's coating units at 0.12 to 0.15. In Tata Steel's EPDs, making hollow sections from coil adds 0.026 of 3.06 t/t (S-P-05020) and rolling rebar adds 0.205 of 2.73 (S-P-05018): almost all of a processed product's carbon comes in with the steel it is made from.</p>
+  <p class="source">In carbon terms: read as product carbon, the six coating and cold-rolling units' gazette numbers (0.12 to 0.17 t/t) would leave 22 to 28 Mt CO2e a year out of the claims of whoever buys their 10.7 Mt of steel. Those emissions are already counted at the mills that made the coil, so they go missing from purchase claims and green procurement counts, not from India's inventory.</p>
+</section>
+
+<section id="pools" class="band alt">
+  <div class="band-head">
+    <h2>A green lot moves carbon, it does not remove it</h2>
+    <p>When an integrated mill certifies part of its output below its plant average, the rest of its steel has to carry more so the plant's verified total still adds up. StarLedger makes that carry-over visible on every ordinary lot. If a quarter of the output goes out at 1.6 t/t:</p>
+  </div>
+  <div id="shadow" class="shadow"></div>
+</section>
+
+<section id="cbam" class="band">
+  <div class="band-head">
+    <h2>The same record pays for itself at the EU border</h2>
+    <p>From 2026 the EU charges CBAM on coated steel by everything it carries, including the coil it was made from. A coater that cannot show its coil's carbon must use India's default value for it. With the coil's number carried on the purchase invoice, the same galvanised coil that fails the green star costs far less to export. And from 2028 the EU extends CBAM to 417 downstream goods and acts against "resource shuffling", sending cleaner steel to Europe while dirtier steel is sold elsewhere (provisional deal, 1 Dec 2026). The residual rule records exactly that: a green lot to an EU buyer raises the number on the rest of the mill's invoices. Per tonne of coated steel, 2026:</p>
+  </div>
+  <div id="cbamRows" class="cbam"></div>
+  <p class="source">India default values: Implementing Regulation (EU) 2025/2621, Annex I (CN 7208 and 7210: 4.28 t CO2e/t direct, plus 10% in 2026 and 20% in 2027). Certificate price EUR 75.32. CBAM counts direct emissions only; we take 90% of each gazette number as direct, which overstates a coater's own direct share, so the savings shown are a lower bound. Yield 1.05.</p>
+</section>
+
+<section id="desk" class="band alt">
+  <div class="band-head">
+    <h2>Buy certified green steel, and no tonne gets sold twice</h2>
+    <p>The government's certificate list for 2026-27 (NISST, as on 30 Nov 2026) holds <b id="regN"></b>. Each certificate covers a fixed tonnage of one product at one intensity. StarLedger loads every one as a capped pool. Place an order the way a public works buyer would: each tonne is drawn from a real certificate and invoiced, so the tonnes left on the register go down and nothing can be sold past its cap.</p>
+  </div>
+  <form id="orderF" class="order" onsubmit="return false">
+    <label>Product <select id="oFam"></select></label>
+    <label>At least <select id="oStar"><option value="5">5-star</option><option value="4">4-star</option><option value="3">3-star</option></select></label>
+    <label>Tonnes <input id="oT" type="number" min="1000" step="1000" value="250000"></label>
+    <label>Prefer suppliers in <select id="oState"></select></label>
+    <label>Most per supplier <input id="oMax" type="number" min="1000" step="1000" value="100000"></label>
+    <button id="oGo" class="primary" type="button">Place order</button>
+    <button id="oReset" type="button">Start the register again</button>
+  </form>
+  <div id="orderOut" class="order-out" aria-live="polite"><p class="hint">No order yet.</p></div>
+  <div class="desk-cols">
+    <div>
+      <h3>Register, tonnes left</h3>
+      <div class="tablewrap short"><table id="regT"><thead><tr><th>Producer</th><th>Product</th><th class="n">t/t</th><th>Star</th><th class="n">Certified, t</th><th class="n">Left, t</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div>
+      <h3>Try to sell past a certificate</h3>
+      <p>Pick the last supplier your order drew from and sell 5,000 t more than its certificate has left, as an honest-looking invoice.</p>
+      <button id="oCheat" type="button">Sell 5,000 t past the cap</button>
+      <div id="cheatOut" class="attack-out" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="inv-check">
+    <h3>Check an invoice the way the buyer would</h3>
+    <p>This is the e-invoice the first supplier on your order issued, in the GST schema. Change any number in it, the carbon value, the star or the tonnes, then check it. In deployment the buyer needs only this JSON and the few records on its own path, with proofs against a root the registry publishes; it never sees other buyers' purchases.</p>
+    <textarea id="invJ" spellcheck="false" rows="14" aria-label="E-invoice JSON" placeholder="Place an order first."></textarea>
+    <p class="hint">IRP signature on this invoice (a JWT signed RS256 with a test key made in this page; the real IRP uses NIC's key): <code id="invSig">none yet</code></p>
+    <button id="invGo" type="button">Check this invoice</button>
+    <div id="invOut" class="attack-out" aria-live="polite"></div>
+  </div>
+  <p class="source" id="regNote"></p>
+</section>
+
+<section id="accept" class="band">
+  <div class="band-head">
+    <h2>Accept a public project's deliveries against a green share</h2>
+    <p>A proposal from CII and Climate Catalyst (Feb 2026) asks public projects above Rs 1 crore to buy 26% certified green steel from FY2028; reports of the Ministry of Steel's draft split it into 20% 3-star, 5% 4-star and 1% 5-star. Neither says how the site engineer checks that share, and in December 2025 the Ministry told Parliament that no "monitoring framework or compliance mechanisms" had been prescribed (Lok Sabha Unstarred Question 1526). Here one project's batch of e-invoices arrives: real certificates, illustrative deliveries, and four common ways a share gets overstated. Counting the claims on paper and checking each invoice give different answers.</p>
+  </div>
+  <div class="order">
+    <button id="aGo" class="primary" type="button">Check this batch</button>
+    <button id="aFill" type="button" disabled>Order the shortfall from the register</button>
+    <button id="aRet" type="button">Send 400 t back on a credit note</button>
+    <button id="aReset" type="button">New batch</button>
+  </div>
+  <div id="aOut" class="order-out" aria-live="polite"><p class="hint">10 invoices are waiting for the project at a 26% green share, 3-star or better.</p></div>
+  <p class="source">Share counted by tonnes. Deliveries, GSTINs and buyers are illustrative; certificates are from the NISST list as on 30.11.2026. The 26% rule is a proposal, not a notified rule. Stress test: 150 projects, 619 honest green invoices and 389 injected overstatements of seven kinds; all 389 refused, no honest invoice refused. It cannot see ordinary steel delivered against an honest green invoice.</p>
+</section>
+
+<section id="extend" class="band alt">
+  <div class="band-head">
+    <h2>When a certificate is extended and then lapses</h2>
+    <p>Since 6 April 2026 a Green Steel Certificate can be extended until June while its holder waits for the next rating. If the next rating comes in lower, the extension "will cease to exist retrospectively" from 31 March (Ministry of Steel corrigendum, Gazette No. 101). Steel already sold and accepted in those months loses its certificate after the fact, and nothing on a paper invoice tells a buyer which deliveries those were. Here six real certificates from FY 2025-26 sell 1,000 t each to one project in April to June 2026, and then their real FY 2026-27 ratings arrive.</p>
+  </div>
+  <div class="order">
+    <button id="xRule" class="primary" type="button">Apply the FY 2026-27 ratings</button>
+    <button id="xLate" type="button">Sell more in August on the old certificate</button>
+    <button id="xReset" type="button">Start again</button>
+  </div>
+  <div id="xOut" class="order-out" aria-live="polite"></div>
+  <p class="source" id="xNote"></p>
+</section>
+
+<section id="evidence" class="band">
+  <div class="band-head"><h2>Measured</h2></div>
+  <div id="ev" class="ev"></div>
+  <div class="cem">
+    <h3>The same gap in cement</h3>
+    <p>India's cement targets list 56 grinding units making 117.9 million tonnes a year. They buy clinker and only grind it, so their listed intensity is 0.031 t CO2e per tonne on average. Even at the least clinker the cement standards allow, bought clinker adds at least 0.194, so their cement is at least 0.224, seven times the listed figure, and at least 0.50 for fly ash cement. A grinding unit is a processor in StarLedger, the same as a steel coater. We ran all 56 on the same code, unchanged, each making fly ash and slag cement: 112 chains, every honest invoice passed, and a grinding unit writing its own listed number was refused every time.</p>
+    <p class="source">Sources: draft G.S.R. 234(E), Apr 2025, cement schedule (grinding units 131 to 186, clinker units 125 to 128 at 0.775 to 0.870 t per tonne of clinker); BIS IS 455 allows at most 70% slag.</p>
+    <p>Aluminium shows it ten times stronger. The carbon scheme lists three Hindalco rolling plants at 1.17 to 1.44 t CO2e per tonne of product. They roll metal from smelters the same scheme lists at 13.49 to 19.28, and Hindalco says its Hirakud rolling plant takes its metal from the Hirakud smelter at 19.28. So their sheet and foil carry at least 14.7 t per tonne, 10 to 17 times the listed number. India has no aluminium rating yet, but the EU brings downstream aluminium goods into its carbon border charge from 2028.</p>
+    <p class="source">Sources: G.S.R. 25(E), 13 Jan 2026, secondary aluminium rows, as copied by a gazette tracker (the official PDF was not reachable here, so check the three rows against it); G.S.R. 739(E), 8 Oct 2025, smelter rows; Hindalco, Hirakud FRP page. All metal taken as primary; part may be scrap, which would lower the figure.</p>
+    <p>Green ammonia has the same shape. Its limit is 0.38 kg CO2e per kg, counting the hydrogen it is made from, and hydrogen still counts as green up to 2 kg per kg. Each kg of ammonia holds 0.178 kg of hydrogen, so hydrogen at that limit uses 0.355 of the 0.38 before the ammonia plant does anything. The ammonia maker needs the hydrogen lot's real number, not the word green. The rules for passing it between firms have not been issued yet. This is arithmetic on the published limits, not a run on plant data.</p>
+    <p class="source">Sources: MNRE green ammonia and methanol standards, 27 Feb 2026 (summarised by JSA, Apr 2026); MNRE green hydrogen standard, 18 Aug 2023.</p>
+  </div>
+  <div class="cem">
+    <h3>What a coater should ask its coil supplier for</h3>
+    <p>The six coating and cold-rolling units keep a star only if the coil they buy is clean enough. Written as the greenness a supplier's certificate must show (at 1.05 t of coil per tonne of product):</p>
+    <div class="tablewrap short"><table>
+      <thead><tr><th>Star wanted for the coated product</th><th class="n">Coil certificate must show at least</th><th class="n">Certified flat steel on the register that meets it</th></tr></thead>
+      <tbody>
+        <tr><td>3-star</td><td class="n">9.8 to 12.1% greenness</td><td class="n">26,383 t (one strip lot)</td></tr>
+        <tr><td>4-star</td><td class="n">18.4 to 20.8%</td><td class="n">26,383 t (same lot)</td></tr>
+        <tr><td>5-star</td><td class="n">35.7 to 38.1%</td><td class="n">26,383 t (same lot, 65%)</td></tr>
+      </tbody>
+    </table></div>
+    <p>That one lot, if strip can feed a coating line, makes about 25,000 t of coated steel, 0.2% of the 10.7 million tonnes these units turn out. The 400,000 t of certified hot-rolled coil on the register (9.18% greenness) misses even the 3-star bar by 0.01 to 0.07 t/t, and clears it only if no yield loss is assumed.</p>
+    <p class="source">Sources: CCTS iron and steel schedule (target year) and the NISST certificate list as on 30.11.2026. Script: coater_supply.py.</p>
+  </div>
+  <p class="limits"><strong>Limits.</strong> The gazette numbers are verified by the government's own auditors and StarLedger takes them as given; checking them is a separate problem. Supplier links are known for the coaters and re-rollers listed in the table; the melt shops stay undecided because their scrap and alloy purchases are not public. Whether the Taxonomy allows a mill to certify part of its output below plant average is not spelled out in the published text; the ledger supports either reading and shows the carry-over. GSTINs in the demo are placeholders.</p>
+</section>
+</main>
+<script src="dist/app.js" defer></script>
+</body>
+</html>

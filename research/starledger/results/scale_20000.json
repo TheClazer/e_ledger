@@ -1,0 +1,14 @@
+{
+ "invoices": 20000,
+ "lots": 40000,
+ "recordSeconds": 2,
+ "indexSeconds": 0.03,
+ "sampleChecked": 10000,
+ "sampleOk": 10000,
+ "msPerCheck": 0.159,
+ "fullAuditSeconds": 5.7,
+ "auditIssues": 0,
+ "heapMB": 88,
+ "node": "v22.23.5",
+ "note": "one core, this container; timings vary by machine"
+}

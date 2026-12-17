@@ -1,0 +1,117 @@
+{
+ "honest": {
+  "runs": 300,
+  "invoices": 23428,
+  "falseAlarms": 0,
+  "otherBuyersNamed": 0
+ },
+ "attacks": {
+  "claim": {
+   "label": "Processor writes its own gate-to-gate GEI on the invoice",
+   "runs": 300,
+   "buyerBundle": 300,
+   "registryAudit": 300
+  },
+  "double": {
+   "label": "Same green lot sold to two buyers",
+   "runs": 300,
+   "buyerBundle": 0,
+   "registryAudit": 300
+  },
+  "cherry": {
+   "label": "Mill sells the rest at plant average after issuing green lots",
+   "runs": 265,
+   "buyerBundle": 0,
+   "registryAudit": 265
+  },
+  "edit": {
+   "label": "Upstream lot made greener after the fact",
+   "runs": 300,
+   "buyerBundle": 300,
+   "registryAudit": 300
+  },
+  "rewrite": {
+   "label": "Upstream lot made greener and the chain re-hashed",
+   "runs": 300,
+   "buyerBundle": 300,
+   "registryAudit": 300
+  },
+  "resign": {
+   "label": "Chain re-hashed and the signed invoice edited to match",
+   "runs": 300,
+   "buyerBundle": 300,
+   "registryAudit": 300
+  },
+  "own": {
+   "label": "Processor leaves its own emissions out",
+   "runs": 300,
+   "buyerBundle": 300,
+   "registryAudit": 300
+  },
+  "root": {
+   "label": "Re-roller claims to make its own green steel",
+   "runs": 300,
+   "buyerBundle": 300,
+   "registryAudit": 300
+  },
+  "phantom": {
+   "label": "Lot cites a certified input that does not exist",
+   "runs": 300,
+   "buyerBundle": 300,
+   "registryAudit": 300
+  },
+  "offledger": {
+   "label": "Green lots balanced by steel that never enters the record",
+   "runs": 265,
+   "buyerBundle": 0,
+   "registryAudit": 265
+  }
+ },
+ "summary": {
+  "invoices": 23428,
+  "falseAlarms": 0,
+  "medianLotsShown": 4,
+  "maxLotsShown": 27,
+  "medianRecordLots": 145,
+  "medianBytes": 5313,
+  "maxBytes": 31218,
+  "medianPartiesNamed": 2,
+  "otherBuyersNamed": 0,
+  "caughtByBuyerAlone": {
+   "claim": "300/300",
+   "double": "0/300",
+   "cherry": "0/265",
+   "edit": "300/300",
+   "rewrite": "300/300",
+   "resign": "300/300",
+   "own": "300/300",
+   "root": "300/300",
+   "phantom": "300/300",
+   "offledger": "0/265"
+  },
+  "caughtByRegistryAudit": {
+   "claim": "300/300",
+   "double": "300/300",
+   "cherry": "265/265",
+   "edit": "300/300",
+   "rewrite": "300/300",
+   "resign": "300/300",
+   "own": "300/300",
+   "root": "300/300",
+   "phantom": "300/300",
+   "offledger": "265/265"
+  },
+  "caughtByEither": {
+   "claim": "300/300",
+   "double": "300/300",
+   "cherry": "265/265",
+   "edit": "300/300",
+   "rewrite": "300/300",
+   "resign": "300/300",
+   "own": "300/300",
+   "root": "300/300",
+   "phantom": "300/300",
+   "offledger": "265/265"
+  }
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "yield": 1.08,
+ "certified_flat_t": 1026383.0,
+ "lots": [
+  {
+   "holder": "Jay Bharat Steel Corporation: Anjar",
+   "product": "HR Coils and Sheets",
+   "t": 400000.0,
+   "greenness": 9.18,
+   "I": 1.998
+  },
+  {
+   "holder": "Jay Bharat Steel Corporation: Anjar",
+   "product": "CR Coils and Sheets",
+   "t": 400000.0,
+   "greenness": 4.2,
+   "I": 2.1076
+  },
+  {
+   "holder": "Jay Bharat Steel Corporation: Anjar",
+   "product": "Plates",
+   "t": 200000.0,
+   "greenness": 0.54,
+   "I": 2.1881
+  },
+  {
+   "holder": "Bhagyalaxmi Rolling Mills Pvt Ltd",
+   "product": "Strips (Flat)",
+   "t": 26383.0,
+   "greenness": 65.0,
+   "I": 0.77
+  }
+ ],
+ "processors": [
+  {
+   "unit": "JSW Steel Coated Products (Vasind)",
+   "output_t": 2510000.0,
+   "own_gei": 0.144,
+   "by_star": {
+    "5-star": {
+     "max_input_I": 1.3481,
+     "min_supplier_greenness_pct": 38.7,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "4-star": {
+     "max_input_I": 1.7185,
+     "min_supplier_greenness_pct": 21.9,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "3-star": {
+     "max_input_I": 1.9037,
+     "min_supplier_greenness_pct": 13.5,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    }
+   }
+  },
+  {
+   "unit": "Tata Steel BSL (Khopoli/Sajgaon)",
+   "output_t": 1160000.0,
+   "own_gei": 0.1339,
+   "by_star": {
+    "5-star": {
+     "max_input_I": 1.3575,
+     "min_supplier_greenness_pct": 38.3,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "4-star": {
+     "max_input_I": 1.7279,
+     "min_supplier_greenness_pct": 21.5,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "3-star": {
+     "max_input_I": 1.9131,
+     "min_supplier_greenness_pct": 13.0,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    }
+   }
+  },
+  {
+   "unit": "Tata Steel BSL (Sahibabad)",
+   "output_t": 820000.0,
+   "own_gei": 0.1699,
+   "by_star": {
+    "5-star": {
+     "max_input_I": 1.3242,
+     "min_supplier_greenness_pct": 39.8,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "4-star": {
+     "max_input_I": 1.6945,
+     "min_supplier_greenness_pct": 23.0,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "3-star": {
+     "max_input_I": 1.8797,
+     "min_supplier_greenness_pct": 14.6,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    }
+   }
+  },
+  {
+   "unit": "JSW Steel Coated Products (Kalmeshwar)",
+   "output_t": 1750000.0,
+   "own_gei": 0.1324,
+   "by_star": {
+    "5-star": {
+     "max_input_I": 1.3589,
+     "min_supplier_greenness_pct": 38.2,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "4-star": {
+     "max_input_I": 1.7293,
+     "min_supplier_greenness_pct": 21.4,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "3-star": {
+     "max_input_I": 1.9144,
+     "min_supplier_greenness_pct": 13.0,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    }
+   }
+  },
+  {
+   "unit": "JSW Steel Coated Products (Tarapur)",
+   "output_t": 3260000.0,
+   "own_gei": 0.1154,
+   "by_star": {
+    "5-star": {
+     "max_input_I": 1.3746,
+     "min_supplier_greenness_pct": 37.5,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "4-star": {
+     "max_input_I": 1.745,
+     "min_supplier_greenness_pct": 20.7,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "3-star": {
+     "max_input_I": 1.9302,
+     "min_supplier_greenness_pct": 12.3,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    }
+   }
+  },
+  {
+   "unit": "Uttam Galva Steels (Khopoli)",
+   "output_t": 1200000.0,
+   "own_gei": 0.1625,
+   "by_star": {
+    "5-star": {
+     "max_input_I": 1.331,
+     "min_supplier_greenness_pct": 39.5,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "4-star": {
+     "max_input_I": 1.7014,
+     "min_supplier_greenness_pct": 22.7,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    },
+    "3-star": {
+     "max_input_I": 1.8866,
+     "min_supplier_greenness_pct": 14.2,
+     "certified_lots_that_qualify": [
+      "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat)"
+     ],
+     "qualifying_certified_t": 26383.0
+    }
+   }
+  }
+ ],
+ "national": {
+  "coater_output_t": 10700000.0,
+  "certified_flat_lots_usable_for_any_green_coated_t": 26383.0,
+  "max_green_coated_t_upper_bound": 24429,
+  "share_of_coater_output_pct": 0.228,
+  "usable_lots": [
+   "Bhagyalaxmi Rolling Mills Pvt Ltd Strips (Flat) 0.77"
+  ]
+ }
+}

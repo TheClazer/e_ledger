@@ -1,0 +1,10 @@
+import fs from 'fs';
+import { Ledger, starOf } from './core/ledger.js';
+import { flatChain } from './core/scenario.js';
+const rows = JSON.parse(fs.readFileSync(new URL('./data/plants.json', import.meta.url)));
+const S = flatChain(rows);
+const v = S.L.verifyInvoice(S.sale.inv);
+console.log('mill shadow after certifying 1000 t at 1.97:', S.L.shadow(S.mill).toFixed(6));
+console.log('HR plain lot I', S.hrPlain.I, 'GI from green HR', S.giG.I, 'GI from plain', S.giP.I);
+console.log('buyer verify', v.ok, v.I, v.star, v.issues);
+console.log(JSON.stringify(S.sale.inv, null, 1).slice(0, 1500));

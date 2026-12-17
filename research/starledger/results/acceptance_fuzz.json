@@ -1,0 +1,37 @@
+{
+ "projects": 150,
+ "honestInvoices": 619,
+ "wronglyRefused": 0,
+ "injected": {
+  "dup": [
+   47,
+   47
+  ],
+  "otherProject": [
+   54,
+   54
+  ],
+  "reused": [
+   62,
+   62
+  ],
+  "qty": [
+   66,
+   66
+  ],
+  "star": [
+   61,
+   61
+  ],
+  "carbon": [
+   48,
+   48
+  ],
+  "forgedIrn": [
+   51,
+   51
+  ]
+ },
+ "maxGreenTonnesError": 0,
+ "seed": 7
+}

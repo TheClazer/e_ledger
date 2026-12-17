@@ -1,0 +1,311 @@
+{
+"source": "results/renewal.json (renewal.py): TMT bar rows of units on both NISST lists, 31.03.2026 and 30.11.2026",
+"units": [
+{
+"unit": "Bhagyalaxmi Rolling Mills Pvt. Ltd., Jalna, Maharashtra",
+"state": "Maharashtra",
+"fy26_t": 317601,
+"fy26_I": 1.7776,
+"fy27_I": 2.0,
+"fy26_printed": 4,
+"fy27_printed": 3
+},
+{
+"unit": "Gajkesari Steel & Alloys Pvt Ltd, Jalna",
+"state": "Maharashtra",
+"fy26_t": 305807,
+"fy26_I": 1.6682,
+"fy27_I": 2.0,
+"fy26_printed": 4,
+"fy27_printed": 4
+},
+{
+"unit": "Geetai Steels Pvt Ltd, Jalna",
+"state": "Maharashtra",
+"fy26_t": 145488,
+"fy26_I": 1.5829,
+"fy27_I": 2.1001,
+"fy26_printed": 5,
+"fy27_printed": 3
+},
+{
+"unit": "MS Metals & Steels Pvt Ltd, Ginigera, Koppal",
+"state": "Karnataka",
+"fy26_t": 162311,
+"fy26_I": 1.5935,
+"fy27_I": 1.6201,
+"fy26_printed": 5,
+"fy27_printed": 4
+},
+{
+"unit": "German Green Steel and Power Limited, Kutch",
+"state": "Gujarat",
+"fy26_t": 115643,
+"fy26_I": 1.5303,
+"fy27_I": 1.8,
+"fy26_printed": 5,
+"fy27_printed": 4
+},
+{
+"unit": "Kalika Steel Alloys Pvt Ltd, Jalna, Maharashtra",
+"state": "Maharashtra",
+"fy26_t": 272347,
+"fy26_I": 1.5228,
+"fy27_I": 1.3389,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Devashree Ispat (P) Limited, Elikatta, Shadnagar, Telangana",
+"state": "Telangana",
+"fy26_t": 309027,
+"fy26_I": 1.4016,
+"fy27_I": 1.25,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "SRJ Peety Steels Private Limited, Jalna",
+"state": "Maharashtra",
+"fy26_t": 497999,
+"fy26_I": 1.5741,
+"fy27_I": 1.5101,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Fortune Metals Limited, Mandi Gobindgarh, Fatehgarh Sahib",
+"state": "Punjab",
+"fy26_t": 142177,
+"fy26_I": 0.7016,
+"fy27_I": 0.66,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Jaideep Metallics and Alloys Pvt. Ltd., Wada, Palghar",
+"state": "Maharashtra",
+"fy26_t": 134189,
+"fy26_I": 0.898,
+"fy27_I": 0.86,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "JR Metal Chenai Ltd, Gummidipoondi, Thiruvallur",
+"state": "Tamil Nadu",
+"fy26_t": 163314,
+"fy26_I": 0.7634,
+"fy27_I": 0.723,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Suraj Fabrics ndustries Ltd, Bilaspur",
+"state": "Himachal Pradesh",
+"fy26_t": 86035,
+"fy26_I": 0.9326,
+"fy27_I": 0.8096,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Agni Steels Private Limited, Erode",
+"state": "Tamil Nadu",
+"fy26_t": 164490,
+"fy26_I": 0.453,
+"fy27_I": 0.3432,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Ambashakti Industries Ltd, Sikandrabad, Bulandshahar",
+"state": "Uttar Pradesh",
+"fy26_t": 251952,
+"fy26_I": 1.2544,
+"fy27_I": 0.979,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Ambashakti Udyog Limited, Banmore, Morena",
+"state": "Madhya Pradesh",
+"fy26_t": 138107,
+"fy26_I": 1.8275,
+"fy27_I": 1.3902,
+"fy26_printed": 4,
+"fy27_printed": 5
+},
+{
+"unit": "Unit S (Works), Purulia",
+"state": "West Bengal",
+"fy26_t": 87254,
+"fy26_I": 2.1925,
+"fy27_I": 1.98,
+"fy26_printed": 3,
+"fy27_printed": 4
+},
+{
+"unit": "Unit S (Industries), Bamunara",
+"state": "West Bengal",
+"fy26_t": 183061,
+"fy26_I": 2.191,
+"fy27_I": 1.3101,
+"fy26_printed": 3,
+"fy27_printed": 5
+},
+{
+"unit": "Amba Shakti Steels Ltd",
+"state": "Uttar Pradesh",
+"fy26_t": 122143,
+"fy26_I": 1.4797,
+"fy27_I": 1.3706,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Jay Bharat Steel Corporation, Anjar",
+"state": "Gujarat",
+"fy26_t": 25576,
+"fy26_I": 1.2558,
+"fy27_I": 1.0144,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Unit S (Industries), Angadpur",
+"state": "West Bengal",
+"fy26_t": 237635,
+"fy26_I": 2.0605,
+"fy27_I": 1.54,
+"fy26_printed": 3,
+"fy27_printed": 5
+},
+{
+"unit": "Jai Raj Ispat Limited, Jeedimetla, Hyderabad",
+"state": "Telangana",
+"fy26_t": 124510,
+"fy26_I": 1.5635,
+"fy27_I": 1.4399,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Arun Vyapar Udyog Pvt Ltd, Gummidipoondi",
+"state": "Tamil Nadu",
+"fy26_t": 78354,
+"fy26_I": 0.6901,
+"fy27_I": 0.6301,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "MITC Rolling Mills Private Limited, MIDC, Dindori, Nashik",
+"state": "Maharashtra",
+"fy26_t": 165425,
+"fy26_I": 1.4311,
+"fy27_I": 0.95,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "ARS Steels and Alloys International Private Ltd, Gummidipoondi",
+"state": "Tamil Nadu",
+"fy26_t": 156898,
+"fy26_I": 0.6424,
+"fy27_I": 0.6797,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Rathi Steel and Metal Private Limited, Jalna, Maharashtra",
+"state": "Maharashtra",
+"fy26_t": 193155,
+"fy26_I": 1.4054,
+"fy27_I": 1.5902,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Bhagwati Steelcast Private Limited, Nashik, Maharashtra",
+"state": "Maharashtra",
+"fy26_t": 105928,
+"fy26_I": 0.9918,
+"fy27_I": 1.1487,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Guardian Castings Private Limited, Palghar, Maharashtra",
+"state": "Maharashtra",
+"fy26_t": 168385,
+"fy26_I": 0.9702,
+"fy27_I": 1.12,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Prakash Ferrous Industries Pvt Ltd, Srikalahasti",
+"state": "Andhra Pradesh",
+"fy26_t": 223381,
+"fy26_I": 0.9031,
+"fy27_I": 0.92,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Bhagwati Ferro Metal Private Limited, Malegaon, Nashik",
+"state": "Maharashtra",
+"fy26_t": 251268,
+"fy26_I": 0.7612,
+"fy27_I": 0.84,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "German TMX Private Limited (German TMT Private Limited), Viramgam, Ahmedabad",
+"state": "Gujarat",
+"fy26_t": 83257,
+"fy26_I": 1.1436,
+"fy27_I": 1.1499,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Matsyodari Steel & Alloy Pvt Ltd, Jalna",
+"state": "Maharashtra",
+"fy26_t": 89218,
+"fy26_I": 1.4744,
+"fy27_I": 1.5699,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Metarolls Ispat Pvt Ltd, Jalna",
+"state": "Maharashtra",
+"fy26_t": 158270,
+"fy26_I": 1.5805,
+"fy27_I": 1.5899,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "A One Steels India Limited, Gauribidanur",
+"state": "Karnataka",
+"fy26_t": 163966,
+"fy26_I": 0.5854,
+"fy27_I": 0.6699,
+"fy26_printed": 5,
+"fy27_printed": 5
+},
+{
+"unit": "Metrolla Steels Pvt Ltd, Pezhakkappilly",
+"state": "Kerala",
+"fy26_t": 41727,
+"fy26_I": 0.9636,
+"fy27_I": 1.36,
+"fy26_printed": 5,
+"fy27_printed": 5
+}
+]
+}

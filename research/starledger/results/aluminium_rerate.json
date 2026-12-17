@@ -1,0 +1,37 @@
+{
+ "secondary_units": 3,
+ "secondary_output_t": 177402.0,
+ "gazette_gei_range": [
+  1.165,
+  1.4372
+ ],
+ "cleanest_smelter": "Vedanta Ltd, Jharsuguda Smelter II",
+ "cleanest_smelter_gei": 13.4927,
+ "units": [
+  {
+   "name": "Hindalco Industries Limited (Taloja)",
+   "gazette": 1.3386,
+   "floor_with_cleanest_smelter": 14.83,
+   "ratio_floor": 11.1
+  },
+  {
+   "name": "Hirakud FRP Plant, Hindalco Industries Ltd",
+   "gazette": 1.165,
+   "floor_with_cleanest_smelter": 14.66,
+   "ratio_floor": 12.6,
+   "with_linked_smelter": 20.44,
+   "ratio_linked": 17.5
+  },
+  {
+   "name": "Hindalco Industries Limited - Mouda Works",
+   "gazette": 1.4372,
+   "floor_with_cleanest_smelter": 14.93,
+   "ratio_floor": 10.4
+  }
+ ],
+ "floor_ratio_range": [
+  10.4,
+  12.6
+ ],
+ "missing_MtCO2e_floor": 2.39
+}

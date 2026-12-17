@@ -1,0 +1,14 @@
+{
+ "units": 6,
+ "output_Mt": 10.7,
+ "own_gei_range": [
+  0.1154,
+  0.1699
+ ],
+ "missing_MtCO2e": {
+  "with_best_domestic": 24.37,
+  "with_group_supplier": 28.29,
+  "with_certified_lot_1_97": 22.13
+ },
+ "note": "Mt CO2e left out of product claims if the gazette GEI is read as product carbon; not an inventory gap."
+}

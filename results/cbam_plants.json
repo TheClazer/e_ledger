@@ -1,0 +1,366 @@
+{
+ "params": {
+  "price": 75.32,
+  "inr_per_eur": 100.75,
+  "coil_yield": 1.05,
+  "default_7208_7210": 4.28,
+  "benchmark_7208": 1.37,
+  "benchmark_7210": 1.491,
+  "note": "direct share swept 0.8/0.9/1.0; HR coil (7208) used as the reference product for iron-making plants"
+ },
+ "mills": {
+  "s0.8_y2026": {
+   "default_eur_t": 254.0,
+   "plants": 239,
+   "proof_beats_default": 234,
+   "default_beats_proof": 5,
+   "median_save_eur_t": 193.4,
+   "output_weighted_save_eur_t": 186.0,
+   "min_save": -142.5,
+   "max_save": 254.0
+  },
+  "s0.8_y2030": {
+   "default_eur_t": 365.9,
+   "plants": 239,
+   "proof_beats_default": 235,
+   "default_beats_proof": 4,
+   "median_save_eur_t": 257.9,
+   "output_weighted_save_eur_t": 250.5,
+   "min_save": -78.1,
+   "max_save": 327.2
+  },
+  "s0.8_y2034": {
+   "default_eur_t": 419.1,
+   "plants": 239,
+   "proof_beats_default": 235,
+   "default_beats_proof": 4,
+   "median_save_eur_t": 257.9,
+   "output_weighted_save_eur_t": 250.5,
+   "min_save": -78.1,
+   "max_save": 327.2
+  },
+  "s0.9_y2026": {
+   "default_eur_t": 254.0,
+   "plants": 239,
+   "proof_beats_default": 232,
+   "default_beats_proof": 7,
+   "median_save_eur_t": 173.3,
+   "output_weighted_save_eur_t": 165.0,
+   "min_save": -204.7,
+   "max_save": 251.3
+  },
+  "s0.9_y2030": {
+   "default_eur_t": 365.9,
+   "plants": 239,
+   "proof_beats_default": 234,
+   "default_beats_proof": 5,
+   "median_save_eur_t": 237.7,
+   "output_weighted_save_eur_t": 229.5,
+   "min_save": -140.2,
+   "max_save": 315.7
+  },
+  "s0.9_y2034": {
+   "default_eur_t": 419.1,
+   "plants": 239,
+   "proof_beats_default": 234,
+   "default_beats_proof": 5,
+   "median_save_eur_t": 237.7,
+   "output_weighted_save_eur_t": 229.5,
+   "min_save": -140.2,
+   "max_save": 315.7
+  },
+  "s1.0_y2026": {
+   "default_eur_t": 254.0,
+   "plants": 239,
+   "proof_beats_default": 229,
+   "default_beats_proof": 10,
+   "median_save_eur_t": 153.1,
+   "output_weighted_save_eur_t": 143.9,
+   "min_save": -266.8,
+   "max_save": 239.8
+  },
+  "s1.0_y2030": {
+   "default_eur_t": 365.9,
+   "plants": 239,
+   "proof_beats_default": 233,
+   "default_beats_proof": 6,
+   "median_save_eur_t": 217.6,
+   "output_weighted_save_eur_t": 208.4,
+   "min_save": -202.3,
+   "max_save": 304.2
+  },
+  "s1.0_y2034": {
+   "default_eur_t": 419.1,
+   "plants": 239,
+   "proof_beats_default": 233,
+   "default_beats_proof": 6,
+   "median_save_eur_t": 217.6,
+   "output_weighted_save_eur_t": 208.4,
+   "min_save": -202.3,
+   "max_save": 304.2
+  }
+ },
+ "mills_gei": {
+  "n": 239,
+  "min": 1.5247,
+  "median": 2.675,
+  "max": 8.2505,
+  "above_4_28": 7,
+  "total_output_mt": 125.0
+ },
+ "break_even_t_at_15k_eur": 91,
+ "coaters": [
+  {
+   "unit": "JSW Steel Coated Products (Vasind)",
+   "output_t": 2509130,
+   "own_gei": 0.1528,
+   "supplier_gei": 2.6178,
+   "year": 2026,
+   "E": {
+    "own_only": 0.138,
+    "carried": 2.611,
+    "whole_default": 4.708,
+    "precursor_default": 5.081
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 87.2,
+    "whole_default": 245.1,
+    "precursor_default": 273.2
+   },
+   "understated_eur_t": 87.2,
+   "carried_saves_vs_default_eur_t": 157.9
+  },
+  {
+   "unit": "JSW Steel Coated Products (Vasind)",
+   "output_t": 2509130,
+   "own_gei": 0.1528,
+   "supplier_gei": 2.6178,
+   "year": 2030,
+   "E": {
+    "own_only": 0.138,
+    "carried": 2.611,
+    "whole_default": 5.564,
+    "precursor_default": 5.98
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 138.9,
+    "whole_default": 361.2,
+    "precursor_default": 392.6
+   },
+   "understated_eur_t": 138.9,
+   "carried_saves_vs_default_eur_t": 222.3
+  },
+  {
+   "unit": "Tata Steel BSL (Khopoli/Sajgaon)",
+   "output_t": 1164472,
+   "own_gei": 0.1415,
+   "supplier_gei": 2.8399,
+   "year": 2026,
+   "E": {
+    "own_only": 0.127,
+    "carried": 2.811,
+    "whole_default": 4.708,
+    "precursor_default": 5.071
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 102.2,
+    "whole_default": 245.1,
+    "precursor_default": 272.4
+   },
+   "understated_eur_t": 102.2,
+   "carried_saves_vs_default_eur_t": 142.9
+  },
+  {
+   "unit": "Tata Steel BSL (Khopoli/Sajgaon)",
+   "output_t": 1164472,
+   "own_gei": 0.1415,
+   "supplier_gei": 2.8399,
+   "year": 2030,
+   "E": {
+    "own_only": 0.127,
+    "carried": 2.811,
+    "whole_default": 5.564,
+    "precursor_default": 5.97
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 153.9,
+    "whole_default": 361.2,
+    "precursor_default": 391.8
+   },
+   "understated_eur_t": 153.9,
+   "carried_saves_vs_default_eur_t": 207.3
+  },
+  {
+   "unit": "Tata Steel BSL (Sahibabad)",
+   "output_t": 824687,
+   "own_gei": 0.1825,
+   "supplier_gei": 2.8399,
+   "year": 2026,
+   "E": {
+    "own_only": 0.164,
+    "carried": 2.848,
+    "whole_default": 4.708,
+    "precursor_default": 5.108
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 105.0,
+    "whole_default": 245.1,
+    "precursor_default": 275.2
+   },
+   "understated_eur_t": 105.0,
+   "carried_saves_vs_default_eur_t": 140.1
+  },
+  {
+   "unit": "Tata Steel BSL (Sahibabad)",
+   "output_t": 824687,
+   "own_gei": 0.1825,
+   "supplier_gei": 2.8399,
+   "year": 2030,
+   "E": {
+    "own_only": 0.164,
+    "carried": 2.848,
+    "whole_default": 5.564,
+    "precursor_default": 6.006
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 156.7,
+    "whole_default": 361.2,
+    "precursor_default": 394.6
+   },
+   "understated_eur_t": 156.7,
+   "carried_saves_vs_default_eur_t": 204.5
+  },
+  {
+   "unit": "JSW Steel Coated Products (Kalmeshwar)",
+   "output_t": 1754590,
+   "own_gei": 0.1398,
+   "supplier_gei": 2.6178,
+   "year": 2026,
+   "E": {
+    "own_only": 0.126,
+    "carried": 2.6,
+    "whole_default": 4.708,
+    "precursor_default": 5.069
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 86.3,
+    "whole_default": 245.1,
+    "precursor_default": 272.3
+   },
+   "understated_eur_t": 86.3,
+   "carried_saves_vs_default_eur_t": 158.8
+  },
+  {
+   "unit": "JSW Steel Coated Products (Kalmeshwar)",
+   "output_t": 1754590,
+   "own_gei": 0.1398,
+   "supplier_gei": 2.6178,
+   "year": 2030,
+   "E": {
+    "own_only": 0.126,
+    "carried": 2.6,
+    "whole_default": 5.564,
+    "precursor_default": 5.968
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 138.0,
+    "whole_default": 361.2,
+    "precursor_default": 391.7
+   },
+   "understated_eur_t": 138.0,
+   "carried_saves_vs_default_eur_t": 223.2
+  },
+  {
+   "unit": "JSW Steel Coated Products (Tarapur)",
+   "output_t": 3262392,
+   "own_gei": 0.1209,
+   "supplier_gei": 2.6178,
+   "year": 2026,
+   "E": {
+    "own_only": 0.109,
+    "carried": 2.583,
+    "whole_default": 4.708,
+    "precursor_default": 5.052
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 85.0,
+    "whole_default": 245.1,
+    "precursor_default": 271.0
+   },
+   "understated_eur_t": 85.0,
+   "carried_saves_vs_default_eur_t": 160.1
+  },
+  {
+   "unit": "JSW Steel Coated Products (Tarapur)",
+   "output_t": 3262392,
+   "own_gei": 0.1209,
+   "supplier_gei": 2.6178,
+   "year": 2030,
+   "E": {
+    "own_only": 0.109,
+    "carried": 2.583,
+    "whole_default": 5.564,
+    "precursor_default": 5.951
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 136.7,
+    "whole_default": 361.2,
+    "precursor_default": 390.4
+   },
+   "understated_eur_t": 136.7,
+   "carried_saves_vs_default_eur_t": 224.5
+  },
+  {
+   "unit": "Uttam Galva Steels (Khopoli)",
+   "output_t": 1203926,
+   "own_gei": 0.1739,
+   "supplier_gei": 2.2701,
+   "year": 2026,
+   "E": {
+    "own_only": 0.157,
+    "carried": 2.302,
+    "whole_default": 4.708,
+    "precursor_default": 5.1
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 63.9,
+    "whole_default": 245.1,
+    "precursor_default": 274.6
+   },
+   "understated_eur_t": 63.9,
+   "carried_saves_vs_default_eur_t": 181.2
+  },
+  {
+   "unit": "Uttam Galva Steels (Khopoli)",
+   "output_t": 1203926,
+   "own_gei": 0.1739,
+   "supplier_gei": 2.2701,
+   "year": 2030,
+   "E": {
+    "own_only": 0.157,
+    "carried": 2.302,
+    "whole_default": 5.564,
+    "precursor_default": 5.999
+   },
+   "eur_t": {
+    "own_only": 0.0,
+    "carried": 115.5,
+    "whole_default": 361.2,
+    "precursor_default": 394.0
+   },
+   "understated_eur_t": 115.5,
+   "carried_saves_vs_default_eur_t": 245.7
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "generated": "2026-12-16",
+ "networks": 300,
+ "honest": {
+  "creditNotes": 1500,
+  "returnedT": 173942,
+  "cancels": 600,
+  "resales": 2100,
+  "falseAlarms": 0,
+  "buyerNaiveT": 578855,
+  "buyerNetT": 525027,
+  "overCountIfInvoicesAlone": 53828
+ },
+ "cheats": {
+  "overReturn": {
+   "label": "Credit note for more than the buyer still holds (forged into the record)",
+   "runs": 300,
+   "caught": 300
+  },
+  "greener": {
+   "label": "Returned lot made greener before resale",
+   "runs": 300,
+   "caughtAtPurchase": 300,
+   "caughtAtAudit": 300
+  },
+  "cancelledUsed": {
+   "label": "Buyer presents an invoice the seller cancelled",
+   "runs": 300,
+   "caught": 300
+  },
+  "cancelLate": {
+   "label": "Cancel after 24 hours, or after the buyer used part",
+   "runs": 300,
+   "refused": 300
+  }
+ }
+}

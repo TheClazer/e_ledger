@@ -1,0 +1,9 @@
+{
+ "documents": 2652,
+ "creditNotes": 175,
+ "fromFuzz": 1590,
+ "otherIssues": 0,
+ "demoGstinOnly": 5304,
+ "brokenCaught": 10,
+ "brokenTried": 10
+}

@@ -1,0 +1,101 @@
+{
+ "honest": {
+  "runs": 300,
+  "lots": 43294,
+  "invoices": 23428,
+  "falseAudit": 0,
+  "falseInvoice": 0
+ },
+ "attacks": {
+  "claim": {
+   "label": "Processor writes its own gate-to-gate GEI on the invoice",
+   "runs": 300,
+   "audit": 300,
+   "buyer": 300,
+   "buyerChecks": 345,
+   "buyerHits": 300,
+   "rightCode": 300
+  },
+  "double": {
+   "label": "Same green lot sold to two buyers",
+   "runs": 300,
+   "audit": 300,
+   "buyer": 300,
+   "buyerChecks": 1013,
+   "buyerHits": 1013,
+   "rightCode": 300
+  },
+  "cherry": {
+   "label": "Mill sells the rest at plant average after issuing green lots",
+   "runs": 265,
+   "audit": 265,
+   "buyer": 265,
+   "buyerChecks": 265,
+   "buyerHits": 265,
+   "rightCode": 265
+  },
+  "edit": {
+   "label": "Upstream lot made greener after the fact",
+   "runs": 300,
+   "audit": 300,
+   "buyer": 300,
+   "buyerChecks": 809,
+   "buyerHits": 809,
+   "rightCode": 300
+  },
+  "rewrite": {
+   "label": "Upstream lot made greener and the chain re-hashed",
+   "runs": 300,
+   "audit": 300,
+   "buyer": 300,
+   "buyerChecks": 809,
+   "buyerHits": 809,
+   "rightCode": 300
+  },
+  "resign": {
+   "label": "Chain re-hashed and the signed invoice edited to match",
+   "runs": 300,
+   "audit": 300,
+   "buyer": 300,
+   "buyerChecks": 809,
+   "buyerHits": 809,
+   "rightCode": 300
+  },
+  "own": {
+   "label": "Processor leaves its own emissions out",
+   "runs": 300,
+   "audit": 300,
+   "buyer": 300,
+   "buyerChecks": 480,
+   "buyerHits": 300,
+   "rightCode": 300
+  },
+  "root": {
+   "label": "Re-roller claims to make its own green steel",
+   "runs": 300,
+   "audit": 300,
+   "buyer": 300,
+   "buyerChecks": 300,
+   "buyerHits": 300,
+   "rightCode": 300
+  },
+  "phantom": {
+   "label": "Lot cites a certified input that does not exist",
+   "runs": 300,
+   "audit": 300,
+   "buyer": 300,
+   "buyerChecks": 300,
+   "buyerHits": 300,
+   "rightCode": 300
+  },
+  "offledger": {
+   "label": "Green lots balanced by steel that never enters the record",
+   "runs": 265,
+   "audit": 265,
+   "buyer": 0,
+   "buyerChecks": 265,
+   "buyerHits": 0,
+   "rightCode": 265
+  }
+ }
+}

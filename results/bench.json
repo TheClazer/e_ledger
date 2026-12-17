@@ -1,0 +1,340 @@
+{
+  "when": "2026-12-16T16:30:47.182Z",
+  "machine": "4 vCPU cloud container, Node 22, snarkjs 0.8 (Groth16, BN254), circom 2.2.3",
+  "setup": {
+    "gazettePlants": 255,
+    "ironMakingPools": 239,
+    "certificates": 92,
+    "registrySetupS": 0.6
+  },
+  "constraints": {
+    "issue": 20451,
+    "step": 33538,
+    "transfer": 14092,
+    "claim": 11844,
+    "close": 18413
+  },
+  "provingKeyMB": {
+    "issue": 9.5,
+    "step": 16.4,
+    "transfer": 6.2,
+    "claim": 5.4,
+    "close": 8.8
+  },
+  "proofBytes": 256,
+  "prove": {
+    "issue": {
+      "n": 13,
+      "medianMs": 886,
+      "p95Ms": 1293
+    },
+    "step": {
+      "n": 16,
+      "medianMs": 1582,
+      "p95Ms": 2232
+    },
+    "transfer": {
+      "n": 25,
+      "medianMs": 605,
+      "p95Ms": 782
+    },
+    "claim": {
+      "n": 5,
+      "medianMs": 532,
+      "p95Ms": 547
+    },
+    "close": {
+      "n": 8,
+      "medianMs": 857,
+      "p95Ms": 899
+    }
+  },
+  "verify": {
+    "issue": {
+      "n": 13,
+      "medianMs": 9,
+      "p95Ms": 23
+    },
+    "step": {
+      "n": 16,
+      "medianMs": 11,
+      "p95Ms": 15
+    },
+    "transfer": {
+      "n": 25,
+      "medianMs": 11,
+      "p95Ms": 15
+    },
+    "claim": {
+      "n": 5,
+      "medianMs": 10,
+      "p95Ms": 13
+    },
+    "close": {
+      "n": 8,
+      "medianMs": 7.3,
+      "p95Ms": 12.8
+    }
+  },
+  "depth": [
+    {
+      "depth": 1,
+      "steps": 2,
+      "proveTotalMs": 1923,
+      "finalI": 2.6534,
+      "star": 0,
+      "buyerClaimMs": null,
+      "buyerVerifyMs": null
+    },
+    {
+      "depth": 2,
+      "steps": 3,
+      "proveTotalMs": 3826,
+      "finalI": 3.268,
+      "star": 0,
+      "buyerClaimMs": null,
+      "buyerVerifyMs": null
+    },
+    {
+      "depth": 3,
+      "steps": 4,
+      "proveTotalMs": 3762,
+      "finalI": 2.7816,
+      "star": 0,
+      "buyerClaimMs": null,
+      "buyerVerifyMs": null
+    },
+    {
+      "depth": 4,
+      "steps": 5,
+      "proveTotalMs": 4960,
+      "finalI": 3.3449,
+      "star": 0,
+      "buyerClaimMs": null,
+      "buyerVerifyMs": null
+    },
+    {
+      "depth": 5,
+      "steps": 6,
+      "proveTotalMs": 5935,
+      "finalI": 4.5323,
+      "star": 0,
+      "buyerClaimMs": null,
+      "buyerVerifyMs": null
+    },
+    {
+      "depth": 6,
+      "steps": 7,
+      "proveTotalMs": 8656,
+      "finalI": 4.2698,
+      "star": 0,
+      "buyerClaimMs": null,
+      "buyerVerifyMs": null
+    },
+    {
+      "depth": 7,
+      "steps": 8,
+      "proveTotalMs": 8644,
+      "finalI": 4.2702,
+      "star": 0,
+      "buyerClaimMs": null,
+      "buyerVerifyMs": null
+    },
+    {
+      "depth": 8,
+      "steps": 9,
+      "proveTotalMs": 9139,
+      "finalI": 4.5593,
+      "star": 0,
+      "buyerClaimMs": null,
+      "buyerVerifyMs": null
+    }
+  ],
+  "certificateOrders": [
+    {
+      "cert": "GSC26-001-1",
+      "I": 0.583,
+      "fiveStarClaimVerified": true
+    },
+    {
+      "cert": "GSC26-001-3",
+      "I": 0.8142,
+      "fiveStarClaimVerified": true
+    },
+    {
+      "cert": "GSC26-003-1",
+      "I": 1.0144,
+      "fiveStarClaimVerified": true
+    },
+    {
+      "cert": "GSC26-007-1",
+      "I": 1.12,
+      "fiveStarClaimVerified": true
+    },
+    {
+      "cert": "GSC26-008-1",
+      "I": 0.6332,
+      "fiveStarClaimVerified": true
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Processor understates its output intensity",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 5
+      }
+    },
+    {
+      "name": "Processor uses a lower GEI than its registered one",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 5
+      }
+    },
+    {
+      "name": "Input lot with a falsified (lower) intensity",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 5
+      }
+    },
+    {
+      "name": "More output than input (mass)",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 5
+      }
+    },
+    {
+      "name": "Sell more tonnes than the lot holds",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 5
+      }
+    },
+    {
+      "name": "Sell the same lot twice (double sale)",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "already spent (nullifier seen before)": 5
+      }
+    },
+    {
+      "name": "Sell someone else's lot",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 5
+      }
+    },
+    {
+      "name": "Edit the invoice after the proof (change invoice hash)",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "proof does not verify": 5
+      }
+    },
+    {
+      "name": "Redirect the sale to another buyer after the proof",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "proof does not verify": 5
+      }
+    },
+    {
+      "name": "Certificate holder sells beyond its certified tonnes",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 5
+      }
+    },
+    {
+      "name": "Certificate holder issues below its certified intensity",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 5
+      }
+    },
+    {
+      "name": "Mill replays an old pool state to reset its cap",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "already spent (nullifier seen before)": 5
+      }
+    },
+    {
+      "name": "Buyer claims a star the lot does not have",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 5
+      }
+    },
+    {
+      "name": "Forged proof (random numbers)",
+      "tries": 5,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "proof does not verify": 5
+      }
+    },
+    {
+      "name": "Mill closes its year before all verified output is on the ledger",
+      "tries": 8,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 8
+      }
+    },
+    {
+      "name": "Mill sells its whole year below its verified average, then closes",
+      "tries": 8,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 8
+      }
+    },
+    {
+      "name": "Mill closes using another plant's registration",
+      "tries": 8,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "no proof can be made (circuit constraint fails)": 8
+      }
+    },
+    {
+      "name": "Mill closes the same year twice",
+      "tries": 8,
+      "gotThrough": 0,
+      "stoppedBy": {
+        "registry check: This pool has already closed its year": 8
+      }
+    }
+  ],
+  "attacksTotal": {
+    "tries": 102,
+    "gotThrough": 0
+  },
+  "registry": {
+    "lots": 689,
+    "nullifiers": 179,
+    "accepted": 179,
+    "rejected": 25
+  },
+  "closeBench": {
+    "when": "2026-12-16T16:50:50.399Z",
+    "mills": 8
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "target": 2.1695,
+ "achieved": 2.05,
+ "credits": 119500,
+ "noCredits": 2.05,
+ "allSold": {
+  "shadow": 2.1695,
+  "greenLotT": 200000,
+  "greenI": 1.9,
+  "restI": 2.2369,
+  "restStar": "not eligible",
+  "ok": true
+ },
+ "halfSold": 2.1098,
+ "lateClaim": {
+  "caught": true,
+  "issues": 4,
+  "firstMsg": "Mill sold lot L00002 at 2.050 t/t, but after its earlier green lots and the CCTS credits it sold the rest of its steel must carry 2.170"
+ },
+ "lateWithRoom": {
+  "leftT": 500000,
+  "leftI": 2.289
+ },
+ "fail": 0
+}

@@ -1,0 +1,72 @@
+{
+ "INSOE0005CG": {
+  "name": "Bhilai Steel Plant",
+  "gei": 3.1487,
+  "pool": true
+ },
+ "INSOE0008KA": {
+  "name": "JSW Steel (Vijayanagar)",
+  "gei": 2.6178,
+  "pool": true
+ },
+ "INSOE0011MH": {
+  "name": "JSW Steel (Geetapuram)",
+  "gei": 2.7222,
+  "pool": true
+ },
+ "INSOE0249MH": {
+  "name": "Mahalaxmi TMT",
+  "gei": 0.5825,
+  "pool": false
+ },
+ "INSOE0023MH": {
+  "name": "JSW Steel (Salav)",
+  "gei": 0.9234,
+  "pool": false
+ },
+ "INSOE0243MH": {
+  "name": "Uttam Value Steels",
+  "gei": 0.1484,
+  "pool": false
+ },
+ "INSOE0250MH": {
+  "name": "Mahindra Sanyo Special Steel",
+  "gei": 0.2957,
+  "pool": false
+ },
+ "TRD0": {
+  "name": "Stockist 0",
+  "gei": 0,
+  "pool": false
+ },
+ "TRD1": {
+  "name": "Stockist 1",
+  "gei": 0,
+  "pool": false
+ },
+ "TRD2": {
+  "name": "Stockist 2",
+  "gei": 0,
+  "pool": false
+ },
+ "BUY0": {
+  "name": "Buyer 0",
+  "gei": 0,
+  "pool": false
+ },
+ "BUY1": {
+  "name": "Buyer 1",
+  "gei": 0,
+  "pool": false
+ },
+ "BUY2": {
+  "name": "Buyer 2",
+  "gei": 0,
+  "pool": false
+ },
+ "BUY3": {
+  "name": "Buyer 3",
+  "gei": 0,
+  "pool": false
+ }
+}

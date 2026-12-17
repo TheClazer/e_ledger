@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriSource</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22 L12 10 L18 18 L28 6" /><circle cx="28" cy="6" r="2.6"/></svg></span>
+    <div><div class="word">VeriSource</div><div class="tag">CBAM verify-or-default planner for Indian steel</div></div>
+  </div>
+  <nav id="nav">
+    <button data-view="plan" class="on">Plan</button>
+    <button data-view="map">Plant map</button>
+    <button data-view="india">India's share</button>
+    <button data-view="evidence">Evidence</button>
+    <button data-view="sources">Sources</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-plan" class="view on">
+    <aside class="rail" id="controls">
+      <h3>Market</h3>
+      <label class="field">Year <output id="o-year"></output><input type="range" id="year" min="2026" max="2034" step="1"></label>
+      <label class="field">Certificate price <output id="o-price"></output><input type="range" id="price" min="20" max="200" step="0.5"></label>
+      <label class="field">India default value, direct <output id="o-default_direct"></output><input type="range" id="default_direct" min="2.0" max="5.0" step="0.02"></label>
+      <p class="hint">4.28 tCO2e/t is the final 2026 value. Drag it down to test a revision.</p>
+      <div class="field">Benchmark for default declarations
+        <div class="seg" id="bench"><button data-v="BF-BOF">BF-BOF 1.370</button><button data-v="DRI-EAF">DRI-EAF 0.481</button></div>
+      </div>
+      <label class="field">India CCTS carbon price <output id="o-ccts_price"></output><input type="range" id="ccts_price" min="0" max="80" step="1"></label>
+      <p class="hint">Paid in India on emissions above the plant's target; deducted from CBAM under Reg. (EU) 2026/2498. No trades yet.</p>
+      <label class="field">Direct share of CCTS intensity <output id="o-direct_share"></output><input type="range" id="direct_share" min="0.6" max="1.0" step="0.05"></label>
+      <h3>Supplier pool</h3>
+      <div class="field">Plant types<div class="chips" id="segments"></div></div>
+      <details class="field states"><summary>States <span id="state-count">all</span></summary><div id="states" class="statelist"></div></details>
+      <label class="field">Candidate suppliers <output id="o-n"></output><input type="range" id="n" min="5" max="60" step="1"></label>
+      <label class="field">Demand, share of pool capacity <output id="o-demand_share"></output><input type="range" id="demand_share" min="0.1" max="0.9" step="0.05"></label>
+      <label class="field">Pool sample seed <input type="number" id="seed" min="0" max="100000"></label>
+      <h3>This year</h3>
+      <label class="field">Audit slots <output id="o-K"></output><input type="range" id="K" min="0" max="15" step="1"></label>
+      <label class="field">Audit fee per plant <output id="o-audit_fee"></output><input type="range" id="audit_fee" min="0" max="60000" step="500"></label>
+      <button class="run" id="run">Run planner</button>
+      <p class="hint">Every change re-runs the real planner on gazette data.</p>
+    </aside>
+
+    <div class="stage">
+      <div id="err" class="err" hidden></div>
+      <div class="verdict" id="verdict"><div class="skeleton">Planning</div></div>
+      <div class="kpis" id="kpis"></div>
+
+      <article class="card">
+        <header><h2>Audit sequence</h2><p>Each audit buys the plant's real intensity. The bar is what the model expected; the dot is what the gazette shows.</p></header>
+        <div id="audits"></div>
+      </article>
+
+      <div class="two">
+        <article class="card">
+          <header><h2>Policy comparison</h2><p>Total CBAM cost plus audit fees for the same pool and demand. Lower is better.</p></header>
+          <div id="policies"></div>
+        </article>
+        <article class="card">
+          <header><h2>This pool, 2026 to 2034</h2><p>CBAM cost per tonne as free allocation is phased out.</p></header>
+          <div id="traj"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <header><h2>Sourcing plan</h2><p>Least-cost split of demand across suppliers, with the declaration each one should file.</p></header>
+        <div id="plan" class="tablewrap"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="view-map" class="view">
+    <div class="maphead">
+      <div><h2>All 226 plants</h2><p id="map-sub"></p></div>
+      <label class="field inline">Year <output id="o-myear"></output><input type="range" id="myear" min="2026" max="2034" step="1" value="2026"></label>
+      <input type="search" id="q" placeholder="Search plant, registration or state">
+    </div>
+    <article class="card"><div id="scatter"></div><div class="legend"><span class="sw bf"></span>Blast furnace route <span class="sw dri"></span>DRI-based route <span class="sw def"></span>Default declaration cost</div></article>
+    <article class="card"><div id="maptable" class="tablewrap tall"></div></article>
+  </section>
+
+  <section id="view-india" class="view">
+    <div class="prose"><h2>How much of the CBAM bill can India keep?</h2>
+      <p>Since 5 November 2026, Reg. (EU) 2026/2498 lets importers deduct a carbon price already paid in India. It lists India's CCTS as a baseline-and-credit scheme, so only emissions above each plant's target carry a price. This page runs that rule on all 226 gazette plants.</p></div>
+    <div class="india">
+      <aside class="card controls">
+        <label class="field">Year <output id="o-iyear"></output><input type="range" id="iyear" min="2026" max="2034" step="1" value="2026"></label>
+        <label class="field">CCTS certificate price <output id="o-iccts"></output><input type="range" id="iccts" min="0" max="120" step="1" value="8"></label>
+        <p class="hint">Analysts expect Rs 400 to 1,200 per tonne at launch, about €4 to €12.</p>
+        <label class="field">Target tightening <output id="o-istr"></output><input type="range" id="istr" min="0.6" max="1" step="0.01" value="1"></label>
+        <p class="hint">1.00 is the June 2026 draft. 0.80 means targets 20% lower.</p>
+      </aside>
+      <div>
+        <div class="kpis" id="ikpis"></div>
+        <article class="card"><header><h2>Share of the CBAM bill deducted, by CCTS price</h2><p>Output-weighted over all 226 plants. The dot is your setting.</p></header><div id="icurve"></div></article>
+      </div>
+    </div>
+    <article class="card"><header><h2>Plant by plant</h2><p>Per tonne of steel exported. Sorted by the amount kept in India.</p></header><div id="itable" class="tablewrap tall"></div></article>
+  </section>
+
+  <section id="view-evidence" class="view">
+    <div class="prose"><h2>What the experiments show</h2><p>100 random pools of 30 real plants per setting. The planner learns only from plants outside each pool and is scored on real gazette intensities.</p></div>
+    <div id="evi" class="gallery"></div>
+  </section>
+
+  <section id="view-sources" class="view">
+    <div class="prose"><h2>Sources and assumptions</h2><div id="src"></div></div>
+  </section>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

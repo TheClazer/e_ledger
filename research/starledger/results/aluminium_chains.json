@@ -1,0 +1,101 @@
+{
+ "chains": 12,
+ "honestPass": 12,
+ "maxAbsErr": 3.552713678800501e-15,
+ "claimCaught": 12,
+ "doubleCaught": 12,
+ "carriedRange": [
+  14.6577,
+  20.7131
+ ],
+ "ratioRange": [
+  10.4,
+  17.5
+ ],
+ "rows": [
+  {
+   "rolling": "Hindalco Industries Limited (Taloja)",
+   "smelter": "Vedanta Ltd, Jharsuguda Smelter II",
+   "gazette": 1.3386,
+   "carried": 14.8313,
+   "ratio": 11.1
+  },
+  {
+   "rolling": "Hindalco Industries Limited (Taloja)",
+   "smelter": "Mahan Aluminium Plant, Singrauli",
+   "gazette": 1.3386,
+   "carried": 16.9687,
+   "ratio": 12.7
+  },
+  {
+   "rolling": "Hindalco Industries Limited (Taloja)",
+   "smelter": "BALCO, Korba",
+   "gazette": 1.3386,
+   "carried": 17.0515,
+   "ratio": 12.7
+  },
+  {
+   "rolling": "Hindalco Industries Limited (Taloja)",
+   "smelter": "Hindalco Hirakud Smelter",
+   "gazette": 1.3386,
+   "carried": 20.6145,
+   "ratio": 15.4
+  },
+  {
+   "rolling": "Hirakud FRP Plant, Hindalco Industries Ltd",
+   "smelter": "Vedanta Ltd, Jharsuguda Smelter II",
+   "gazette": 1.165,
+   "carried": 14.6577,
+   "ratio": 12.6
+  },
+  {
+   "rolling": "Hirakud FRP Plant, Hindalco Industries Ltd",
+   "smelter": "Mahan Aluminium Plant, Singrauli",
+   "gazette": 1.165,
+   "carried": 16.7951,
+   "ratio": 14.4
+  },
+  {
+   "rolling": "Hirakud FRP Plant, Hindalco Industries Ltd",
+   "smelter": "BALCO, Korba",
+   "gazette": 1.165,
+   "carried": 16.8779,
+   "ratio": 14.5
+  },
+  {
+   "rolling": "Hirakud FRP Plant, Hindalco Industries Ltd",
+   "smelter": "Hindalco Hirakud Smelter",
+   "gazette": 1.165,
+   "carried": 20.4409,
+   "ratio": 17.5
+  },
+  {
+   "rolling": "Hindalco Industries Limited - Mouda Works",
+   "smelter": "Vedanta Ltd, Jharsuguda Smelter II",
+   "gazette": 1.4372,
+   "carried": 14.9299,
+   "ratio": 10.4
+  },
+  {
+   "rolling": "Hindalco Industries Limited - Mouda Works",
+   "smelter": "Mahan Aluminium Plant, Singrauli",
+   "gazette": 1.4372,
+   "carried": 17.0673,
+   "ratio": 11.9
+  },
+  {
+   "rolling": "Hindalco Industries Limited - Mouda Works",
+   "smelter": "BALCO, Korba",
+   "gazette": 1.4372,
+   "carried": 17.1501,
+   "ratio": 11.9
+  },
+  {
+   "rolling": "Hindalco Industries Limited - Mouda Works",
+   "smelter": "Hindalco Hirakud Smelter",
+   "gazette": 1.4372,
+   "carried": 20.7131,
+   "ratio": 14.4
+  }
+ ]
+}

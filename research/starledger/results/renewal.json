@@ -1,0 +1,1551 @@
+{
+ "source": "NISST certificate lists as on 31.03.2026 (FY 2025-26) and 30.11.2026 (FY 2026-27); rule: MoS corrigendum, Gazette No. 101, 6 Apr 2026, para 12(ii)-(v)",
+ "fy26_units_with_tonnes": 75,
+ "counts": {
+  "renewed_same_or_better": 21,
+  "renewed_lower_star": 5,
+  "renewed_lower_green_same_star": 12,
+  "not_in_nov_list": 34,
+  "no_tonnes": 15,
+  "no_common_family": 0,
+  "lower_printed_star": 4,
+  "listed_without_tonnes": 3
+ },
+ "aprjun_exposure_t": {
+  "lower_star_t": 261712,
+  "absent_t": 1250395,
+  "lower_green_t": 444489,
+  "all_t": 3017045,
+  "excessC_lower": 70714,
+  "gap_window_t": 1192747
+ },
+ "renewals_issued_after_30_jun": 36,
+ "renewals_with_dates": 38,
+ "days_after_30_jun_median": 58,
+ "days_after_30_jun_max": 122,
+ "fy27_new_units": 23,
+ "band_edge_rows": [
+  {
+   "list": "30.11.2026",
+   "unit": "Gajkesari Steels & Alloys Pvt Ltd",
+   "greenness": "9.09",
+   "printed_star": "4"
+  },
+  {
+   "list": "30.11.2026",
+   "unit": "Bhagyalaxmi Rolling Mills Pvt Ltd",
+   "greenness": "9.09",
+   "printed_star": "3"
+  }
+ ],
+ "assumption": "even monthly sales: April to June = 3/12 of FY 2025-26 certified tonnes; name matching by hand",
+ "units": [
+  {
+   "unit": "Bhagyalaxmi Rolling Mills Pvt. Ltd., Jalna, Maharashtra",
+   "state": "Maharashtra",
+   "fy26_t": 317601,
+   "fy26_I": 1.7776,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Bhagyalaxmi Rolling Mills Pvt Ltd",
+   "fy27_I": 1.8236,
+   "fy27_star": 4,
+   "aprjun_t": 79400,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 317601,
+     "fy26_I": 1.7776,
+     "fy27_I": 2.0,
+     "fy26_star": 4,
+     "fy27_star": 3,
+     "fy26_printed": 4,
+     "fy27_printed": 3
+    }
+   ],
+   "fy27_issued": "2026-09-08",
+   "days_after_30_jun": 70,
+   "outcome": "lower star, same product family"
+  },
+  {
+   "unit": "Gajkesari Steel & Alloys Pvt Ltd, Jalna",
+   "state": "Maharashtra",
+   "fy26_t": 316234,
+   "fy26_I": 1.667,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Gajkesari Steels & Alloys Pvt Ltd",
+   "fy27_I": 2.0,
+   "fy27_star": 3,
+   "aprjun_t": 79058,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 305807,
+     "fy26_I": 1.6682,
+     "fy27_I": 2.0,
+     "fy26_star": 4,
+     "fy27_star": 3,
+     "fy26_printed": 4,
+     "fy27_printed": 4
+    }
+   ],
+   "fy27_issued": "2026-08-17",
+   "days_after_30_jun": 48,
+   "outcome": "lower star, same product family"
+  },
+  {
+   "unit": "Geetai Steels Pvt Ltd, Jalna",
+   "state": "Maharashtra",
+   "fy26_t": 145488,
+   "fy26_I": 1.5829,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Geetai Steel",
+   "fy27_I": 2.1001,
+   "fy27_star": 3,
+   "aprjun_t": 36372,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 145488,
+     "fy26_I": 1.5829,
+     "fy27_I": 2.1001,
+     "fy26_star": 5,
+     "fy27_star": 3,
+     "fy26_printed": 5,
+     "fy27_printed": 3
+    }
+   ],
+   "fy27_issued": "2026-10-01",
+   "days_after_30_jun": 93,
+   "outcome": "lower star, same product family"
+  },
+  {
+   "unit": "MS Metals & Steels Pvt Ltd, Ginigera, Koppal",
+   "state": "Karnataka",
+   "fy26_t": 162311,
+   "fy26_I": 1.5935,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "MS Metals & Steels Pvt Ltd",
+   "fy27_I": 1.6201,
+   "fy27_star": 4,
+   "aprjun_t": 40578,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 162311,
+     "fy26_I": 1.5935,
+     "fy27_I": 1.6201,
+     "fy26_star": 5,
+     "fy27_star": 4,
+     "fy26_printed": 5,
+     "fy27_printed": 4
+    }
+   ],
+   "fy27_issued": "2026-10-30",
+   "days_after_30_jun": 122,
+   "outcome": "lower star, same product family"
+  },
+  {
+   "unit": "German Green Steel and Power Limited, Kutch",
+   "state": "Gujarat",
+   "fy26_t": 115643,
+   "fy26_I": 1.5303,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "German Green Steel and Power Limited",
+   "fy27_I": 1.8,
+   "fy27_star": 4,
+   "aprjun_t": 28911,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 115643,
+     "fy26_I": 1.5303,
+     "fy27_I": 1.8,
+     "fy26_star": 5,
+     "fy27_star": 4,
+     "fy26_printed": 5,
+     "fy27_printed": 4
+    }
+   ],
+   "fy27_issued": "2026-09-15",
+   "days_after_30_jun": 77,
+   "outcome": "lower star, same product family"
+  },
+  {
+   "unit": "Tulsyan Nec Limited, Gummidipoondi",
+   "state": "Tamil Nadu",
+   "fy26_t": 122426,
+   "fy26_I": 1.3024,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 30606,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Unit M, Anjar, Kutch, Gujarat",
+   "state": "Gujarat",
+   "fy26_t": 94297,
+   "fy26_I": 1.2188,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 23574,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Surya Ferrous Alloys Pvt Ltd, Wada, Palghar",
+   "state": "Maharashtra",
+   "fy26_t": 476895,
+   "fy26_I": 1.5911,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 119224,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Shree Ramdoot Rollers Pvt Ltd, Bankura",
+   "state": "West Bengal",
+   "fy26_t": 137158,
+   "fy26_I": 1.9571,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 34290,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Ganraj Ispat Pvt. Ltd., Supa, Ahmednagar",
+   "state": "Maharashtra",
+   "fy26_t": 90866,
+   "fy26_I": 1.1106,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 22716,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "SKA Steel and Power Pvt. Ltd., Raipur",
+   "state": "Chhattisgarh",
+   "fy26_t": 68746,
+   "fy26_I": 1.9534,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 17186,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Shivkrupa Steel & Alloys Pvt Ltd, Palghar",
+   "state": "Maharashtra",
+   "fy26_t": 74264,
+   "fy26_I": 1.8258,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 18566,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Meenakshi Udyog (I) Pvt. Ltd., Egmore, Chennai",
+   "state": "Tamil Nadu",
+   "fy26_t": 143791,
+   "fy26_I": 0.5271,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 35948,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Shri Tirupati Steel Cast Limited, Hindupur",
+   "state": "Andhra Pradesh",
+   "fy26_t": 135157,
+   "fy26_I": 1.2846,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 33789,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "SKA Ispat Private Limited, Raipur",
+   "state": "Chhattisgarh",
+   "fy26_t": 74072,
+   "fy26_I": 2.072,
+   "fy26_star": 3,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 18518,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "MS Metals & Steel Pvt Ltd, Gummidipoondi",
+   "state": "Tamil Nadu",
+   "fy26_t": 155104,
+   "fy26_I": 1.2778,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 38776,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Radha Smelters Pvt Ltd., Chinna Shankarampet, Medak",
+   "state": "Telangana",
+   "fy26_t": 811648,
+   "fy26_I": 1.0319,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 202912,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "KD Iron and Steel Private Limited, Sotshil, Kamrup",
+   "state": "Assam",
+   "fy26_t": 59618,
+   "fy26_I": 1.0635,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 14904,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Arya Steels Rolling (I) Pvt. Ltd., Kagal, Kolhapur",
+   "state": "Maharashtra",
+   "fy26_t": 53144,
+   "fy26_I": 1.527,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 13286,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Prime Gold Steel & Power Ltd, Hosur, Krishnagiri",
+   "state": "Tamil Nadu",
+   "fy26_t": 82236,
+   "fy26_I": 1.1939,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 20559,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Chopra Alloys, Khanna, Ludhiana",
+   "state": "Punjab",
+   "fy26_t": 60918,
+   "fy26_I": 0.9132,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 15230,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Ambica Steels Limited - Unit II, Ghaziabad",
+   "state": "Uttar Pradesh",
+   "fy26_t": 20263,
+   "fy26_I": 1.6102,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 5066,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Ambica Steels Limited - Unit IV, Ghaziabad",
+   "state": "Uttar Pradesh",
+   "fy26_t": 6697,
+   "fy26_I": 1.3757,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 1674,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "A One Ispat Pvt Ltd, Gollapuram, Hindupur",
+   "state": "Andhra Pradesh",
+   "fy26_t": 111113,
+   "fy26_I": 1.5739,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 27778,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Mahalakshmi Profiles Private Limited, Kallakal village, Medak District",
+   "state": "Telangana",
+   "fy26_t": 116505,
+   "fy26_I": 2.1542,
+   "fy26_star": 3,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 29126,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "SMW Ispat Pvt. Ltd., Deoli, Wardha",
+   "state": "Maharashtra",
+   "fy26_t": 414706,
+   "fy26_I": 1.5838,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 103676,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Jai Raj Ispat Limited, Kurnool",
+   "state": "Andhra Pradesh",
+   "fy26_t": 117933,
+   "fy26_I": 2.1996,
+   "fy26_star": 3,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 29483,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Amman Try Sponge & Power (P) Limited, Tirupati",
+   "state": "Andhra Pradesh",
+   "fy26_t": 103209,
+   "fy26_I": 1.0534,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 25802,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Kaaveri Steels (I) Private Limited, Kuttalum Taluk",
+   "state": "Tamil Nadu",
+   "fy26_t": 44282,
+   "fy26_I": 1.294,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 11070,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Unit K, Mundhwa",
+   "state": "Maharashtra",
+   "fy26_t": 217451,
+   "fy26_I": 1.4908,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 54363,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Unit R, Kutch",
+   "state": "Gujarat",
+   "fy26_t": 150370,
+   "fy26_I": 2.1575,
+   "fy26_star": 3,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 37592,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Jailaxmi Casting & Alloys Pvt. Ltd., Sambhaji Nagar",
+   "state": "Maharashtra",
+   "fy26_t": 48164,
+   "fy26_I": 0.9704,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 12041,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "peekay Rolling Mills (P) Ltd, Kozhikode",
+   "state": "Kerala",
+   "fy26_t": 59376,
+   "fy26_I": 1.3979,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 14844,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Skyway Steel Industries, Ludhiana",
+   "state": "Punjab",
+   "fy26_t": 41757,
+   "fy26_I": 0.6501,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 10439,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "TK Steels, Paharuwal, Ludhiyana",
+   "state": "Punjab",
+   "fy26_t": 65344,
+   "fy26_I": 1.498,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 16336,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Laxcon Steels Ltd, Ahmedabad",
+   "state": "Gujarat",
+   "fy26_t": 60239,
+   "fy26_I": 1.3471,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 15060,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Alok Ingots (Mumbai) Pvt. Ltd., Wada, Palghar",
+   "state": "Maharashtra",
+   "fy26_t": 8189,
+   "fy26_I": 1.9716,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 2047,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Prime Steel Processors Private Ltd, Budhewal, Ludhiana",
+   "state": "Punjab",
+   "fy26_t": 444871,
+   "fy26_I": 1.6197,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 111218,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Unit S (Manufacturing)",
+   "state": "West Bengal",
+   "fy26_t": 330771,
+   "fy26_I": 2.1767,
+   "fy26_star": 3,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": null,
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 82693,
+   "outcome": "not in 30.11.2026 list"
+  },
+  {
+   "unit": "Arjas Modern Steel Private Limited, Mandi Gobindgarh, Fatehgarh Sahib",
+   "state": "Punjab",
+   "fy26_t": 60000,
+   "fy26_I": 1.5215,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Royal Sandur Green Steel Private Limited (Formerly Arjas Modern Steel Private Limited)",
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 15000,
+   "outcome": "renewed, tonnes not printed"
+  },
+  {
+   "unit": "Rasik Industries, Mandi Gobindgarh, Fatehgarh Sahib",
+   "state": "Punjab",
+   "fy26_t": 43523,
+   "fy26_I": 0.9264,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Rasik Industries",
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 10881,
+   "outcome": "renewed, tonnes not printed"
+  },
+  {
+   "unit": "Kisco Casting (India) Limited, Mandi Gobindgarh",
+   "state": "Punjab",
+   "fy26_t": 7080,
+   "fy26_I": 1.0648,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Kisco Casting (India) Limited",
+   "fy27_I": null,
+   "fy27_star": null,
+   "aprjun_t": 1770,
+   "outcome": "renewed, tonnes not printed"
+  },
+  {
+   "unit": "R L Steels & Energy Ltd, Chitegaon",
+   "state": "Maharashtra",
+   "fy26_t": 130200,
+   "fy26_I": 1.0956,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "R L Steels & energy Ltd",
+   "fy27_I": 1.3258,
+   "fy27_star": 5,
+   "aprjun_t": 32550,
+   "families": [
+    {
+     "family": "Bars, rods, forgings",
+     "fy26_t": 130200,
+     "fy26_I": 1.0956,
+     "fy27_I": 0.9585,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-18",
+   "days_after_30_jun": 49,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Kalika Steel Alloys Pvt Ltd, Jalna, Maharashtra",
+   "state": "Maharashtra",
+   "fy26_t": 272347,
+   "fy26_I": 1.5228,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Kalika Steel Alloys Pvt Ltd",
+   "fy27_I": 1.3389,
+   "fy27_star": 5,
+   "aprjun_t": 68087,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 272347,
+     "fy26_I": 1.5228,
+     "fy27_I": 1.3389,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-09-01",
+   "days_after_30_jun": 63,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Devashree Ispat (P) Limited, Elikatta, Shadnagar, Telangana",
+   "state": "Telangana",
+   "fy26_t": 309027,
+   "fy26_I": 1.4016,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Devashree Ispat Private Limited",
+   "fy27_I": 1.25,
+   "fy27_star": 5,
+   "aprjun_t": 77257,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 309027,
+     "fy26_I": 1.4016,
+     "fy27_I": 1.25,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-17",
+   "days_after_30_jun": 48,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "SRJ Peety Steels Private Limited, Jalna",
+   "state": "Maharashtra",
+   "fy26_t": 497999,
+   "fy26_I": 1.5741,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "SRJ Peety Steel Private Limited",
+   "fy27_I": 1.5101,
+   "fy27_star": 5,
+   "aprjun_t": 124500,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 497999,
+     "fy26_I": 1.5741,
+     "fy27_I": 1.5101,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-14",
+   "days_after_30_jun": 45,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Fortune Metals Limited, Mandi Gobindgarh, Fatehgarh Sahib",
+   "state": "Punjab",
+   "fy26_t": 142177,
+   "fy26_I": 0.7016,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Fortune Metals Limited",
+   "fy27_I": 0.66,
+   "fy27_star": 5,
+   "aprjun_t": 35544,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 142177,
+     "fy26_I": 0.7016,
+     "fy27_I": 0.66,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-13",
+   "days_after_30_jun": 44,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Jaideep Metallics and Alloys Pvt. Ltd., Wada, Palghar",
+   "state": "Maharashtra",
+   "fy26_t": 260323,
+   "fy26_I": 0.9083,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Jaideep Metallics and Alloys Pvt Ltd",
+   "fy27_I": 0.86,
+   "fy27_star": 5,
+   "aprjun_t": 65081,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 134189,
+     "fy26_I": 0.898,
+     "fy27_I": 0.86,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-12",
+   "days_after_30_jun": 43,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "JR Metal Chenai Ltd, Gummidipoondi, Thiruvallur",
+   "state": "Tamil Nadu",
+   "fy26_t": 163314,
+   "fy26_I": 0.7634,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "JR Metal Metal Chennai Ltd",
+   "fy27_I": 0.7425,
+   "fy27_star": 5,
+   "aprjun_t": 40828,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 163314,
+     "fy26_I": 0.7634,
+     "fy27_I": 0.723,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-09-29",
+   "days_after_30_jun": 91,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Suraj Fabrics ndustries Ltd, Bilaspur",
+   "state": "Himachal Pradesh",
+   "fy26_t": 86035,
+   "fy26_I": 0.9326,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Suraj Fabrics Industries Ltd",
+   "fy27_I": 0.8096,
+   "fy27_star": 5,
+   "aprjun_t": 21509,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 86035,
+     "fy26_I": 0.9326,
+     "fy27_I": 0.8096,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-09-09",
+   "days_after_30_jun": 71,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Agni Steels Private Limited, Erode",
+   "state": "Tamil Nadu",
+   "fy26_t": 164490,
+   "fy26_I": 0.453,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Agni Steels Private Limited, Erode",
+   "fy27_I": 0.3432,
+   "fy27_star": 5,
+   "aprjun_t": 41122,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 164490,
+     "fy26_I": 0.453,
+     "fy27_I": 0.3432,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-10",
+   "days_after_30_jun": 41,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Ambashakti Industries Ltd, Sikandrabad, Bulandshahar",
+   "state": "Uttar Pradesh",
+   "fy26_t": 251952,
+   "fy26_I": 1.2544,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Ambashakti Industries Limited, Bulandsahar",
+   "fy27_I": 0.979,
+   "fy27_star": 5,
+   "aprjun_t": 62988,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 251952,
+     "fy26_I": 1.2544,
+     "fy27_I": 0.979,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-12",
+   "days_after_30_jun": 43,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Ambashakti Udyog Limited, Banmore, Morena",
+   "state": "Madhya Pradesh",
+   "fy26_t": 138107,
+   "fy26_I": 1.8275,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Amba shakti Udyog, Morena",
+   "fy27_I": 1.3902,
+   "fy27_star": 5,
+   "aprjun_t": 34527,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 138107,
+     "fy26_I": 1.8275,
+     "fy27_I": 1.3902,
+     "fy26_star": 4,
+     "fy27_star": 5,
+     "fy26_printed": 4,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-01",
+   "days_after_30_jun": 32,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Unit S (Works), Purulia",
+   "state": "West Bengal",
+   "fy26_t": 87254,
+   "fy26_I": 2.1925,
+   "fy26_star": 3,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Unit S (Works), Purulia",
+   "fy27_I": 1.98,
+   "fy27_star": 4,
+   "aprjun_t": 21814,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 87254,
+     "fy26_I": 2.1925,
+     "fy27_I": 1.98,
+     "fy26_star": 3,
+     "fy27_star": 4,
+     "fy26_printed": 3,
+     "fy27_printed": 4
+    }
+   ],
+   "fy27_issued": "2026-09-03",
+   "days_after_30_jun": 65,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Unit S (Industries), Bamunara",
+   "state": "West Bengal",
+   "fy26_t": 183061,
+   "fy26_I": 2.191,
+   "fy26_star": 3,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Unit S (Industries), Bamunara",
+   "fy27_I": 1.3101,
+   "fy27_star": 5,
+   "aprjun_t": 45765,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 183061,
+     "fy26_I": 2.191,
+     "fy27_I": 1.3101,
+     "fy26_star": 3,
+     "fy27_star": 5,
+     "fy26_printed": 3,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-09-04",
+   "days_after_30_jun": 66,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Amba Shakti Steels Ltd",
+   "state": "Uttar Pradesh",
+   "fy26_t": 122143,
+   "fy26_I": 1.4797,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Amba Shakti Steels Ltd, Muzaffarnagar",
+   "fy27_I": 1.3706,
+   "fy27_star": 5,
+   "aprjun_t": 30536,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 122143,
+     "fy26_I": 1.4797,
+     "fy27_I": 1.3706,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-09-25",
+   "days_after_30_jun": 87,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Behari Lal Engineering Limited, Village-Salani, Mandi Gobindgarh",
+   "state": "Punjab",
+   "fy26_t": 17093,
+   "fy26_I": 1.2148,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Behari Lal Engineering Limited",
+   "fy27_I": 1.1027,
+   "fy27_star": 5,
+   "aprjun_t": 4273,
+   "families": [
+    {
+     "family": "Bars, rods, forgings",
+     "fy26_t": 17093,
+     "fy26_I": 1.2148,
+     "fy27_I": 1.1027,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-03",
+   "days_after_30_jun": 34,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Aarti Steel International Limited, Ludhiana",
+   "state": "Punjab",
+   "fy26_t": 560348,
+   "fy26_I": 1.6513,
+   "fy26_star": 4,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Aarti Steel International Ltd.",
+   "fy27_I": 0.5401,
+   "fy27_star": 5,
+   "aprjun_t": 140087,
+   "families": [
+    {
+     "family": "Bars, rods, forgings",
+     "fy26_t": 252061,
+     "fy26_I": 1.576,
+     "fy27_I": 0.5401,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-10-09",
+   "days_after_30_jun": 101,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Jay Bharat Steel Corporation, Anjar",
+   "state": "Gujarat",
+   "fy26_t": 25576,
+   "fy26_I": 1.2558,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Jay Bharat Steel Corporation: Anjar",
+   "fy27_I": 2.0353,
+   "fy27_star": 3,
+   "aprjun_t": 6394,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 25576,
+     "fy26_I": 1.2558,
+     "fy27_I": 1.0144,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-04-25",
+   "days_after_30_jun": -66,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Unit S (Industries), Angadpur",
+   "state": "West Bengal",
+   "fy26_t": 237635,
+   "fy26_I": 2.0605,
+   "fy26_star": 3,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Unit S (Industrie), Angadpur",
+   "fy27_I": 1.54,
+   "fy27_star": 5,
+   "aprjun_t": 59409,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 237635,
+     "fy26_I": 2.0605,
+     "fy27_I": 1.54,
+     "fy26_star": 3,
+     "fy27_star": 5,
+     "fy26_printed": 3,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-09-12",
+   "days_after_30_jun": 74,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Jai Raj Ispat Limited, Jeedimetla, Hyderabad",
+   "state": "Telangana",
+   "fy26_t": 124510,
+   "fy26_I": 1.5635,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Jai Raj Ispat Ltd",
+   "fy27_I": 1.4399,
+   "fy27_star": 5,
+   "aprjun_t": 31128,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 124510,
+     "fy26_I": 1.5635,
+     "fy27_I": 1.4399,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-10-17",
+   "days_after_30_jun": 109,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "Arun Vyapar Udyog Pvt Ltd, Gummidipoondi",
+   "state": "Tamil Nadu",
+   "fy26_t": 78354,
+   "fy26_I": 0.6901,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Arun Vyapar Pvt Ltd",
+   "fy27_I": 0.7068,
+   "fy27_star": 5,
+   "aprjun_t": 19588,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 78354,
+     "fy26_I": 0.6901,
+     "fy27_I": 0.6301,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-07-20",
+   "days_after_30_jun": 20,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "MITC Rolling Mills Private Limited, MIDC, Dindori, Nashik",
+   "state": "Maharashtra",
+   "fy26_t": 165425,
+   "fy26_I": 1.4311,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "MITC Rolling Mills Private Limited",
+   "fy27_I": 0.95,
+   "fy27_star": 5,
+   "aprjun_t": 41356,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 165425,
+     "fy26_I": 1.4311,
+     "fy27_I": 0.95,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-03",
+   "days_after_30_jun": 34,
+   "outcome": "same or better"
+  },
+  {
+   "unit": "ARS Steels and Alloys International Private Ltd, Gummidipoondi",
+   "state": "Tamil Nadu",
+   "fy26_t": 156898,
+   "fy26_I": 0.6424,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "ARS Steels and Alloys International Private Ltd, Gummidipoondi",
+   "fy27_I": 0.6866,
+   "fy27_star": 5,
+   "aprjun_t": 39224,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 156898,
+     "fy26_I": 0.6424,
+     "fy27_I": 0.6797,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-04-25",
+   "days_after_30_jun": -66,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "Rathi Steel and Metal Private Limited, Jalna, Maharashtra",
+   "state": "Maharashtra",
+   "fy26_t": 193155,
+   "fy26_I": 1.4054,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Rathi Steel & Metal Private Limited",
+   "fy27_I": 1.5902,
+   "fy27_star": 5,
+   "aprjun_t": 48289,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 193155,
+     "fy26_I": 1.4054,
+     "fy27_I": 1.5902,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-09-18",
+   "days_after_30_jun": 80,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "Bhagwati Steelcast Private Limited, Nashik, Maharashtra",
+   "state": "Maharashtra",
+   "fy26_t": 105928,
+   "fy26_I": 0.9918,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Bhagwati Steel Cast Pvt Ltd",
+   "fy27_I": 1.2231,
+   "fy27_star": 5,
+   "aprjun_t": 26482,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 105928,
+     "fy26_I": 0.9918,
+     "fy27_I": 1.1487,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-10-13",
+   "days_after_30_jun": 105,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "Guardian Castings Private Limited, Palghar, Maharashtra",
+   "state": "Maharashtra",
+   "fy26_t": 168385,
+   "fy26_I": 0.9702,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Guardian Castings Pvt. Ltd.: Palghar",
+   "fy27_I": 1.12,
+   "fy27_star": 5,
+   "aprjun_t": 42096,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 168385,
+     "fy26_I": 0.9702,
+     "fy27_I": 1.12,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-07-13",
+   "days_after_30_jun": 13,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "Prakash Ferrous Industries Pvt Ltd, Srikalahasti",
+   "state": "Andhra Pradesh",
+   "fy26_t": 223381,
+   "fy26_I": 0.9031,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Prakash Ferrous Industries Pvt Ltd",
+   "fy27_I": 0.92,
+   "fy27_star": 5,
+   "aprjun_t": 55845,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 223381,
+     "fy26_I": 0.9031,
+     "fy27_I": 0.92,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-08",
+   "days_after_30_jun": 39,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "Bhagwati Ferro Metal Private Limited, Malegaon, Nashik",
+   "state": "Maharashtra",
+   "fy26_t": 251268,
+   "fy26_I": 0.7612,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Bhagwati Ferro Metal Private Limited",
+   "fy27_I": 0.84,
+   "fy27_star": 5,
+   "aprjun_t": 62817,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 251268,
+     "fy26_I": 0.7612,
+     "fy27_I": 0.84,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-10-21",
+   "days_after_30_jun": 113,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "German TMX Private Limited (German TMT Private Limited), Viramgam, Ahmedabad",
+   "state": "Gujarat",
+   "fy26_t": 83257,
+   "fy26_I": 1.1436,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "German TMT Pvt Ltd",
+   "fy27_I": 1.1499,
+   "fy27_star": 5,
+   "aprjun_t": 20814,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 83257,
+     "fy26_I": 1.1436,
+     "fy27_I": 1.1499,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-09-15",
+   "days_after_30_jun": 77,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "Matsyodari Steel & Alloy Pvt Ltd, Jalna",
+   "state": "Maharashtra",
+   "fy26_t": 89218,
+   "fy26_I": 1.4744,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Matsyodari Steel & Alloy Pvt Ltd",
+   "fy27_I": 1.5699,
+   "fy27_star": 5,
+   "aprjun_t": 22304,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 89218,
+     "fy26_I": 1.4744,
+     "fy27_I": 1.5699,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-10-15",
+   "days_after_30_jun": 107,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "Metarolls Ispat Pvt Ltd, Jalna",
+   "state": "Maharashtra",
+   "fy26_t": 158270,
+   "fy26_I": 1.5805,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Metarolls Ispat Pvt Ltd",
+   "fy27_I": 1.5899,
+   "fy27_star": 5,
+   "aprjun_t": 39568,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 158270,
+     "fy26_I": 1.5805,
+     "fy27_I": 1.5899,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-12",
+   "days_after_30_jun": 43,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "Behari Lal Engineering Limited, Village-Turan, Mandi Gobindgarh",
+   "state": "Punjab",
+   "fy26_t": 245898,
+   "fy26_I": 1.0656,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Behari Lal Engineering Limited, Turan",
+   "fy27_I": 1.2399,
+   "fy27_star": 5,
+   "aprjun_t": 61474,
+   "families": [
+    {
+     "family": "Bars, rods, forgings",
+     "fy26_t": 142502,
+     "fy26_I": 1.0718,
+     "fy27_I": 1.2399,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-10",
+   "days_after_30_jun": 41,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "A One Steels India Limited, Gauribidanur",
+   "state": "Karnataka",
+   "fy26_t": 163966,
+   "fy26_I": 0.5854,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "A-One Steels India Limited",
+   "fy27_I": 0.8059,
+   "fy27_star": 5,
+   "aprjun_t": 40992,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 163966,
+     "fy26_I": 0.5854,
+     "fy27_I": 0.6699,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-27",
+   "days_after_30_jun": 58,
+   "outcome": "same star, less green"
+  },
+  {
+   "unit": "Metrolla Steels Pvt Ltd, Pezhakkappilly",
+   "state": "Kerala",
+   "fy26_t": 41727,
+   "fy26_I": 0.9636,
+   "fy26_star": 5,
+   "note": "unit-level stars mix products; outcome uses product families present in both years",
+   "fy27_unit": "Metrolla Steels Private Limited",
+   "fy27_I": 1.36,
+   "fy27_star": 5,
+   "aprjun_t": 10432,
+   "families": [
+    {
+     "family": "TMT bars",
+     "fy26_t": 41727,
+     "fy26_I": 0.9636,
+     "fy27_I": 1.36,
+     "fy26_star": 5,
+     "fy27_star": 5,
+     "fy26_printed": 5,
+     "fy27_printed": 5
+    }
+   ],
+   "fy27_issued": "2026-08-26",
+   "days_after_30_jun": 57,
+   "outcome": "same star, less green"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "pairs": [
+  {
+   "holder": "Jay Bharat Steel Corporation: Anjar",
+   "input": "HR Coils and Sheets",
+   "I_in": 1.998,
+   "product": "CR Coils and Sheets",
+   "I_out": 2.108,
+   "step": 0.11
+  },
+  {
+   "holder": "Salasar Iron & Steel Private Limited, Mahabubnagar",
+   "input": "Bar & rods",
+   "I_in": 1.544,
+   "product": "Bright Bars",
+   "I_out": 1.782,
+   "step": 0.238
+  },
+  {
+   "holder": "Salasar Iron & Steel Private Limited, Mahabubnagar",
+   "input": "Bar & rods",
+   "I_in": 1.544,
+   "product": "Heat Treated",
+   "I_out": 1.68,
+   "step": 0.136
+  },
+  {
+   "holder": "R L Steels & energy Ltd",
+   "input": "Bar & Rods",
+   "I_in": 0.829,
+   "product": "Heat treated Roll bars and all Rolled products",
+   "I_out": 1.08,
+   "step": 0.251
+  },
+  {
+   "holder": "R L Steels & energy Ltd",
+   "input": "Bar & Rods",
+   "I_in": 0.829,
+   "product": "Bright Bar (Drawn)",
+   "I_out": 0.891,
+   "step": 0.062
+  },
+  {
+   "holder": "R L Steels & energy Ltd",
+   "input": "Bar & Rods",
+   "I_in": 0.829,
+   "product": "Bright Bar (Peeling)",
+   "I_out": 0.97,
+   "step": 0.141
+  },
+  {
+   "holder": "A-One Steels India Limited",
+   "input": "Hot Rolled Bar",
+   "I_in": 1.45,
+   "product": "Heat Treated Product",
+   "I_out": 1.58,
+   "step": 0.13
+  },
+  {
+   "holder": "A-One Steels India Limited",
+   "input": "Hot Rolled Bar",
+   "I_in": 1.45,
+   "product": "Bright Bar (Drawn)",
+   "I_out": 1.69,
+   "step": 0.24
+  },
+  {
+   "holder": "A-One Steels India Limited",
+   "input": "Hot Rolled Bar",
+   "I_in": 1.45,
+   "product": "Bright Bar (Peeling)",
+   "I_out": 1.76,
+   "step": 0.31
+  },
+  {
+   "holder": "A-One Steels India Limited",
+   "input": "Hot Rolled Bar",
+   "I_in": 1.45,
+   "product": "Forged Flanges/Forged Products",
+   "I_out": 2.04,
+   "step": 0.59
+  }
+ ],
+ "n": 10,
+ "negative": 0,
+ "note": "chain links inferred from product names; not stated in the register"
+}

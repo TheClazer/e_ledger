@@ -1,0 +1,689 @@
+{
+ "chains": 112,
+ "honestPass": 112,
+ "maxAbsErr": 1.1102230246251565e-16,
+ "claimCaught": 112,
+ "doubleCaught": 112,
+ "ppcRange": [
+  0.5064,
+  0.6903
+ ],
+ "pscRange": [
+  0.2809,
+  0.4524
+ ],
+ "rows": [
+  {
+   "unit": "Ginigera Cement Works, UltraTech",
+   "cement": "PPC",
+   "gazette": 0.0028,
+   "carried": 0.5064
+  },
+  {
+   "unit": "Ginigera Cement Works, UltraTech",
+   "cement": "PSC",
+   "gazette": 0.0028,
+   "carried": 0.2809
+  },
+  {
+   "unit": "Orient Cement Jalgaon",
+   "cement": "PPC",
+   "gazette": 0.0086,
+   "carried": 0.5509
+  },
+  {
+   "unit": "Orient Cement Jalgaon",
+   "cement": "PSC",
+   "gazette": 0.0086,
+   "carried": 0.313
+  },
+  {
+   "unit": "J K Cement Works, Aligarh",
+   "cement": "PPC",
+   "gazette": 0.0115,
+   "carried": 0.5151
+  },
+  {
+   "unit": "J K Cement Works, Aligarh",
+   "cement": "PSC",
+   "gazette": 0.0115,
+   "carried": 0.2896
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Nagpur Grinding Unit",
+   "cement": "PPC",
+   "gazette": 0.0126,
+   "carried": 0.5549
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Nagpur Grinding Unit",
+   "cement": "PSC",
+   "gazette": 0.0126,
+   "carried": 0.317
+  },
+  {
+   "unit": "RCCPL Pvt. Ltd., Rae Bareli",
+   "cement": "PPC",
+   "gazette": 0.0128,
+   "carried": 0.5164
+  },
+  {
+   "unit": "RCCPL Pvt. Ltd., Rae Bareli",
+   "cement": "PSC",
+   "gazette": 0.0128,
+   "carried": 0.2909
+  },
+  {
+   "unit": "Ambuja Cements Ltd., Dadri",
+   "cement": "PPC",
+   "gazette": 0.0139,
+   "carried": 0.5562
+  },
+  {
+   "unit": "Ambuja Cements Ltd., Dadri",
+   "cement": "PSC",
+   "gazette": 0.0139,
+   "carried": 0.3183
+  },
+  {
+   "unit": "Wonder Cement Ltd., Jhajjar",
+   "cement": "PPC",
+   "gazette": 0.0159,
+   "carried": 0.5195
+  },
+  {
+   "unit": "Wonder Cement Ltd., Jhajjar",
+   "cement": "PSC",
+   "gazette": 0.0159,
+   "carried": 0.294
+  },
+  {
+   "unit": "UltraTech Cement Ltd., Jhajjar Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0159,
+   "carried": 0.5582
+  },
+  {
+   "unit": "UltraTech Cement Ltd., Jhajjar Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0159,
+   "carried": 0.3203
+  },
+  {
+   "unit": "Diamond Cements, Jhansi",
+   "cement": "PPC",
+   "gazette": 0.0169,
+   "carried": 0.5205
+  },
+  {
+   "unit": "Diamond Cements, Jhansi",
+   "cement": "PSC",
+   "gazette": 0.0169,
+   "carried": 0.295
+  },
+  {
+   "unit": "JK Cement, Jharli",
+   "cement": "PPC",
+   "gazette": 0.0171,
+   "carried": 0.5594
+  },
+  {
+   "unit": "JK Cement, Jharli",
+   "cement": "PSC",
+   "gazette": 0.0171,
+   "carried": 0.3215
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Bathinda Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0173,
+   "carried": 0.5209
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Bathinda Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0173,
+   "carried": 0.2954
+  },
+  {
+   "unit": "Ultra Tech Cement Ltd., Hotgi Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0178,
+   "carried": 0.5601
+  },
+  {
+   "unit": "Ultra Tech Cement Ltd., Hotgi Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0178,
+   "carried": 0.3222
+  },
+  {
+   "unit": "Suratgarh Grinding Unit, Shree Cement",
+   "cement": "PPC",
+   "gazette": 0.0182,
+   "carried": 0.5218
+  },
+  {
+   "unit": "Suratgarh Grinding Unit, Shree Cement",
+   "cement": "PSC",
+   "gazette": 0.0182,
+   "carried": 0.2963
+  },
+  {
+   "unit": "Star Cement Ltd., Guwahati Grinding Unit",
+   "cement": "PPC",
+   "gazette": 0.0182,
+   "carried": 0.5605
+  },
+  {
+   "unit": "Star Cement Ltd., Guwahati Grinding Unit",
+   "cement": "PSC",
+   "gazette": 0.0182,
+   "carried": 0.3226
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Roorkee Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0193,
+   "carried": 0.5229
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Roorkee Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0193,
+   "carried": 0.2974
+  },
+  {
+   "unit": "ACC Ltd., Thondebhavi Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0197,
+   "carried": 0.562
+  },
+  {
+   "unit": "ACC Ltd., Thondebhavi Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0197,
+   "carried": 0.3241
+  },
+  {
+   "unit": "Mejia Cement, Nuvoco Vistas",
+   "cement": "PPC",
+   "gazette": 0.02,
+   "carried": 0.5236
+  },
+  {
+   "unit": "Mejia Cement, Nuvoco Vistas",
+   "cement": "PSC",
+   "gazette": 0.02,
+   "carried": 0.2981
+  },
+  {
+   "unit": "Shree Cement Ltd., Bihar Cement Plant",
+   "cement": "PPC",
+   "gazette": 0.0207,
+   "carried": 0.563
+  },
+  {
+   "unit": "Shree Cement Ltd., Bihar Cement Plant",
+   "cement": "PSC",
+   "gazette": 0.0207,
+   "carried": 0.3251
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Bagheri Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0208,
+   "carried": 0.5244
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Bagheri Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0208,
+   "carried": 0.2989
+  },
+  {
+   "unit": "UltraTech Cement Ltd., Jharsuguda Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0208,
+   "carried": 0.5631
+  },
+  {
+   "unit": "UltraTech Cement Ltd., Jharsuguda Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0208,
+   "carried": 0.3252
+  },
+  {
+   "unit": "Ambuja Cements Ltd., Nalagarh",
+   "cement": "PPC",
+   "gazette": 0.021,
+   "carried": 0.5246
+  },
+  {
+   "unit": "Ambuja Cements Ltd., Nalagarh",
+   "cement": "PSC",
+   "gazette": 0.021,
+   "carried": 0.2991
+  },
+  {
+   "unit": "Dalmia Cement East Ltd., Bokaro",
+   "cement": "PPC",
+   "gazette": 0.0217,
+   "carried": 0.564
+  },
+  {
+   "unit": "Dalmia Cement East Ltd., Bokaro",
+   "cement": "PSC",
+   "gazette": 0.0217,
+   "carried": 0.3261
+  },
+  {
+   "unit": "Shree Cement Ltd., Bulandshahar Grinding Unit",
+   "cement": "PPC",
+   "gazette": 0.0218,
+   "carried": 0.5254
+  },
+  {
+   "unit": "Shree Cement Ltd., Bulandshahar Grinding Unit",
+   "cement": "PSC",
+   "gazette": 0.0218,
+   "carried": 0.2999
+  },
+  {
+   "unit": "Ambuja Cement Ltd., Ropar",
+   "cement": "PPC",
+   "gazette": 0.022,
+   "carried": 0.5643
+  },
+  {
+   "unit": "Ambuja Cement Ltd., Ropar",
+   "cement": "PSC",
+   "gazette": 0.022,
+   "carried": 0.3264
+  },
+  {
+   "unit": "Ambuja Cements Ltd., Sankrail",
+   "cement": "PPC",
+   "gazette": 0.0223,
+   "carried": 0.5259
+  },
+  {
+   "unit": "Ambuja Cements Ltd., Sankrail",
+   "cement": "PSC",
+   "gazette": 0.0223,
+   "carried": 0.3004
+  },
+  {
+   "unit": "West Bengal Cement Works, UltraTech",
+   "cement": "PPC",
+   "gazette": 0.0231,
+   "carried": 0.5654
+  },
+  {
+   "unit": "West Bengal Cement Works, UltraTech",
+   "cement": "PSC",
+   "gazette": 0.0231,
+   "carried": 0.3275
+  },
+  {
+   "unit": "Shree Cement Ltd., Khushkhera Grinding Unit",
+   "cement": "PPC",
+   "gazette": 0.0231,
+   "carried": 0.5267
+  },
+  {
+   "unit": "Shree Cement Ltd., Khushkhera Grinding Unit",
+   "cement": "PSC",
+   "gazette": 0.0231,
+   "carried": 0.3012
+  },
+  {
+   "unit": "Ambuja Cement Ltd., Farakka",
+   "cement": "PPC",
+   "gazette": 0.0237,
+   "carried": 0.566
+  },
+  {
+   "unit": "Ambuja Cement Ltd., Farakka",
+   "cement": "PSC",
+   "gazette": 0.0237,
+   "carried": 0.3281
+  },
+  {
+   "unit": "JK Lakshmi Cement Ltd., Grinding Unit, Jhajjar",
+   "cement": "PPC",
+   "gazette": 0.0239,
+   "carried": 0.5275
+  },
+  {
+   "unit": "JK Lakshmi Cement Ltd., Grinding Unit, Jhajjar",
+   "cement": "PSC",
+   "gazette": 0.0239,
+   "carried": 0.302
+  },
+  {
+   "unit": "Heidelberg Cement (I) Ltd., Damoh",
+   "cement": "PPC",
+   "gazette": 0.0241,
+   "carried": 0.5664
+  },
+  {
+   "unit": "Heidelberg Cement (I) Ltd., Damoh",
+   "cement": "PSC",
+   "gazette": 0.0241,
+   "carried": 0.3285
+  },
+  {
+   "unit": "UltraTech Nathdwara, Neem Ka Thana Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0245,
+   "carried": 0.5281
+  },
+  {
+   "unit": "UltraTech Nathdwara, Neem Ka Thana Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0245,
+   "carried": 0.3026
+  },
+  {
+   "unit": "Shree Jharkhand Cement Plant",
+   "cement": "PPC",
+   "gazette": 0.025,
+   "carried": 0.5673
+  },
+  {
+   "unit": "Shree Jharkhand Cement Plant",
+   "cement": "PSC",
+   "gazette": 0.025,
+   "carried": 0.3294
+  },
+  {
+   "unit": "Ultratech, Sonar Bangla Grinding Unit",
+   "cement": "PPC",
+   "gazette": 0.0253,
+   "carried": 0.5289
+  },
+  {
+   "unit": "Ultratech, Sonar Bangla Grinding Unit",
+   "cement": "PSC",
+   "gazette": 0.0253,
+   "carried": 0.3034
+  },
+  {
+   "unit": "Ultratech, Wanakbori Grinding Unit",
+   "cement": "PPC",
+   "gazette": 0.0274,
+   "carried": 0.5697
+  },
+  {
+   "unit": "Ultratech, Wanakbori Grinding Unit",
+   "cement": "PSC",
+   "gazette": 0.0274,
+   "carried": 0.3318
+  },
+  {
+   "unit": "Calcom Cement India Ltd., Lank",
+   "cement": "PPC",
+   "gazette": 0.0276,
+   "carried": 0.5312
+  },
+  {
+   "unit": "Calcom Cement India Ltd., Lank",
+   "cement": "PSC",
+   "gazette": 0.0276,
+   "carried": 0.3057
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Dankuni",
+   "cement": "PPC",
+   "gazette": 0.0296,
+   "carried": 0.5719
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Dankuni",
+   "cement": "PSC",
+   "gazette": 0.0296,
+   "carried": 0.334
+  },
+  {
+   "unit": "Durga HiTech Cement, Birla Corporation",
+   "cement": "PPC",
+   "gazette": 0.0316,
+   "carried": 0.5352
+  },
+  {
+   "unit": "Durga HiTech Cement, Birla Corporation",
+   "cement": "PSC",
+   "gazette": 0.0316,
+   "carried": 0.3097
+  },
+  {
+   "unit": "Kudithini Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0323,
+   "carried": 0.5746
+  },
+  {
+   "unit": "Kudithini Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0323,
+   "carried": 0.3367
+  },
+  {
+   "unit": "Ramco Cements Ltd., Raksachak",
+   "cement": "PPC",
+   "gazette": 0.0339,
+   "carried": 0.5375
+  },
+  {
+   "unit": "Ramco Cements Ltd., Raksachak",
+   "cement": "PSC",
+   "gazette": 0.0339,
+   "carried": 0.312
+  },
+  {
+   "unit": "My Home Industries, Mulakalapalli",
+   "cement": "PPC",
+   "gazette": 0.0347,
+   "carried": 0.577
+  },
+  {
+   "unit": "My Home Industries, Mulakalapalli",
+   "cement": "PSC",
+   "gazette": 0.0347,
+   "carried": 0.3391
+  },
+  {
+   "unit": "Ramco Cements Ltd., Gobburupalem",
+   "cement": "PPC",
+   "gazette": 0.0354,
+   "carried": 0.539
+  },
+  {
+   "unit": "Ramco Cements Ltd., Gobburupalem",
+   "cement": "PSC",
+   "gazette": 0.0354,
+   "carried": 0.3135
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Patliputra Cement",
+   "cement": "PPC",
+   "gazette": 0.0355,
+   "carried": 0.5778
+  },
+  {
+   "unit": "Ultratech Cement Ltd., Patliputra Cement",
+   "cement": "PSC",
+   "gazette": 0.0355,
+   "carried": 0.3399
+  },
+  {
+   "unit": "Emami Cement Ltd., Panagarh Grinding Unit",
+   "cement": "PPC",
+   "gazette": 0.0357,
+   "carried": 0.5393
+  },
+  {
+   "unit": "Emami Cement Ltd., Panagarh Grinding Unit",
+   "cement": "PSC",
+   "gazette": 0.0357,
+   "carried": 0.3138
+  },
+  {
+   "unit": "ACC Ltd., Tikaria Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0363,
+   "carried": 0.5786
+  },
+  {
+   "unit": "ACC Ltd., Tikaria Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0363,
+   "carried": 0.3407
+  },
+  {
+   "unit": "Kapilas Cement Manufacturing Works",
+   "cement": "PPC",
+   "gazette": 0.0368,
+   "carried": 0.5404
+  },
+  {
+   "unit": "Kapilas Cement Manufacturing Works",
+   "cement": "PSC",
+   "gazette": 0.0368,
+   "carried": 0.3149
+  },
+  {
+   "unit": "Bara Cement Works, Ultratech",
+   "cement": "PPC",
+   "gazette": 0.0387,
+   "carried": 0.581
+  },
+  {
+   "unit": "Bara Cement Works, Ultratech",
+   "cement": "PSC",
+   "gazette": 0.0387,
+   "carried": 0.3431
+  },
+  {
+   "unit": "Bengal Cement Works, Dalmia Cement (Bharat)",
+   "cement": "PPC",
+   "gazette": 0.0436,
+   "carried": 0.5472
+  },
+  {
+   "unit": "Bengal Cement Works, Dalmia Cement (Bharat)",
+   "cement": "PSC",
+   "gazette": 0.0436,
+   "carried": 0.3217
+  },
+  {
+   "unit": "JSW Cement Ltd., Kalinga Nagar",
+   "cement": "PPC",
+   "gazette": 0.0439,
+   "carried": 0.5862
+  },
+  {
+   "unit": "JSW Cement Ltd., Kalinga Nagar",
+   "cement": "PSC",
+   "gazette": 0.0439,
+   "carried": 0.3483
+  },
+  {
+   "unit": "NU Vista Ltd., Kalinga Nagar",
+   "cement": "PPC",
+   "gazette": 0.0458,
+   "carried": 0.5494
+  },
+  {
+   "unit": "NU Vista Ltd., Kalinga Nagar",
+   "cement": "PSC",
+   "gazette": 0.0458,
+   "carried": 0.3239
+  },
+  {
+   "unit": "ACC Ltd., Sindri Cement Works",
+   "cement": "PPC",
+   "gazette": 0.0475,
+   "carried": 0.5898
+  },
+  {
+   "unit": "ACC Ltd., Sindri Cement Works",
+   "cement": "PSC",
+   "gazette": 0.0475,
+   "carried": 0.3519
+  },
+  {
+   "unit": "Durgapur Cement Works, Birla Corporation",
+   "cement": "PPC",
+   "gazette": 0.0479,
+   "carried": 0.5515
+  },
+  {
+   "unit": "Durgapur Cement Works, Birla Corporation",
+   "cement": "PSC",
+   "gazette": 0.0479,
+   "carried": 0.326
+  },
+  {
+   "unit": "Shree Cement Ltd., Roorkee Grinding Unit",
+   "cement": "PPC",
+   "gazette": 0.0558,
+   "carried": 0.5981
+  },
+  {
+   "unit": "Shree Cement Ltd., Roorkee Grinding Unit",
+   "cement": "PSC",
+   "gazette": 0.0558,
+   "carried": 0.3602
+  },
+  {
+   "unit": "Jojobera Cement Plant, Nuvoco Vistas",
+   "cement": "PPC",
+   "gazette": 0.0659,
+   "carried": 0.5695
+  },
+  {
+   "unit": "Jojobera Cement Plant, Nuvoco Vistas",
+   "cement": "PSC",
+   "gazette": 0.0659,
+   "carried": 0.344
+  },
+  {
+   "unit": "JSWCL Salboni",
+   "cement": "PPC",
+   "gazette": 0.0745,
+   "carried": 0.6168
+  },
+  {
+   "unit": "JSWCL Salboni",
+   "cement": "PSC",
+   "gazette": 0.0745,
+   "carried": 0.3789
+  },
+  {
+   "unit": "ACC Ltd., Chaibasa",
+   "cement": "PPC",
+   "gazette": 0.1272,
+   "carried": 0.6308
+  },
+  {
+   "unit": "ACC Ltd., Chaibasa",
+   "cement": "PSC",
+   "gazette": 0.1272,
+   "carried": 0.4053
+  },
+  {
+   "unit": "JSW Cement Ltd., Vijaynagar Works",
+   "cement": "PPC",
+   "gazette": 0.148,
+   "carried": 0.6903
+  },
+  {
+   "unit": "JSW Cement Ltd., Vijaynagar Works",
+   "cement": "PSC",
+   "gazette": 0.148,
+   "carried": 0.4524
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+import { init, toI, toT, fmtI, H } from '../lib/core.mjs';
+import { Registry } from '../lib/registry.mjs';
+import { Wallet } from '../lib/wallet.mjs';
+import { nodeProve, localClient } from '../lib/local.mjs';
+await init();
+const reg = new Registry(), cl = localClient(reg);
+const mill = new Wallet('mill', cl, nodeProve), coat = new Wallet('coater', cl, nodeProve), buyer = new Wallet('buyer', cl, nodeProve);
+// small pool so the year close is quick: 5000 t at 2.2701
+const r1 = reg.registerPlant({ id: 1n, gei: toI(2.2701), cap: toT(5000), minI: 0n, pk: mill.pk, pool: true });
+mill.setPlant({ id: 1n, gei: toI(2.2701), cap: toT(5000), minI: 0n, pool: true, ...r1 });
+const r2 = reg.registerPlant({ id: 251n, gei: toI(0.1739), cap: toT(1203926), minI: 0n, pk: coat.pk, pool: false });
+coat.setPlant({ id: 251n, gei: toI(0.1739), cap: toT(1203926), minI: 0n, pool: false, ...r2 });
+const show = (k, t) => console.log(k.padEnd(40), t.ok ? 'ACCEPTED' : 'STOPPED', t.stage, t.reason || '', t.proveMs ? Math.round(t.proveMs) + 'ms' : '', t.verifyMs ?? '');
+let t = await mill.issue({ I: toI(1.97), t: toT(1000) }); show('issue 1000 t at 1.97', t);
+const inv = H(1n, 2026n);
+t = await mill.sell({ at: t.lot.at, toPk: coat.pk, tSold: toT(1000), invoiceHash: inv }); show('sell', t); coat.receive(t.opening);
+t = await coat.process({ ins: [{ at: t.opening.at, use: toT(800) }], outT: toT(800 / 1.05) }); show('process', t); console.log(' GI', fmtI(t.lot.I));
+t = await coat.process({ ins: [{ at: [...coat.lots.keys()][0], use: toT(100) }], outT: toT(95) }, { tamper: x => { x.outI = BigInt(x.outI) - 500n; } }); show('cheat understate', t);
+console.log('remainder intensity needed', fmtI(mill.remainderI()));
+let c = await mill.close(); show('close too early', c);
+t = await mill.issue({ I: toI(1.97), t: toT(4000) }, { dryRun: false }); show('issue rest at 1.97', t);
+c = await mill.close(); show('close after cheap remainder', c);
+process.exit(0);

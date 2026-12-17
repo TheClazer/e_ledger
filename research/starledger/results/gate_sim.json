@@ -1,0 +1,63 @@
+{
+ "generated": "2026-12-16",
+ "networks": 300,
+ "honest": {
+  "runs": 300,
+  "invoices": 23428,
+  "flagged": 0,
+  "slag": 851,
+  "slagFlagged": 0,
+  "usPerInvoice": 1.07
+ },
+ "cheats": {
+  "b2b_bare": {
+   "label": "Rest sold on a B2B e-invoice, no carbon fields",
+   "runs": 265,
+   "gate": 265,
+   "yearClose": 265,
+   "either": 265
+  },
+  "b2b_pipe_ch72": {
+   "label": "Same, billed as pipes (HSN 7306) against a chapter-72-only rule",
+   "runs": 265,
+   "gate": 0,
+   "yearClose": 265,
+   "either": 265
+  },
+  "b2b_pipe_full": {
+   "label": "Same, billed as pipes (HSN 7306) against the full heading list",
+   "runs": 265,
+   "gate": 265,
+   "yearClose": 265,
+   "either": 265
+  },
+  "b2b_borrowed": {
+   "label": "Fields copied from another seller's real lot",
+   "runs": 265,
+   "gate": 265,
+   "yearClose": 265,
+   "either": 265
+  },
+  "b2b_invented": {
+   "label": "Fields filled with a lot that is not in the log",
+   "runs": 265,
+   "gate": 265,
+   "yearClose": 265,
+   "either": 265
+  },
+  "b2c": {
+   "label": "Rest sold to unregistered buyers (B2C, not e-invoiced)",
+   "runs": 265,
+   "gate": 0,
+   "yearClose": 265,
+   "either": 265
+  },
+  "slag_misclass": {
+   "label": "Rest billed as slag (HSN 2618)",
+   "runs": 265,
+   "gate": 0,
+   "yearClose": 265,
+   "either": 265
+  }
+ }
+}

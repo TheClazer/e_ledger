@@ -1,0 +1,28 @@
+{
+ "verified": {
+  "I": 2.145,
+  "star": "3-star",
+  "ok": true
+ },
+ "declared": {
+  "I": 1.725,
+  "starField": "undecided: imported input without a verified value",
+  "ok": true
+ },
+ "mixed": {
+  "I": 2.1292,
+  "undecided": true
+ },
+ "cheats": {
+  "unknownBill": true,
+  "someoneElsesBill": true,
+  "overdrawBill": true,
+  "injectedUnknownBill": true,
+  "injectedSomeoneElsesBill": true,
+  "injectedOverdraw": true,
+  "starOnUndecided": true,
+  "basisEditedLater": true
+ },
+ "cheatsCaught": 8,
+ "cheatsTried": 8
+}

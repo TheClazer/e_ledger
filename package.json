@@ -1,0 +1,28 @@
+{
+  "name": "zk-starledger",
+  "version": "1.0.0",
+  "description": "Zero-knowledge green steel registry: firms prove each step of the supply chain; the registry only checks proofs.",
+  "main": "app/server.mjs",
+  "scripts": {
+    "start": "bash run.sh",
+    "test": "bash test.sh",
+    "bench": "node scripts/bench.mjs && node scripts/bench_close.mjs 8",
+    "setup": "bash scripts/setup_circuits.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "circom2": "^0.2.23",
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "snarkjs": "^0.8.0"
+  },
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "jsdom": "^25.0.1"
+  }
+}

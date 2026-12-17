@@ -1,0 +1,34 @@
+{
+ "register_rows": 107,
+ "certified_t": 11135885.0,
+ "outside_ch72_t": 91795.0,
+ "outside_ch72_pct": 0.82,
+ "rows_outside": 4,
+ "detail": [
+  {
+   "unit": "Behari Lal Engineering Limited",
+   "product": "Rolling Mill Rolls and Castings",
+   "qty_t": 18979.0,
+   "heading": "8455 30 (rolls) / 7325 (castings)"
+  },
+  {
+   "unit": "A-One Steels India Limited",
+   "product": "Seamless Pipes",
+   "qty_t": 3312.0,
+   "heading": "7304"
+  },
+  {
+   "unit": "A-One Steels India Limited",
+   "product": "Forged Flanges/Forged Products",
+   "qty_t": 2277.0,
+   "heading": "7307 (or 7326)"
+  },
+  {
+   "unit": "Balbir Rolling Mills Private Limited",
+   "product": "Pipes",
+   "qty_t": 67227.0,
+   "heading": "7305/7306"
+  }
+ ],
+ "note": "Forged bars, bright bars, sections and heat-treated bars are taken as chapter 72 (7214, 7215, 7216, 7228); \"Forged\" alone is ambiguous and left in chapter 72."
+}

@@ -1,0 +1,1 @@
+500 random instances, worst relative gap vs LP solver: 1.12e-15

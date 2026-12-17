@@ -1,0 +1,17 @@
+import fs from 'fs';
+import { buildNetwork } from './core/fuzz.js';
+import { irpGate, registryOf, isSteelHsn } from './core/gate.js';
+const rows = JSON.parse(fs.readFileSync(new URL('./data/plants.json', import.meta.url)));
+let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } };
+const { L, M, T } = buildNetwork(rows, 3); const R = registryOf(L);
+for (const { inv } of L.invoices.values()) ok(irpGate(inv, R).ok, 'honest invoice passes ' + inv.DocDtls.No);
+const g = L.plants.get(M[0]).gstin, tg = L.plants.get(T[0]).gstin;
+const bare = h => ({ TranDtls: { SupTyp: 'B2B' }, SellerDtls: { Gstin: g }, ItemList: [{ SlNo: '1', HsnCd: h }] });
+ok(!irpGate(bare('72142090'), R).ok, 'bare TMT from a registered mill is stopped');
+ok(!irpGate(bare('73063090'), R).ok, 'bare pipe is stopped with the full list');
+ok(irpGate(bare('73063090'), R, { hsnList: ['72'] }).ok, 'chapter-72-only rule misses the pipe');
+ok(irpGate(bare('26180000'), R).ok, 'slag is not steel');
+ok(irpGate({ ...bare('72142090'), TranDtls: { SupTyp: 'B2C' } }, R).reported === false, 'B2C never reaches the IRP');
+ok(irpGate({ ...bare('72142090'), SellerDtls: { Gstin: tg } }, R).ok, 'unregistered stockist is not gated');
+ok(isSteelHsn('845530') && !isSteelHsn('8455'), 'rolls for rolling mills, not all of 8455');
+console.log(fail ? `${fail} failed` : 'gate: all passed'); process.exit(fail ? 1 : 0);

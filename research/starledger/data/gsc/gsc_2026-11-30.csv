@@ -1,0 +1,108 @@
+sno,unit,state,qty_mt,product,greenness_pct,star,issue_date,validity
+1,"ARS Steels and Alloys International Private Ltd, Gummidipoondi",Tamil Nadu,188338,TMT Bars,73.5,5,25-Apr-26,31-Mar-27
+1,"ARS Steels and Alloys International Private Ltd, Gummidipoondi",Tamil Nadu,17179,MS Round Bars,62.88,5,25-Apr-26,31-Mar-27
+1,"ARS Steels and Alloys International Private Ltd, Gummidipoondi",Tamil Nadu,135401,TMT Bars,62.99,5,25-Apr-26,31-Mar-27
+2,"Vardhman Adarsh Ispat Private Limited, Mandi Gobindgarh",Punjab,,,,,25-Apr-26,31-Mar-27
+3,Jay Bharat Steel Corporation: Anjar,Gujarat,43690,TMT Bars,53.89,5,25-Apr-26,31-Mar-27
+3,Jay Bharat Steel Corporation: Anjar,Gujarat,400000,HR Coils and Sheets,9.18,4,25-Apr-26,31-Mar-27
+3,Jay Bharat Steel Corporation: Anjar,Gujarat,400000,CR Coils and Sheets,4.2,3,25-Apr-26,31-Mar-27
+3,Jay Bharat Steel Corporation: Anjar,Gujarat,200000,Plates,0.54,3,25-Apr-26,31-Mar-27
+4,"ArcelorMittal Nippon Steel India Pvt Ltd, Hazira",Gujarat,,,,,25-Apr-26,31-Mar-27
+5,"Salasar Iron & Steel Private Limited, Mahabubnagar",Telangana,149368,TMT Bars,18.06,4,03-Jul-26,31-Mar-27
+5,"Salasar Iron & Steel Private Limited, Mahabubnagar",Telangana,73893,Bar & rods,29.81,5,03-Jul-26,31-Mar-27
+5,"Salasar Iron & Steel Private Limited, Mahabubnagar",Telangana,8349,Bright Bars,18.99,4,03-Jul-26,31-Mar-27
+5,"Salasar Iron & Steel Private Limited, Mahabubnagar",Telangana,3277,Heat Treated,23.65,4,03-Jul-26,31-Mar-27
+6,Royal Sandur Green Steel Private Limited (Formerly Arjas Modern Steel Private Limited),Punjab,,,,,07-Jul-26,31-Mar-27
+7,Guardian Castings Pvt. Ltd.: Palghar,Maharashtra,176788,TMT Bars,49.09,5,13-Jul-26,31-Mar-27
+8,RD TMT Steels India Pvt Ltd,Karnataka,63614,TMT Bars,71.22,5,15-Jul-26,31-Mar-27
+9,Arun Vyapar Pvt Ltd,Tamil Nadu,90062,TMT Bars,71.36,5,20-Jul-26,31-Mar-27
+9,Arun Vyapar Pvt Ltd,Tamil Nadu,1154,Forged,27.73,5,20-Jul-26,31-Mar-27
+9,Arun Vyapar Pvt Ltd,Tamil Nadu,5701,Forged Heat-Treated,20.91,4,21-Jul-26,31-Mar-27
+10,Punjab Hammers Pvt Ltd,Punjab,,,,,03-Aug-26,31-Mar-27
+11,Punjab General Industries Private Limited,Haryana,28231,Bar & Rods,60.45,5,28-Jul-26,31-Mar-27
+12,Unit P,Karnataka,163140,TMT Bars,27.73,5,29-Jul-26,31-Mar-27
+13,"Amba shakti Udyog, Morena",Madhya Pradesh,154448,TMT Bars,36.81,5,01-Aug-26,31-Mar-27
+14,KJ Steel Rolling Mills,Punjab,43638,Flat Bars,52.27,5,01-Aug-26,31-Mar-27
+15,Behari Lal Engineering Limited,Punjab,18979,Rolling Mill Rolls and Castings,47.27,5,03-Aug-26,31-Mar-27
+15,Behari Lal Engineering Limited,Punjab,3158,Bright Bars,54.09,5,03-Aug-26,31-Mar-27
+15,Behari Lal Engineering Limited,Punjab,5156,Forged Bars,41.81,5,03-Aug-26,31-Mar-27
+15,Behari Lal Engineering Limited,Punjab,16698,Heat Treated Bars,54.54,5,03-Aug-26,31-Mar-27
+16,Kisco Casting (India) Limited,Punjab,,,,,,
+17,MITC Rolling Mills Private Limited,Maharashtra,206023,TMT Bars,56.82,5,03-Aug-26,31-Mar-27
+18,Sakthi Ferro Alloys India Pvt Ltd,Andhra Pradesh,109124,TMT Bars,67.27,5,05-Aug-26,31-Mar-27
+19,Viraj Profiles Private Limited,Maharashtra,,,,,05-Aug-26,31-Mar-27
+20,Renny Strips Limited,Punjab,,,,,05-Aug-26,31-Mar-27
+21,Sakthi Steel Industries Limited,Tamil Nadu,92467,TMT Bars,91.36,5,05-Aug-26,31-Mar-27
+22,Prakash Ferrous Industries Pvt Ltd,Andhra Pradesh,199687,TMT Bars,58.18,5,08-Aug-26,31-Mar-27
+23,"Agni Steels Private Limited, Erode",Tamil Nadu,175832,TMT Bars,84.4,5,10-Aug-26,31-Mar-27
+24,"Behari Lal Engineering Limited, Turan",Punjab,53316,"Bars(Round, Hex, Flat, Square, Hexagons)",43.64,5,10-Aug-26,31-Mar-27
+25,"Ambashakti Industries Limited, Bulandsahar",Uttar Pradesh,279854,TMT Bars,55.5,5,12-Aug-26,31-Mar-27
+26,Metarolls Ispat Pvt Ltd,Maharashtra,155225,TMT Bars,27.73,5,12-Aug-26,31-Mar-27
+27,Jaideep Metallics and Alloys Pvt Ltd,Maharashtra,131508,TMT Bars,60.91,5,12-Aug-26,31-Mar-27
+28,Fortune Metals Limited,Punjab,129109,TMT Bars,70,5,13-Aug-26,31-Mar-27
+29,Shri Khatu Shyam Alloys Pvt. Ltd.,Silvassa,77648,TMT Bars,34.09,5,17-Aug-26,31-Mar-27
+30,Devashree Ispat Private Limited,Telangana,315116,TMT Bars,43.18,5,17-Aug-26,31-Mar-27
+31,SRJ Peety Steel Private Limited,Maharashtra,499705,TMT Bars,31.36,5,14-Aug-26,31-Mar-27
+32,Gajkesari Steels & Alloys Pvt Ltd,Maharashtra,293455,TMT Bars,9.09,4,17-Aug-26,31-Mar-27
+33,R L Steels & energy Ltd,Maharashtra,118102,Heat treated Roll bars and all Rolled products,50.9,5,18-Aug-26,31-Mar-27
+33,R L Steels & energy Ltd,Maharashtra,367773,TMT Bars,30,5,18-Aug-26,31-Mar-27
+33,R L Steels & energy Ltd,Maharashtra,53208,Structural Steel,30,5,18-Aug-26,31-Mar-27
+33,R L Steels & energy Ltd,Maharashtra,112235,Bar & Rods,62.3,5,18-Aug-26,31-Mar-27
+33,R L Steels & energy Ltd,Maharashtra,772,Bright Bar (Drawn),59.5,5,18-Aug-26,31-Mar-27
+33,R L Steels & energy Ltd,Maharashtra,14346,Bright Bar (Peeling),55.9,5,18-Aug-26,31-Mar-27
+34,SRMB Srijan Private Limited,West Bengal,,,,,19-Aug-26,31-Mar-27
+35,Arora Iron & Steel Rolling Mills Private Limited,Punjab,,,,,24-Aug-26,31-Mar-27
+36,Metrolla Steels Private Limited,Kerala,43524,TMT Bars,38.18,5,26-Aug-26,31-Mar-27
+37,A-One Steels India Limited,Karnataka,180351,TMT Bars,69.55,5,27-Aug-26,31-Mar-27
+37,A-One Steels India Limited,Karnataka,8402,Hot Rolled Bar,34.1,5,27-Aug-26,31-Mar-27
+37,A-One Steels India Limited,Karnataka,3441,Heat Treated Product,28.18,5,27-Aug-26,31-Mar-27
+37,A-One Steels India Limited,Karnataka,1765,Bright Bar (Drawn),23.18,4,27-Aug-26,31-Mar-27
+37,A-One Steels India Limited,Karnataka,8735,Bright Bar (Peeling),20,4,27-Aug-26,31-Mar-27
+37,A-One Steels India Limited,Karnataka,3312,Seamless Pipes,11.82,4,27-Aug-26,31-Mar-27
+37,A-One Steels India Limited,Karnataka,2277,Forged Flanges/Forged Products,7.27,3,27-Aug-26,31-Mar-27
+38,Jay Jagdamba Limited,Maharashtra,,,,,27-Aug-26,31-Mar-27
+39,Kalika Steel Alloys Pvt Ltd,Maharashtra,317164,TMT Bars,39.14,5,01-Sep-26,31-Mar-27
+40,Triveni Iron and Steel Industries Private Limited,Gujarat,9962,Bar & Rods,5,3,03-Sep-26,31-Mar-27
+41,"Unit S (Works), Purulia",West Bengal,295942,TMT Bars,10,4,03-Sep-26,31-Mar-27
+42,"Unit S (Industries), Bamunara",West Bengal,172817,TMT Bars,40.45,5,04-Sep-26,31-Mar-27
+43,Bhagyalaxmi Rolling Mills Pvt Ltd,Maharashtra,400243,TMT Bars,9.09,3,08-Sep-26,31-Mar-27
+43,Bhagyalaxmi Rolling Mills Pvt Ltd,Maharashtra,26383,Strips (Flat),65,5,08-Sep-26,31-Mar-27
+43,Bhagyalaxmi Rolling Mills Pvt Ltd,Maharashtra,37745,"Bars ( Round, Square, Hexagonal)",68.64,5,08-Sep-26,31-Mar-27
+44,Sharu Industries Private Limited,Punjab,,,,,09-Sep-26,31-Mar-27
+45,"Unit S (Industrie), Angadpur",West Bengal,223335,TMT Bars,30,5,12-Sep-26,31-Mar-27
+46,German TMT Pvt Ltd,Gujarat,109492,TMT Bars,47.73,5,15-Sep-26,31-Mar-27
+47,German Green Steel and Power Limited,Gujarat,129639,TMT Bars,18.18,4,15-Sep-26,31-Mar-27
+48,SBF Ispat Private Limited,Rajasthan,186087,TMT Bars,76.22,5,16-Sep-26,31-Mar-27
+49,Anjar TMT Steel Private Limited,Gujarat,9782,TMT Bars,33.18,5,17-Sep-26,31-Mar-27
+50,Rathi Steel & Metal Private Limited,Maharashtra,172559,TMT Bars,27.72,5,18-Sep-26,31-Mar-27
+51,Suraj Fabrics Industries Ltd,Himachal Pradesh,78662,TMT Bars,63.2,5,09-Sep-26,31-Mar-27
+52,"Amba Shakti Steels Ltd, Muzaffarnagar",Uttar Pradesh,172853,TMT Bars,37.7,5,25-Sep-26,31-Mar-27
+53,JR Metal Metal Chennai Ltd,Tamil Nadu,175313,TMT Bars,70.4,5,29-Sep-26,31-Mar-27
+53,JR Metal Metal Chennai Ltd,Tamil Nadu,107137,TMT Bars,61.8,5,29-Sep-26,31-Mar-27
+53,JR Metal Metal Chennai Ltd,Tamil Nadu,35052,Structural Steel,59.1,5,29-Sep-26,31-Mar-27
+54,Salsan Steels Pvt Ltd,Himachal Pradesh,,,,,01-Oct-26,31-Mar-27
+55,Geetai Steel,Maharashtra,110685,TMT Bars,4.54,3,01-Oct-26,31-Mar-27
+56,Aarti Steel International Ltd.,Punjab,112025,Bar & Rods,75.45,5,09-Oct-26,31-Mar-27
+57,Bhagwati Steel Cast Pvt Ltd,Maharashtra,97321,TMT Bars,55.91,5,13-Oct-26,31-Mar-27
+57,Bhagwati Steel Cast Pvt Ltd,Maharashtra,55866,TMT Bars,33.64,5,13-Oct-26,31-Mar-27
+57,Bhagwati Steel Cast Pvt Ltd,Maharashtra,31102,"Light Structural Products (Angle, Channel & Flats)",27.73,5,13-Oct-26,31-Mar-27
+58,Kashi Vishwanath Steels Pvt. Limited,Uttarakhand,,,,,14-Oct-26,31-Mar-27
+59,Matsyodari Steel & Alloy Pvt Ltd,Maharashtra,147776,TMT Bars,28.64,5,15-Oct-26,31-Mar-27
+60,Jai Raj Ispat Ltd,Telangana,115420,TMT Bars,34.55,5,17-Oct-26,31-Mar-27
+61,Shivali Udyog (I) Limited,Chhattisgarh,48155,TMT Bars,0.9,3,21-Oct-26,31-Mar-27
+62,Bhagwati Ferro Metal Private Limited,Maharashtra,272725,TMT Bars,61.82,5,21-Oct-26,31-Mar-27
+63,Goa Ispat Private Limited,Goa,69662,TMT Bars,1.82,3,21-Oct-26,31-Mar-27
+64,Balbir Rolling Mills Private Limited,Gujarat,73350,TMT Bars,11.81,4,21-Oct-26,31-Mar-27
+64,Balbir Rolling Mills Private Limited,Gujarat,96335,TMT Bars,27.73,5,21-Oct-26,31-Mar-27
+64,Balbir Rolling Mills Private Limited,Gujarat,67227,Pipes,30.91,5,21-Oct-26,31-Mar-27
+65,SRJ Strips and Steel Pvt Ltd,Maharashtra,,,,,23-Oct-26,31-Mar-27
+66,AIC Iron Industries Pvt Ltd,West Bengal,117679,TMT Bars,21.36,4,30-Oct-26,31-Mar-27
+67,MS Metals & Steels Pvt Ltd,Karnataka,162944,TMT Bars,26.36,4,30-Oct-26,31-Mar-27
+68,VRKP Sponge and Power Plant LLP,Karnataka,120354,TMT Bars,9.55,4,27-Oct-26,31-Mar-27
+69,MS Agarwal Foundries Private Limited Unit-I,Telangana,265872,TMT Bars,32.73,5,26-Oct-26,31-Mar-27
+70,Satish Sugars Limited,Karnataka,69984,TMT Bars,69.54,5,27-Oct-26,31-Mar-27
+71,MS Agarwal Foundries Private Limited unit-II,Andhra Pradesh,179976,TMT Bars,41.92,5,26-Oct-26,31-Mar-27
+71,MS Agarwal Foundries Private Limited unit-II,Andhra Pradesh,881,TMT Bars,59,5,26-Oct-26,31-Mar-27
+71,MS Agarwal Foundries Private Limited unit-II,Andhra Pradesh,81884,Bar & Rods (MS Round),59,5,26-Oct-26,31-Mar-27
+72,Rasik Industries,Punjab,,,,,04-Nov-26,31-Mar-27
+73,Unit B,Chhattisgarh,151921,TMT Bars,1.36,3,27-Nov-26,31-Mar-27

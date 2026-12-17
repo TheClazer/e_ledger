@@ -1,0 +1,69 @@
+{
+ "draws": 10000,
+ "e=0.05": {
+  "naive_5star_Mt_p5_p95": [
+   23.84,
+   23.84
+  ],
+  "confirmable_5star_Mt_p5_p95": [
+   0.18,
+   0.18
+  ],
+  "confirmable_5star_Mt_max": 0.18,
+  "flat_processors_5star_max": 0,
+  "flat_processors_3star_or_better_max": 0,
+  "draws_with_any_flat_3star": 0,
+  "missing_carbon_vs_baseline_p5_p95": [
+   0.974,
+   1.026
+  ]
+ },
+ "e=0.1": {
+  "naive_5star_Mt_p5_p95": [
+   23.66,
+   24.41
+  ],
+  "confirmable_5star_Mt_p5_p95": [
+   0.0,
+   0.75
+  ],
+  "confirmable_5star_Mt_max": 1.22,
+  "flat_processors_5star_max": 0,
+  "flat_processors_3star_or_better_max": 0,
+  "draws_with_any_flat_3star": 0,
+  "missing_carbon_vs_baseline_p5_p95": [
+   0.947,
+   1.052
+  ]
+ },
+ "e=0.2": {
+  "naive_5star_Mt_p5_p95": [
+   23.66,
+   24.68
+  ],
+  "confirmable_5star_Mt_p5_p95": [
+   0.0,
+   1.02
+  ],
+  "confirmable_5star_Mt_max": 1.59,
+  "flat_processors_5star_max": 0,
+  "flat_processors_3star_or_better_max": 1,
+  "draws_with_any_flat_3star": 1223,
+  "missing_carbon_vs_baseline_p5_p95": [
+   0.897,
+   1.104
+  ]
+ },
+ "scale_down_needed_for_3star": {
+  "JSW Steel Coated Products (Vasind)": 0.256,
+  "Tata Steel BSL (Khopoli/Sajgaon)": 0.296,
+  "Tata Steel BSL (Sahibabad)": 0.305,
+  "JSW Steel Coated Products (Kalmeshwar)": 0.253,
+  "JSW Steel Coated Products (Tarapur)": 0.248,
+  "Uttam Galva Steels (Khopoli)": 0.14
+ },
+ "baseline": {
+  "naive_5star_Mt": 23.84,
+  "confirmable_5star_Mt": 0.18
+ }
+}

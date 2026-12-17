@@ -1,0 +1,570 @@
+{
+ "inv": {
+  "Version": "1.1",
+  "TranDtls": {
+   "TaxSch": "GST",
+   "SupTyp": "B2B",
+   "RegRev": "N"
+  },
+  "DocDtls": {
+   "Typ": "INV",
+   "No": "SL/00050",
+   "Dt": "16/12/2026"
+  },
+  "SellerDtls": {
+   "Gstin": "27-DEMO-TRD1",
+   "LglNm": "Stockist 1",
+   "Addr1": "Address withheld (demo)",
+   "Loc": "Maharashtra",
+   "Pin": 400001,
+   "Stcd": "27"
+  },
+  "BuyerDtls": {
+   "Gstin": "29-DEMO-BUY2",
+   "LglNm": "Buyer 2",
+   "Addr1": "Address withheld (demo)",
+   "Loc": "Karnataka",
+   "Pin": 560001,
+   "Stcd": "29",
+   "Pos": "29"
+  },
+  "ItemList": [
+   {
+    "SlNo": "1",
+    "IsServc": "N",
+    "PrdDesc": "TMT bar",
+    "HsnCd": "72085100",
+    "Qty": 5.727533,
+    "Unit": "MTS",
+    "UnitPrice": 0,
+    "TotAmt": 0,
+    "AssAmt": 0,
+    "GstRt": 18,
+    "IgstAmt": 0,
+    "TotItemVal": 0,
+    "BchDtls": {
+     "Nm": "L0004M"
+    },
+    "AttribDtls": [
+     {
+      "Nm": "EMB-CO2E-T-PER-T",
+      "Val": "1.787987"
+     },
+     {
+      "Nm": "GST-TAXONOMY-STAR",
+      "Val": "4-star"
+     },
+     {
+      "Nm": "EMB-BASIS",
+      "Val": "batch-average"
+     },
+     {
+      "Nm": "EMB-BOUNDARY",
+      "Val": "MoS Green Steel Taxonomy 2024: scope 1+2+embodied inputs"
+     },
+     {
+      "Nm": "EMB-LOT-HASH",
+      "Val": "636a81b19428898c4c2dfb4a35e3281ae1d166e9a47ab3ce79bbddd4212661af"
+     }
+    ]
+   }
+  ],
+  "ValDtls": {
+   "AssVal": 0,
+   "IgstVal": 0,
+   "TotInvVal": 0
+  },
+  "Irn": "f0208a7942c36a70d0b5083aef1e5f5a4a819f0a6077adbe28f476b8f134ad72"
+ },
+ "irpSig": "58ed3d1f3f45e9f3ebe9233a7b2f3e5cba304b452e810cd4961ded8b43a10e16",
+ "lot": "L0004M",
+ "lots": [
+  {
+   "id": "L0004M",
+   "producer": "INSOE0243MH",
+   "product": "TMT bar",
+   "t": 5.727533044250347,
+   "I": 1.7879873923049046,
+   "basis": "batch-average",
+   "event": "EV0004L",
+   "parents": [
+    {
+     "id": "L0004I",
+     "hash": "bce75dd330d41027c4983a4ffa10c77584a447e006df0d94adc908d4fe39d299",
+     "t": 5.727533044250347
+    }
+   ],
+   "hash": "636a81b19428898c4c2dfb4a35e3281ae1d166e9a47ab3ce79bbddd4212661af",
+   "proof": [
+    [
+     "7e12214f0a11a9cab98dd073aa8f612c6f0659f4d10e028becf0057e3fec9a97",
+     1
+    ],
+    [
+     "5409ad8cf61f0355294afc4f59e34700c3aa455ef29aea6c1241155c53d92ae0",
+     1
+    ],
+    [
+     "ac17bb4de61034a08a8f5e90908b370a53f9853af9bbda67cf5a3bcd3572fe48",
+     1
+    ],
+    [
+     "9d84d9d2dc3af528afd9e82904d72c55cc8a93e3d7afa1bcfc9ef931c0bafe05",
+     0
+    ],
+    [
+     "fc60276bc2bd03d740891dfbe4ad4a6e1c25435b2c24bc3269327446cd00d59a",
+     1
+    ],
+    [
+     "bdcb9568294468544d12e8e64e168d05d9016734681e4fc32b2f4c0513d84821",
+     0
+    ],
+    [
+     "95dfc1ca594eee5eb06c9badc4e42b6045724431615840e516ba3701c4d90ded",
+     1
+    ],
+    [
+     "a1f1eb086d950cffd7fc1446e96a091a4e0c7797e5a022a6a61c29448bb0cada",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "L0004A",
+   "producer": "INSOE0243MH",
+   "product": "TMT bar",
+   "t": 23.275078394963575,
+   "I": 1.7879873923049046,
+   "basis": "batch-average",
+   "event": "EV00049",
+   "parents": [
+    {
+     "id": "L0000P",
+     "hash": "25e171fc1585682db9323f9ee60af57d36cefb82a918c83c21219cf892fc42a3",
+     "t": 0.7418090494518884
+    },
+    {
+     "id": "L0001J",
+     "hash": "2c1c8e7c101384be8f041b2ac49efc39d5a4255b8e2baf77a95282fea42b76a8",
+     "t": 24.78662337347332
+    }
+   ],
+   "hash": "02447383b09c6aa6fdb08685aa90d87796d97c3edaf5df93d1908aee28db5e01",
+   "proof": [
+    [
+     "68a3a1fab9516d78998a3d5962c0a677f2ffbcdfa2263ddf20943c9d6d36359a",
+     0
+    ],
+    [
+     "2c0267aa69ace4c703af380d349f19a8f386cbb3f5971af1e09f2eb5ff8549d5",
+     0
+    ],
+    [
+     "d3d53d3fe570193690ef1dd774b6eec75ae863cf0997e4ca9c006990a4ad8ad7",
+     0
+    ],
+    [
+     "9d84d9d2dc3af528afd9e82904d72c55cc8a93e3d7afa1bcfc9ef931c0bafe05",
+     0
+    ],
+    [
+     "fc60276bc2bd03d740891dfbe4ad4a6e1c25435b2c24bc3269327446cd00d59a",
+     1
+    ],
+    [
+     "bdcb9568294468544d12e8e64e168d05d9016734681e4fc32b2f4c0513d84821",
+     0
+    ],
+    [
+     "95dfc1ca594eee5eb06c9badc4e42b6045724431615840e516ba3701c4d90ded",
+     1
+    ],
+    [
+     "a1f1eb086d950cffd7fc1446e96a091a4e0c7797e5a022a6a61c29448bb0cada",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "L0000P",
+   "producer": "INSOE0243MH",
+   "product": "TMT bar",
+   "t": 233.97326907292702,
+   "I": 3.5733308319985935,
+   "basis": "batch-average",
+   "event": "EV0000O",
+   "parents": [
+    {
+     "id": "L0000H",
+     "hash": "f860b63d6aee3e860cbd5b1bcf2660ac924cb3316716afbfe663de75104e2929",
+     "t": 254.49940074042334
+    }
+   ],
+   "hash": "25e171fc1585682db9323f9ee60af57d36cefb82a918c83c21219cf892fc42a3",
+   "proof": [
+    [
+     "70773d078e52def7fe36c33a000c72530f1f8a4e7ec0042caf7366ffa9243631",
+     0
+    ],
+    [
+     "be918d7ff9309356fbac41afb0924fe35c88c2c5637ced9da406bdff4e50e00c",
+     0
+    ],
+    [
+     "e755b714eaecde42b6de86da5ae101a858763b2648fd7e30839cb234c37726fd",
+     1
+    ],
+    [
+     "af7d0c7262632f16385c0177d63a5e3c29ed7134cc2796fbcbd332d6226ddde1",
+     1
+    ],
+    [
+     "775de15becf6000311ddf823e3b238b55bd68e0bb3c624bcfd2ed48a80fa6786",
+     0
+    ],
+    [
+     "ba9ecd871371a791375921d9f11baf734a775dbfb794ac64ffa0530383e2c711",
+     0
+    ],
+    [
+     "8839f9085b5f18eba13868bdcfffba25a79df516edfd52780a2b0eef332743be",
+     0
+    ],
+    [
+     "a1f1eb086d950cffd7fc1446e96a091a4e0c7797e5a022a6a61c29448bb0cada",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "L0000H",
+   "producer": "INSOE0005CG",
+   "product": "HR coil",
+   "t": 441.19859011133667,
+   "I": 3.1486999999999994,
+   "basis": "pool-shadow",
+   "event": "EV0000G",
+   "parents": [
+    {
+     "id": "L0000F",
+     "hash": "145d8ad0956b48be163663fd092c16e9bb3d58a7a47b07cca3f335bb1272589c",
+     "t": 441.19859011133667
+    }
+   ],
+   "hash": "f860b63d6aee3e860cbd5b1bcf2660ac924cb3316716afbfe663de75104e2929",
+   "proof": [
+    [
+     "6a4bfd5a8738753bd19363e48cb1fb0dd0f3f9c5725637c49ca8a0a1aae391c4",
+     0
+    ],
+    [
+     "a1c29a4a492e0b173f320b01b3d1f71aa05a9b1c075af7b1de44102bafb59468",
+     0
+    ],
+    [
+     "68da04354870babbb8d84057627ec2e7945e06002be7bdc64644494835ca7821",
+     0
+    ],
+    [
+     "af7d0c7262632f16385c0177d63a5e3c29ed7134cc2796fbcbd332d6226ddde1",
+     1
+    ],
+    [
+     "775de15becf6000311ddf823e3b238b55bd68e0bb3c624bcfd2ed48a80fa6786",
+     0
+    ],
+    [
+     "ba9ecd871371a791375921d9f11baf734a775dbfb794ac64ffa0530383e2c711",
+     0
+    ],
+    [
+     "8839f9085b5f18eba13868bdcfffba25a79df516edfd52780a2b0eef332743be",
+     0
+    ],
+    [
+     "a1f1eb086d950cffd7fc1446e96a091a4e0c7797e5a022a6a61c29448bb0cada",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "L0000F",
+   "producer": "INSOE0005CG",
+   "product": "HR coil",
+   "t": 449,
+   "I": 3.1486999999999994,
+   "basis": "pool-shadow",
+   "event": "EV0000E",
+   "parents": [],
+   "hash": "145d8ad0956b48be163663fd092c16e9bb3d58a7a47b07cca3f335bb1272589c",
+   "proof": [
+    [
+     "487e9bed62bf82b48211045cdc668e019e79bfd85fa68c56b83b63caeddaf27d",
+     1
+    ],
+    [
+     "ff9e1ce2e6e2dce8e24e8aa31d9ab05a4696870978d4199af2eaf7db54f7ac94",
+     1
+    ],
+    [
+     "5cec4c81542e4431ce1038bce7e34f0f4cbbc9793b411062c014c7affdcf55f3",
+     1
+    ],
+    [
+     "9ea649ce8640574bacc106cb4a036ec730b1c8c6f9068056b625631b3e6d74df",
+     0
+    ],
+    [
+     "775de15becf6000311ddf823e3b238b55bd68e0bb3c624bcfd2ed48a80fa6786",
+     0
+    ],
+    [
+     "ba9ecd871371a791375921d9f11baf734a775dbfb794ac64ffa0530383e2c711",
+     0
+    ],
+    [
+     "8839f9085b5f18eba13868bdcfffba25a79df516edfd52780a2b0eef332743be",
+     0
+    ],
+    [
+     "a1f1eb086d950cffd7fc1446e96a091a4e0c7797e5a022a6a61c29448bb0cada",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "L0001J",
+   "producer": "INSOE0008KA",
+   "product": "CR coil",
+   "t": 59.852682237979025,
+   "I": 1.432659681327641,
+   "basis": "allocated",
+   "event": "EV0001I",
+   "parents": [
+    {
+     "id": "L0001H",
+     "hash": "bef224dc389f59e5abf37a5f4425860a4763f3d15abc2da2c8c95c966292f723",
+     "t": 59.852682237979025
+    }
+   ],
+   "hash": "2c1c8e7c101384be8f041b2ac49efc39d5a4255b8e2baf77a95282fea42b76a8",
+   "proof": [
+    [
+     "c96576d35e6abb81d06a102f65e30eafffa09853964c3a3e6dd48814af5a5871",
+     1
+    ],
+    [
+     "b3b9df45f6968780979dc20fe644637af370e2988e89c750a3d72df2ea80041f",
+     1
+    ],
+    [
+     "37dd6933790543ffc1b5aacc8a6af98e70dfc145be1cdb3820961a9ae616234b",
+     0
+    ],
+    [
+     "69378177cba8eeba490ad27b837883982ec4b31cbe3ae371eae87c2a8a3467b6",
+     1
+    ],
+    [
+     "f2984002dfa1cadc1f9aa69b8b9f85d27de022ee545c477998a7adc4b1f79810",
+     1
+    ],
+    [
+     "ba9ecd871371a791375921d9f11baf734a775dbfb794ac64ffa0530383e2c711",
+     0
+    ],
+    [
+     "8839f9085b5f18eba13868bdcfffba25a79df516edfd52780a2b0eef332743be",
+     0
+    ],
+    [
+     "a1f1eb086d950cffd7fc1446e96a091a4e0c7797e5a022a6a61c29448bb0cada",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "L0001H",
+   "producer": "INSOE0008KA",
+   "product": "CR coil",
+   "t": 65,
+   "I": 1.432659681327641,
+   "basis": "allocated",
+   "event": "EV0001G",
+   "parents": [],
+   "hash": "bef224dc389f59e5abf37a5f4425860a4763f3d15abc2da2c8c95c966292f723",
+   "proof": [
+    [
+     "774d453b4556c35e83fa4a10bac76b0cbb6425ead4acb22b538d103d2ea15df2",
+     0
+    ],
+    [
+     "b3b9df45f6968780979dc20fe644637af370e2988e89c750a3d72df2ea80041f",
+     1
+    ],
+    [
+     "37dd6933790543ffc1b5aacc8a6af98e70dfc145be1cdb3820961a9ae616234b",
+     0
+    ],
+    [
+     "69378177cba8eeba490ad27b837883982ec4b31cbe3ae371eae87c2a8a3467b6",
+     1
+    ],
+    [
+     "f2984002dfa1cadc1f9aa69b8b9f85d27de022ee545c477998a7adc4b1f79810",
+     1
+    ],
+    [
+     "ba9ecd871371a791375921d9f11baf734a775dbfb794ac64ffa0530383e2c711",
+     0
+    ],
+    [
+     "8839f9085b5f18eba13868bdcfffba25a79df516edfd52780a2b0eef332743be",
+     0
+    ],
+    [
+     "a1f1eb086d950cffd7fc1446e96a091a4e0c7797e5a022a6a61c29448bb0cada",
+     0
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "EV0004L",
+   "kind": "sale",
+   "reg": "TRD1",
+   "inputs": [
+    {
+     "lot": "L0004I",
+     "t": 5.727533044250347
+    }
+   ],
+   "outputs": [
+    {
+     "t": 5.727533044250347,
+     "I": 1.7879873923049046
+    }
+   ]
+  },
+  {
+   "id": "EV0004H",
+   "kind": "sale",
+   "reg": "INSOE0243MH",
+   "inputs": [
+    {
+     "lot": "L0004A",
+     "t": 7.607488126882708
+    }
+   ],
+   "outputs": [
+    {
+     "t": 7.607488126882708,
+     "I": 1.7879873923049046
+    }
+   ]
+  },
+  {
+   "id": "EV00049",
+   "kind": "process",
+   "reg": "INSOE0243MH",
+   "inputs": [
+    {
+     "lot": "L0000P",
+     "t": 1.4836180989037768
+    },
+    {
+     "lot": "L0001J",
+     "t": 49.57324674694664
+    }
+   ],
+   "outputs": [
+    {
+     "t": 23.275078394963575,
+     "I": 1.7879873923049046
+    },
+    {
+     "t": 23.275078394963575,
+     "I": 1.7879873923049046
+    }
+   ]
+  },
+  {
+   "id": "EV0000O",
+   "kind": "process",
+   "reg": "INSOE0243MH",
+   "inputs": [
+    {
+     "lot": "L0000H",
+     "t": 254.49940074042334
+    }
+   ],
+   "outputs": [
+    {
+     "t": 233.97326907292702,
+     "I": 3.5733308319985935
+    }
+   ]
+  },
+  {
+   "id": "EV0000G",
+   "kind": "sale",
+   "reg": "INSOE0005CG",
+   "inputs": [
+    {
+     "lot": "L0000F",
+     "t": 441.19859011133667
+    }
+   ],
+   "outputs": [
+    {
+     "t": 441.19859011133667,
+     "I": 3.1486999999999994
+    }
+   ]
+  },
+  {
+   "id": "EV0000E",
+   "kind": "pool",
+   "reg": "INSOE0005CG",
+   "inputs": [],
+   "outputs": [
+    {
+     "t": 449,
+     "I": 3.1486999999999994
+    }
+   ]
+  },
+  {
+   "id": "EV0001I",
+   "kind": "sale",
+   "reg": "INSOE0008KA",
+   "inputs": [
+    {
+     "lot": "L0001H",
+     "t": 59.852682237979025
+    }
+   ],
+   "outputs": [
+    {
+     "t": 59.852682237979025,
+     "I": 1.432659681327641
+    }
+   ]
+  },
+  {
+   "id": "EV0001G",
+   "kind": "pool",
+   "reg": "INSOE0008KA",
+   "inputs": [],
+   "outputs": [
+    {
+     "t": 65,
+     "I": 1.432659681327641
+    }
+   ]
+  }
+ ],
+ "root": "a053f8237d105cca33c1c20c75ad44f1b799d59707e3c0c4a7ba9550b927e462"
+}

@@ -1,0 +1,79 @@
+{
+ "chain": [
+  {
+   "depth": 1,
+   "lots": 4,
+   "verify_ms": 0.903,
+   "ok": true
+  },
+  {
+   "depth": 5,
+   "lots": 12,
+   "verify_ms": 0.6,
+   "ok": true
+  },
+  {
+   "depth": 10,
+   "lots": 22,
+   "verify_ms": 0.999,
+   "ok": true
+  },
+  {
+   "depth": 25,
+   "lots": 52,
+   "verify_ms": 2.846,
+   "ok": true
+  },
+  {
+   "depth": 50,
+   "lots": 102,
+   "verify_ms": 4.859,
+   "ok": true
+  },
+  {
+   "depth": 100,
+   "lots": 202,
+   "verify_ms": 8.771,
+   "ok": true
+  }
+ ],
+ "wide": [
+  {
+   "lots": 1000,
+   "invoices": 500,
+   "build_s": 0.05,
+   "index_ms": 1,
+   "verify_one_invoice_ms": 0.221,
+   "full_audit_s": 0.18,
+   "audit_issues": 0
+  },
+  {
+   "lots": 10000,
+   "invoices": 5000,
+   "build_s": 0.5,
+   "index_ms": 6.5,
+   "verify_one_invoice_ms": 0.304,
+   "full_audit_s": 1.72,
+   "audit_issues": 0
+  },
+  {
+   "lots": 100000,
+   "invoices": 50000,
+   "build_s": 5.24,
+   "index_ms": 61,
+   "verify_one_invoice_ms": 0.721,
+   "full_audit_s": 16.51,
+   "audit_issues": 0
+  }
+ ],
+ "sha256_us_per_300B": {
+  "ours": 11.76,
+  "node_crypto": 1.91
+ },
+ "invoice_bytes": {
+  "with_carbon_fields": 1049,
+  "without": 700,
+  "added": 349,
+  "longest_attr_val": 64
+ }
+}

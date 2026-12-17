@@ -1,0 +1,13 @@
+{
+ "stock": {
+  "t": 100000,
+  "I": 2.35,
+  "star": "not eligible",
+  "flaggedBefore": 1,
+  "flaggedAfter": 0,
+  "giI": 2.6237,
+  "ok": true,
+  "auditIssues": 0
+ },
+ "fail": 0
+}

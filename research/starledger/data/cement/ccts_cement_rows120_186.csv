@@ -1,0 +1,68 @@
+sno,unit,state,reg,output_t,gei_2023_24,target_2025_26,target_2026_27,subsector
+120,"Ultratech Cement Ltd., Rawan Cement Works",Chhattisgarh,CMTOE120CG,14635552,0.3191,0.3142,0.3110,Composite
+121,"ACC Ltd., Jamul Cement Works",Chhattisgarh,CMTOE121CG,8464317,0.3459,0.3402,0.3364,Composite
+122,"Dalmia Cement (Bharat) Ltd., Rajgangpur",Odisha,CMTOE122OD,7406765,0.5137,0.5027,0.4953,Composite
+123,"Ultratech Cement Ltd., Baikunth Cement Works",Chhattisgarh,CMTOE123CG,2609926,0.4244,0.4117,0.4033,Composite
+124,"ACC Ltd., Bargarh Cement Works",Odisha,CMTOE124OD,1208919,0.4893,0.4671,0.4523,Composite
+125,"Star Cement Meghalaya Ltd., Lumshnong",Meghalaya,CMTOE125ML,2044915,0.7748,0.7654,0.7592,Clinkerization
+126,"Calcom Cement India Ltd., Umrangshu",Assam,CMTOE126AS,1237400,0.7947,0.7838,0.7765,Clinkerization
+127,"Ambuja Cement Ltd., Darlaghat",Himachal Pradesh,CMTOE127HP,2565858,0.8343,0.8198,0.8102,Clinkerization
+128,"Diamond Cement, Damoh",Madhya Pradesh,CMTOE128MP,3017866,0.8696,0.8516,0.8396,Clinkerization
+129,"JK White Cement, Nagaur",Rajasthan,CMTOE129RJ,650932,0.8743,0.8574,0.8461,White
+130,"Ultratech Cement Ltd., Birla White, Jodhpur",Rajasthan,CMTOE130RJ,638765,0.9809,0.9583,0.9432,White
+131,"Ginigera Cement Works, UltraTech",Karnataka,CGUOE001KA,1557427,0.0028,,0.0028,Grinding
+132,"Orient Cement Jalgaon",Maharashtra,CGUOE002MH,1437916,0.0086,0.0086,0.0085,Grinding
+133,"J K Cement Works, Aligarh",Uttar Pradesh,CGUOE003UP,1230254,0.0115,,0.0113,Grinding
+134,"Ultratech Cement Ltd., Nagpur Grinding Unit",Maharashtra,CGUOE004MH,1401135,0.0126,,0.0124,Grinding
+135,"RCCPL Pvt. Ltd., Rae Bareli",Uttar Pradesh,CGUOE005UP,2787464,0.0128,,0.0125,Grinding
+136,"Ambuja Cements Ltd., Dadri",Uttar Pradesh,CGUOE006UP,1929850,0.0139,0.0137,0.0136,Grinding
+137,"Wonder Cement Ltd., Jhajjar",Haryana,CGUOE007HR,2934833,0.0159,,0.0155,Grinding
+138,"UltraTech Cement Ltd., Jhajjar Cement Works",Haryana,CGUOE008HR,2187031,0.0159,0.0157,0.0155,Grinding
+139,"Diamond Cements, Jhansi",Uttar Pradesh,CGUOE009UP,2706941,0.0169,0.0166,0.0164,Grinding
+140,"JK Cement, Jharli",Haryana,CGUOE010HR,1626580,0.0171,0.0168,0.0166,Grinding
+141,"Ultratech Cement Ltd., Bathinda Cement Works",Punjab,CGUOE011PB,1661535,0.0173,0.0170,0.0168,Grinding
+142,"Ultra Tech Cement Ltd., Hotgi Cement Works",Maharashtra,CGUOE012MH,2918900,0.0178,0.0175,0.0173,Grinding
+143,"Suratgarh Grinding Unit, Shree Cement",Rajasthan,CGUOE013RJ,3178059,0.0182,,0.0177,Grinding
+144,"Star Cement Ltd., Guwahati Grinding Unit",Assam,CGUOE014AS,2066619,0.0182,0.0179,0.0177,Grinding
+145,"Ultratech Cement Ltd., Roorkee Cement Works",Uttarakhand,CGUOE015UK,1537182,0.0193,0.0190,0.0187,Grinding
+146,"ACC Ltd., Thondebhavi Cement Works",Karnataka,CGUOE016KA,2020290,0.0197,0.0193,0.0190,Grinding
+147,"Mejia Cement, Nuvoco Vistas",West Bengal,CGUOE017WB,1421803,0.0200,,0.0193,Grinding
+148,"Shree Cement Ltd., Bihar Cement Plant",Bihar,CGUOE018BR,3352630,0.0207,0.0202,0.0199,Grinding
+149,"Ultratech Cement Ltd., Bagheri Cement Works",Himachal Pradesh,CGUOE019HP,1699039,0.0208,0.0203,0.0200,Grinding
+150,"UltraTech Cement Ltd., Jharsuguda Cement Works",Odisha,CGUOE020OD,3021872,0.0208,0.0204,0.0201,Grinding
+151,"Ambuja Cements Ltd., Nalagarh",Himachal Pradesh,CGUOE021HP,1536323,0.0210,,0.0202,Grinding
+152,"Dalmia Cement East Ltd., Bokaro",Jharkhand,CGUOE022JH,3072183,0.0217,0.0212,0.0209,Grinding
+153,"Shree Cement Ltd., Bulandshahar Grinding Unit",Uttar Pradesh,CGUOE023UP,2004899,0.0218,0.0213,0.0210,Grinding
+154,"Ambuja Cement Ltd., Ropar",Punjab,CGUOE024PB,3846091,0.0220,0.0215,0.0212,Grinding
+155,"Ambuja Cements Ltd., Sankrail",West Bengal,CGUOE025WB,2638809,0.0223,0.0218,0.0214,Grinding
+156,"West Bengal Cement Works, UltraTech",West Bengal,CGUOE026WB,1116774,0.0231,,0.0222,Grinding
+157,"Shree Cement Ltd., Khushkhera Grinding Unit",Rajasthan,CGUOE027RJ,2659026,0.0231,0.0226,0.0222,Grinding
+158,"Ambuja Cement Ltd., Farakka",West Bengal,CGUOE028WB,1441016,0.0237,,0.0227,Grinding
+159,"JK Lakshmi Cement Ltd., Grinding Unit, Jhajjar",Haryana,CGUOE029HR,1059100,0.0239,,0.0229,Grinding
+160,"Heidelberg Cement (I) Ltd., Damoh",Madhya Pradesh,CGUOE030MP,1636298,0.0241,0.0235,0.0231,Grinding
+161,"UltraTech Nathdwara, Neem Ka Thana Cement Works",Rajasthan,CGUOE031RJ,1274359,0.0245,,0.0234,Grinding
+162,"Shree Jharkhand Cement Plant",Jharkhand,CGUOE032JH,2397521,0.0250,,0.0239,Grinding
+163,"Ultratech, Sonar Bangla Grinding Unit",West Bengal,CGUOE033WB,2580937,0.0253,0.0247,0.0242,Grinding
+164,"Ultratech, Wanakbori Grinding Unit",Gujarat,CGUOE034GJ,2343627,0.0274,0.0266,0.0261,Grinding
+165,"Calcom Cement India Ltd., Lank",Assam,CGUOE035AS,1908069,0.0276,0.0268,0.0263,Grinding
+166,"Ultratech Cement Ltd., Dankuni",West Bengal,CGUOE036WB,2299152,0.0296,,0.0281,Grinding
+167,"Durga HiTech Cement, Birla Corporation",West Bengal,CGUOE037WB,825818,0.0316,,0.0299,Grinding
+168,"Kudithini Cement Works",Karnataka,CGUOE038KA,1169127,0.0323,0.0312,0.0305,Grinding
+169,"Ramco Cements Ltd., Raksachak",West Bengal,CGUOE039WB,1513204,0.0339,,0.0319,Grinding
+170,"My Home Industries, Mulakalapalli",Andhra Pradesh,CGUOE040AP,1514881,0.0347,0.0334,0.0326,Grinding
+171,"Ramco Cements Ltd., Gobburupalem",Andhra Pradesh,CGUOE041AP,1853913,0.0354,,0.0332,Grinding
+172,"Ultratech Cement Ltd., Patliputra Cement",Bihar,CGUOE042BR,3644388,0.0355,0.0342,0.0334,Grinding
+173,"Emami Cement Ltd., Panagarh Grinding Unit",West Bengal,CGUOE043WB,2082352,0.0357,0.0343,0.0335,Grinding
+174,"ACC Ltd., Tikaria Cement Works",Uttar Pradesh,CGUOE044UP,3940086,0.0363,0.0349,0.0340,Grinding
+175,"Kapilas Cement Manufacturing Works",Odisha,CGUOE045OD,2840336,0.0368,0.0354,0.0345,Grinding
+176,"Bara Cement Works, Ultratech",Uttar Pradesh,CGUOE046UP,2420442,0.0387,,0.0361,Grinding
+177,"Bengal Cement Works, Dalmia Cement (Bharat)",West Bengal,CGUOE047WB,2283939,0.0436,0.0417,0.0403,Grinding
+178,"JSW Cement Ltd., Kalinga Nagar",Odisha,CGUOE048OD,720570,0.0439,,0.0406,Grinding
+179,"NU Vista Ltd., Kalinga Nagar",Odisha,CGUOE049OD,618373,0.0458,,0.0422,Grinding
+180,"ACC Ltd., Sindri Cement Works",Jharkhand,CGUOE050JH,3769042,0.0475,0.0451,0.0436,Grinding
+181,"Durgapur Cement Works, Birla Corporation",West Bengal,CGUOE051WB,962304,0.0479,0.0455,0.0439,Grinding
+182,"Shree Cement Ltd., Roorkee Grinding Unit",Uttarakhand,CGUOE052UK,721193,0.0558,0.0526,0.0504,Grinding
+183,"Jojobera Cement Plant, Nuvoco Vistas",Jharkhand,CGUOE053JH,6403206,0.0659,0.0614,0.0584,Grinding
+184,"JSWCL Salboni",West Bengal,CGUOE054WB,1777990,0.0745,0.0688,0.0649,Grinding
+185,"ACC Ltd., Chaibasa",Jharkhand,CGUOE055JH,724759,0.1272,0.1104,0.0993,Grinding
+186,"JSW Cement Ltd., Vijaynagar Works",Karnataka,CGUOE056KA,1605651,0.1480,0.1254,0.1102,Grinding

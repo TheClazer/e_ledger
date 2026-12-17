@@ -1,0 +1,229 @@
+1|INSOE0001GJ|ArcelorMittal Nippon Steel India|Hazira, Surat|Gujarat
+2|INSOE0002AP|Rashtriya Ispat Nigam|Visakhapatnam|Andhra Pradesh
+3|INSOE0003OD|Rourkela Steel Plant|Sundargarh|Odisha
+4|INSOE0004JH|SAIL Bokaro Steel Plant|Bokaro|Jharkhand
+5|INSOE0005CG|Bhilai Steel Plant|Durg|Chhattisgarh
+6|INSOE0006JH|Tata Steel|Jamshedpur|Jharkhand
+7|INSOE0007WB|Durgapur Steel Plant|Paschim Bardhaman|West Bengal
+8|INSOE0008KA|JSW Steel (Vijayanagar)|Ballari|Karnataka
+9|INSOE0009CG|Jindal Steel and Power|Raigarh|Chhattisgarh
+10|INSOE0010WB|SAIL-IISCO Steel Plant|Paschim Bardhaman|West Bengal
+11|INSOE0011MH|JSW Steel (Geetapuram)|Raigad|Maharashtra
+12|INSOE0012OD|JSW Sambalpur Steel|Sambalpur|Odisha
+13|INSOE0013OD|Tata Steel (Meramandali)|Dhenkanal|Odisha
+14|INSOE0014TN|JSW Steel (Salem)|Salem|Tamil Nadu
+15|INSOE0015OD|Jindal Steel & Power|Angul|Odisha
+16|INSOE0016OD|Tata Steel (Kalinganagar)|Jajpur|Odisha
+17|INSOE0017AP|Arjas Steel|Anantapur|Andhra Pradesh
+18|INSOE0018JH|ESL Steel|Bokaro|Jharkhand
+19|INSOE0019OD|Tata Steel Long Products|Keonjhar|Odisha
+20|INSOE0021GA|Shraddha Ispat|Sanguem|Goa
+21|INSOE0022GA|Ambey Metallic|Sattari|Goa
+22|INSOE0023MH|JSW Steel (Salav)|Raigad|Maharashtra
+23|INSOE0024MH|Lloyds Metals and Energy|Chandrapur|Maharashtra
+24|INSOE0025OD|MGM Minerals|Dhenkanal|Odisha
+25|INSOE0026OD|Rungta Mines|Keonjhar|Odisha
+26|INSOE0027OD|B.R. Sponge & Power|Sundargarh|Odisha
+27|INSOE0028OD|Sponge Udyog|Sundargarh|Odisha
+28|INSOE0029OD|Times Steel and Power|Sundargarh|Odisha
+29|INSOE0030KA|Bhadrashree Steel & Power|Koppal|Karnataka
+30|INSOE0031JH|Aloke Steels Industries|Ramgarh|Jharkhand
+31|INSOE0032WB|Rashmi Ispat|Jhargram|West Bengal
+32|INSOE0033KA|Dhruvdesh Metasteel|Koppal|Karnataka
+33|INSOE0034KA|Jairaj Ispat|Ballari|Karnataka
+34|INSOE0035TN|Akshara Industries|Tiruvallur|Tamil Nadu
+35|INSOE0036KA|JSW Projects|Ballari|Karnataka
+36|INSOE0037JH|Atibir Industries|Giridih|Jharkhand
+37|INSOE0038KA|Janki Corporation|Ballari|Karnataka
+38|INSOE0039CG|Shiavaly Ispat and Power|Raipur|Chhattisgarh
+39|INSOE0040KA|Baba Akhila Sai Jyothi Industries|Koppal|Karnataka
+40|INSOE0041JH|Sai Sponge (India)|West Singhbhum|Jharkhand
+41|INSOE0042CG|Ghankun Steels|Raipur|Chhattisgarh
+42|INSOE0043OD|Adhunik Metaliks|Sundargarh|Odisha
+43|INSOE0044WB|Rishabh Sponge|Bankura|West Bengal
+44|INSOE0045TS|Jeevaka Industries|Sangareddy|Telangana
+45|INSOE0046KA|Scan Steels|Ballari|Karnataka
+46|INSOE0047OD|Vishal Metallics|Sundargarh|Odisha
+47|INSOE0048KA|Shree Venkateshwara Sponge & Power|Ballari|Karnataka
+48|INSOE0049KA|Thanush Ispat|Koppal|Karnataka
+49|INSOE0050KA|Hindustan Calcined Metals|Ballari|Karnataka
+50|INSOE0051AP|SLV Steels & Alloys|Anantapuramu|Andhra Pradesh
+51|INSOE0052KA|Tunics Sponge|Ballari|Karnataka
+52|INSOE0053KA|Mahamanav Ispat|Ballari|Karnataka
+53|INSOE0054OD|Kaushal Ferro Metals|Sundargarh|Odisha
+54|INSOE0055KA|Agarwal Sponge & Energy|Ballari|Karnataka
+55|INSOE0056KA|Popuri Steels|Ballari|Karnataka
+56|INSOE0057KA|Suvan Steels / Bellagal Steels|Ballari|Karnataka
+57|INSOE0058AP|BIOP Steels and Power|Anantapur|Andhra Pradesh
+58|INSOE0059KA|Vanya Steel|Koppal|Karnataka
+59|INSOE0060KA|Rayen Steels|Ballari|Karnataka
+60|INSOE0061KA|Padmavati Ferrous|Ballari|Karnataka
+61|INSOE0062OD|Crackers India Alloys|Keonjhar|Odisha
+62|INSOE0063CG|Agrawal Sponge|Raipur|Chhattisgarh
+63|INSOE0064CG|Scania Steels and Power|Raigarh|Chhattisgarh
+64|INSOE0065OD|Kashvi International|Keonjhar|Odisha
+65|INSOE0066OD|Pooja Sponge|Sundargarh|Odisha
+66|INSOE0067JH|Narsimha Iron and Steel|Hazaribagh|Jharkhand
+67|INSOE0068JH|Santpuria Alloys|Giridih|Jharkhand
+68|INSOE0069WB|GM Iron & Steel|Bankura|West Bengal
+69|INSOE0070OD|Pawanjay Sponge Iron|Sundargarh|Odisha
+70|INSOE0071OD|Shree Hari Sponge|Sundargarh|Odisha
+71|INSOE0072OD|L.N. Metallics|Jharsuguda|Odisha
+72|INSOE0073WB|Amiya Steel|Bankura|West Bengal
+73|INSOE0074JH|Smridhi Sponge|Saraikela-Kharsawan|Jharkhand
+74|INSOE0075OD|KJ Ispat|Jajpur|Odisha
+75|INSOE0076OD|Khederia Ispat|Sundargarh|Odisha
+76|INSOE0077OD|Jai Hanuman Udyog|Jharsuguda|Odisha
+77|INSOE0078OD|Govindam Projects|Sundargarh|Odisha
+78|INSOE0079OD|Shiv Metalicks|Sundargarh|Odisha
+79|INSOE0080WB|MB Sponge & Power|Paschim Bardhaman|West Bengal
+80|INSOE0081OD|Aryan Ispat and Power|Sambalpur|Odisha
+81|INSOE0082CG|Satya Power & Ispat|Bilaspur|Chhattisgarh
+82|INSOE0083JH|Shri Venkatesh Iron & Alloys|Ramgarh|Jharkhand
+83|INSOE0084WB|Rajshri Iron Industries|Paschim Bardhaman|West Bengal
+84|INSOE0085OD|Panchawati Steels|Keonjhar|Odisha
+85|INSOE0086OD|Jay Iron & Steels|Sundargarh|Odisha
+86|INSOE0087OD|Prabhu Sponge|Sundargarh|Odisha
+87|INSOE0088OD|Thakur Prasad Sao & Sons|Sundargarh|Odisha
+88|INSOE0089WB|MB Ispat Corporation|Bankura|West Bengal
+89|INSOE0090OD|Agrasen Sponge|Sundargarh|Odisha
+90|INSOE0091KA|Goa Minerals|Dharwad|Karnataka
+91|INSOE0092KA|Kamini Iron & Steel|Koppal|Karnataka
+92|INSOE0093KA|Supra Steels & Power|Ballari|Karnataka
+93|INSOE0094JH|Anindita Steels|Hazaribagh|Jharkhand
+94|INSOE0095JH|Sidhi Vinayak Metcom|Saraikela-Kharsawan|Jharkhand
+95|INSOE0096MH|Gopani Iron & Power (I)|Chandrapur|Maharashtra
+96|INSOE0097CG|Rashmi Sponge Iron and Power|Raipur|Chhattisgarh
+97|INSOE0098CG|API Ispat & Powertec|Raipur|Chhattisgarh
+98|INSOE0099GJ|Welspun Corp|Kutch|Gujarat
+99|INSOE0100KA|BMM Ispat|Ballari|Karnataka
+100|INSOE0101CG|Anjani Steel|Raigarh|Chhattisgarh
+101|INSOE0102CG|Topworth Steel and Power|Durg|Chhattisgarh
+102|INSOE0103CG|Crest Steel & Power|Rajnandgaon|Chhattisgarh
+103|INSOE0104GA|Goa Sponge and Power|South Goa|Goa
+104|INSOE0105GJ|Gallantt Metal|Kutch|Gujarat
+105|INSOE0106CG|Jai Balaji Industries|Durg|Chhattisgarh
+106|INSOE0107TN|Sree Rengaraj Ispat Industries|Erode|Tamil Nadu
+107|INSOE0108CG|Vaswani Industries|Raipur|Chhattisgarh
+108|INSOE0109KA|Minera Steel and Power|Ballari|Karnataka
+109|INSOE0110OD|Patnaik Steels and Alloys|Keonjhar|Odisha
+110|INSOE0111OD|Shree Ganesh Metaliks|Sundargarh|Odisha
+111|INSOE0112OD|Maithan Ispat|Jajpur|Odisha
+112|INSOE0113OD|Kamaljeet Singh Ahluwalia Steel and Power|Keonjhar|Odisha
+113|INSOE0114WB|Shyam Sel and Power (Mangalpur)|Paschim Bardhaman|West Bengal
+114|INSOE0115JH|Jharkhand Ispat|Ramgarh|Jharkhand
+115|INSOE0116WB|Haldia Steels (Unit-II)|Paschim Bardhaman|West Bengal
+116|INSOE0117CG|Devi Iron and Power|Raipur|Chhattisgarh
+117|INSOE0118OD|Surendra Mining Industries|Sundargarh|Odisha
+118|INSOE0119OD|Jai Balaji Jyoti Steels|Sundargarh|Odisha
+119|INSOE0120CG|N. R. Ispat and Power|Raigarh|Chhattisgarh
+120|INSOE0121CG|MAA Shakambari Steel|Raigarh|Chhattisgarh
+121|INSOE0122CG|Sunil Sponge|Raipur|Chhattisgarh
+122|INSOE0123CG|Raipur Power and Steel|Durg|Chhattisgarh
+123|INSOE0124KA|Hothur Ispat|Bellary|Karnataka
+124|INSOE0125JH|Brahmaputra Metaliks|Ramgarh|Jharkhand
+125|INSOE0126OD|Narbheram Power & Steel|Dhenkanal|Odisha
+126|INSOE0127CG|Nova Iron & Steel|Bilaspur|Chhattisgarh
+127|INSOE0128CG|Ind Synergy|Raigarh|Chhattisgarh
+128|INSOE0129OD|Sree Metaliks|Keonjhar|Odisha
+129|INSOE0130CG|Mangal Sponge & Steel|Bilaspur|Chhattisgarh
+130|INSOE0131CG|Niros Ispat|Durg|Chhattisgarh
+131|INSOE0132CG|Gopal Sponge & Power|Raipur|Chhattisgarh
+132|INSOE0133AP|Apple Industries|Anantapur|Andhra Pradesh
+133|INSOE0134WB|Satyam Smelters|Paschim Bardhaman|West Bengal
+134|INSOE0135JH|Chintpurni Steel|Hazaribagh|Jharkhand
+135|INSOE0136GJ|Unit M|Kutch|Gujarat
+136|INSOE0137WB|Mark Steels|Purulia|West Bengal
+137|INSOE0138OD|Bhaskar Steel & Ferro Alloy|Sundargarh|Odisha
+138|INSOE0139CG|P.D. Industries|Raipur|Chhattisgarh
+139|INSOE0140OD|Seven Star Steels|Jharsuguda|Odisha
+140|INSOE0141CG|Maa Kali Alloy Udyog|Raigarh|Chhattisgarh
+141|INSOE0142WB|Unit S (Industries)|Durgapur|West Bengal
+142|INSOE0143GJ|Nilkanth Concast|Kutch|Gujarat
+143|INSOE0144JH|MAA Chhinnmastika Cement & Ispat|Ramgarh|Jharkhand
+144|INSOE0145CG|S.K. Sarawagi & Co|Raipur|Chhattisgarh
+145|INSOE0146CG|JSW Ispat Special Products|Raipur|Chhattisgarh
+146|INSOE0147CG|Nalwa Steel and Power|Raigarh|Chhattisgarh
+147|INSOE0148CG|Singhal Enterprises|Raigarh|Chhattisgarh
+148|INSOE0149CG|Godawari Power & Ispat|Raipur|Chhattisgarh
+149|INSOE0150CG|Unit B|Raipur|Chhattisgarh
+150|INSOE0151CG|Vandana Global|Raipur|Chhattisgarh
+151|INSOE0152CG|MSP Steel & Power|Raigarh|Chhattisgarh
+152|INSOE0153OD|VISA Steel|Jajpur|Odisha
+153|INSOE0154OD|SMC Power Generation|Jharsuguda|Odisha
+154|INSOE0155CG|Mahendra Sponge & Power|Raipur|Chhattisgarh
+155|INSOE0156OD|Aarti Steels|Cuttack|Odisha
+156|INSOE0157CG|SKS Ispat and Power|Raipur|Chhattisgarh
+157|INSOE0158CG|HI-Tech Power and Steel|Raipur|Chhattisgarh
+158|INSOE0159KA|Sunvik Steels|Tumakuru|Karnataka
+159|INSOE0160OD|Shri Jagannath Steels & Power|Keonjhar|Odisha
+160|INSOE0161CG|Drolia Electrosteels|Raipur|Chhattisgarh
+161|INSOE0162WB|Shyam Sel and Power (Jamuria)|Paschim Bardhaman|West Bengal
+162|INSOE0163CG|Sarda Energy & Minerals|Raipur|Chhattisgarh
+163|INSOE0164CG|Prakash Industries|Janjgir-Champa|Chhattisgarh
+164|INSOE0165OD|Shyam Metalics & Energy|Sambalpur|Odisha
+165|INSOE0166WB|Unit S (Manufacturing)|Bankura|West Bengal
+166|INSOE0167CG|Real Ispat & Power|Raipur|Chhattisgarh
+167|INSOE0168CG|Bhagwati Power & Steel|Raipur|Chhattisgarh
+168|INSOE0169CG|Shree Nakoda Ispat|Raipur|Chhattisgarh
+169|INSOE0170WB|Super Smelters|Paschim Bardhaman|West Bengal
+170|INSOE0171KA|HRG Alloys and Steels|Koppal|Karnataka
+171|INSOE0172WB|Jai Balaji Industries|Paschim Bardhaman|West Bengal
+172|INSOE0173TN|Noble Tech Industries|Kancheepuram|Tamil Nadu
+173|INSOE0174WB|Gagan Ferrotech|Paschim Bardhaman|West Bengal
+174|INSOE0175MH|Topworth Urja & Metals|Nagpur|Maharashtra
+175|INSOE0176AP|Steel Exchange India|Vizianagaram|Andhra Pradesh
+176|INSOE0177AP|Maa Mahamaya Industries|Vizianagaram|Andhra Pradesh
+177|INSOE0178TS|Cauvery Iron & Steel (India)|Medak|Telangana
+178|INSOE0179CG|G.R. Sponge and Power|Raipur|Chhattisgarh
+179|INSOE0180WB|Electrosteel Casting|Purba Medinipur|West Bengal
+180|INSOE0181CG|Aarti Sponge and Power|Raipur|Chhattisgarh
+181|INSOE0182OD|Viraj Steel and Energy|Sambalpur|Odisha
+182|INSOE0183CG|Shri Shyam Ispat (India)|Raigarh|Chhattisgarh
+183|INSOE0184OD|Reliable Sponge|Sundargarh|Odisha
+184|INSOE0185CG|Nav Durga Fuel|Raigarh|Chhattisgarh
+185|INSOE0186AP|Maruti Ispat and Energy|Kurnool|Andhra Pradesh
+186|INSOE0187KA|VRKP Sponge & Power|Bellary|Karnataka
+187|INSOE0188CG|B.S. Sponge|Raigarh|Chhattisgarh
+188|INSOE0189CG|Sky Alloys and Power|Raigarh|Chhattisgarh
+189|INSOE0190CG|Rama Udyog|Raipur|Chhattisgarh
+190|INSOE0191OD|Scan Steel|Sundargarh|Odisha
+191|INSOE0192CG|Unit B (Tilda)|Raipur|Chhattisgarh
+192|INSOE0193KA|Unit P|Chitradurga|Karnataka
+193|INSOE0194MH|Sanvijay Alloys & Power|Chandrapur|Maharashtra
+194|INSOE0195CG|NRVS Steels|Raigarh|Chhattisgarh
+195|INSOE0196CG|Sambhav Sponge Power|Raipur|Chhattisgarh
+196|INSOE0197AP|Pushpit Steels|Chittoor|Andhra Pradesh
+197|INSOE0198GJ|Unit R|Kutch|Gujarat
+198|INSOE0199WB|SPS Steels Rolling Mills|Paschim Bardhaman|West Bengal
+199|INSOE0200GJ|SAL Steel|Kutch|Gujarat
+200|INSOE0201WB|Ispat Damodaar|Purulia|West Bengal
+201|INSOE0202TN|Kamachi Industries|Tiruvallur|Tamil Nadu
+202|INSOE0203JH|Saluja Steel and Power|Giridih|Jharkhand
+203|INSOE0204OD|Thakur Prasad Sao & Sons|Jharsuguda|Odisha
+204|INSOE0205OD|MSP Sponge Iron|Keonjhar|Odisha
+205|INSOE0206CG|Nutan Ispat and Power|Raipur|Chhattisgarh
+206|INSOE0207KA|A-One Steels & Alloys|Ballari|Karnataka
+207|INSOE0208CG|Hira Power & Steel|Raipur|Chhattisgarh
+208|INSOE0209CG|Hira Ferro Alloys|Raipur|Chhattisgarh
+209|INSOE0210ML|Shyam Century Ferrous|Ri-Bhoi|Meghalaya
+210|INSOE0211OD|Indian Metals & Ferro Alloys|Cuttack|Odisha
+211|INSOE0212OD|Nava Bharat Ventures|Dhenkanal|Odisha
+212|INSOE0213OD|Balasore Alloys|Balasore|Odisha
+213|INSOE0214TS|Nava Bharat Ventures|Paloncha|Telangana
+214|INSOE0215OD|Ferro Alloy Corporation|Bhadrak|Odisha
+215|INSOE0216OD|Ferro Alloy Plant, Tata Steel|Keonjhar|Odisha
+216|INSOE0217ML|Maithan Alloys|Ri-Bhoi|Meghalaya
+217|INSOE0218MH|SAIL (Chandrapur)|Chandrapur|Maharashtra
+218|INSOE0219JH|Shivam Iron & Steel|Giridih|Jharkhand
+219|INSOE0220CG|Chhattisgarh Steel & Power Plant|Janjgir-Champa|Chhattisgarh
+220|INSOE0221CG|MSP Sponge Iron|Raigarh|Chhattisgarh
+221|INSOE0222CG|Alok Ferro Alloys|Raipur|Chhattisgarh
+222|INSOE0223MH|Sunflag Iron and Steel|Bhandara|Maharashtra
+223|INSOE0224OD|Neelachal Ispat Nigam|Jajpur|Odisha
+224|INSOE0225CG|Jayaswal Neco Industries|Raipur|Chhattisgarh
+225|INSOE0226JH|Tata Steel Long Products|Saraikela-Kharsawan|Jharkhand
+226|INSOE0227GJ|Electrotherm (India)|Kutch|Gujarat
+227|INSOE0228GA|Vedanta (Iron Ore Business)|North Goa|Goa
+228|INSOE0229OD|Concast Steel & Power|Jharsuguda|Odisha
+229|INSOE0230KA|Hospet Steels|Koppal|Karnataka

@@ -1,0 +1,22 @@
+{
+ "melt": {
+  "I": 1.283,
+  "star": "5-star",
+  "virginShareOfCharge": 0.273,
+  "ok": true,
+  "bundleOk": true
+ },
+ "bundleVerifiedImport": true,
+ "bundleDeclaredImport": true,
+ "cheats": {
+  "noDocument": true,
+  "someoneElsesDocument": true,
+  "overDocument": true,
+  "injectedOverDocument": true,
+  "injectedNoDocument": true,
+  "injectedOtherRecipient": true,
+  "injectedNegativeScrap": true
+ },
+ "cheatsCaught": 7,
+ "cheatsTried": 7
+}

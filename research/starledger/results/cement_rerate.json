@@ -1,0 +1,21 @@
+{
+ "grinding_units": 56,
+ "grinding_output_Mt": 117.88,
+ "gazette_gei_weighted": 0.0306,
+ "gazette_gei_range": [
+  0.0028,
+  0.148
+ ],
+ "clinker_unit_gei_range": [
+  0.7748,
+  0.8696
+ ],
+ "floor_embodied_psc": 0.1937,
+ "floor_total_weighted_psc": 0.2243,
+ "ratio_floor_over_gazette_range": [
+  70.2,
+  2.3
+ ],
+ "floor_total_weighted_ppc": 0.4955,
+ "share_of_floor_from_bought_clinker_psc": 0.864
+}

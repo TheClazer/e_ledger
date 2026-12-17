@@ -1,0 +1,16 @@
+{
+ "batches": 500,
+ "conservedMaxErr": 2.276445724844886e-16,
+ "verifiedSales": 1000,
+ "salesTried": 1000,
+ "overclaimRefused": 500,
+ "negativeRefused": 500,
+ "reuseRefused": 500,
+ "tries": 500,
+ "floor": {
+  "belowRefused": 200,
+  "atFloorAccepted": 200,
+  "offAllowsBelow": 200,
+  "tries": 200
+ }
+}

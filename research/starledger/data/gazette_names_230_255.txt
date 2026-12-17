@@ -1,0 +1,26 @@
+230|INSOE0231KA|Kirloskar Ferrous Industries|Koppal|Karnataka
+231|INSOE0232CG|Monnet Ispat & Energy|Raigarh|Chhattisgarh
+232|INSOE0233KA|SLR Metaliks|Vijayanagara|Karnataka
+233|INSOE0234WB|Electrosteel Castings (Khardah)|North 24 Parganas|West Bengal
+234|INSOE0235WB|Neo Metaliks|Durgapur|West Bengal
+235|INSOE0236WB|KIC Metaliks|Durgapur|West Bengal
+236|INSOE0237AP|Electrosteel Castings (Srikalahasti)|Tirupati|Andhra Pradesh
+237|INSOE0238OD|Tata Metaliks|Paschim Medinipur|West Bengal
+238|INSOE0239OD|Jindal Stainless (Kalinganagar)|Jajpur|Odisha
+239|INSOE0240MH|JSW Steel Coated Products (Vasind)|Thane|Maharashtra
+240|INSOE0241MH|Tata Steel BSL (Khopoli/Sajgaon)|Raigad|Maharashtra
+241|INSOE0242UP|Tata Steel BSL (Sahibabad)|Ghaziabad|Uttar Pradesh
+242|INSOE0243MH|Uttam Value Steels|Wardha|Maharashtra
+243|INSOE0244MH|JSW Steel Coated Products (Kalmeshwar)|Nagpur|Maharashtra
+244|INSOE0245MH|Mukand (Kalwe)|Thane|Maharashtra
+245|INSOE0246MH|JSW Steel Coated Products (Tarapur)|Palghar|Maharashtra
+246|INSOE0247HR|Jindal Stainless (Hisar)|Hisar|Haryana
+247|INSOE0248CG|Unit B (TMT Division, Urla)|Raipur|Chhattisgarh
+248|INSOE0249MH|Mahalaxmi TMT|Wardha|Maharashtra
+249|INSOE0250MH|Mahindra Sanyo Special Steel|Raigad|Maharashtra
+250|INSOE0251TN|SAIL Salem Steel Plant|Salem|Tamil Nadu
+251|INSOE0252MH|Uttam Galva Steels (Khopoli)|Raigad|Maharashtra
+252|INSOE0253MH|Unit K|Pune|Maharashtra
+253|INSOE0254TS|Bilasraika Sponge Iron India|Mahabubnagar|Telangana
+254|INSOE0255JH|OCL Iron & Steel|Saraikela|Jharkhand
+255|INSOE0256OD|Orissa Metaliks (formerly MSP Metaliks)|Jharsuguda|Odisha

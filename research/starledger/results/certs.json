@@ -1,0 +1,52 @@
+{
+ "runs": 200,
+ "orders": 8000,
+ "invoices": 15319,
+ "falseAlarms": 0,
+ "oversell": 200,
+ "underclaim": 200,
+ "resold": 200,
+ "msPerOrder": 0.182,
+ "register": {
+  "certificates": 92,
+  "holders": 58,
+  "tonnes": 11135885,
+  "byFamily": {
+   "TMT bars": 9129181,
+   "Bars, rods, forgings": 790420,
+   "Flat steel": 1026383,
+   "Pipes and sections": 189901
+  },
+  "byStar": {
+   "3": 1686360,
+   "4": 1480415,
+   "5": 7969110
+  },
+  "weightedI": 1.3696644524885089,
+  "roundQty": [
+   {
+    "unit": "Jay Bharat Steel Corporation: Anjar",
+    "product": "HR Coils and Sheets",
+    "qty": 400000
+   },
+   {
+    "unit": "Jay Bharat Steel Corporation: Anjar",
+    "product": "CR Coils and Sheets",
+    "qty": 400000
+   },
+   {
+    "unit": "Jay Bharat Steel Corporation: Anjar",
+    "product": "Plates",
+    "qty": 200000
+   }
+  ],
+  "starBoundary": [
+   {
+    "unit": "Gajkesari Steels & Alloys Pvt Ltd",
+    "greenness": 9.09,
+    "listed": 4,
+    "fromGreenness": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+node_modules/
+setup/*.ptau
+build/*.r1cs
+build/*.sym
+*.log
+__pycache__/
+*.pyc
+app/public/app.js.map

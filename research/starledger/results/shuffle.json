@@ -1,0 +1,14 @@
+{
+ "gei": 2.27,
+ "greenT": 300000,
+ "greenI": 1.95,
+ "greenStar": "4-star",
+ "plainT": 700000,
+ "plainI": 2.4071,
+ "shiftedC": 96000,
+ "aboveAvgT": 700000,
+ "maxI": 2.4071,
+ "minI": 1.95,
+ "auditClean": true,
+ "fail": 0
+}

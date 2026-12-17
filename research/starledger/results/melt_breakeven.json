@@ -1,0 +1,68 @@
+{
+ "carbon_steel": [
+  {
+   "unit": "Uttam Value Steels",
+   "own_gei": 0.1484,
+   "output_t": 3262989,
+   "max_t_per_t_gas DRI (JSW Salav)": 1.572,
+   "max_t_per_t_coal-DRI route median": 0.557,
+   "max_t_per_t_BF hot metal proxy": 0.487
+  },
+  {
+   "unit": "Mukand (Kalwe)",
+   "own_gei": 0.5622,
+   "output_t": 289629,
+   "max_t_per_t_gas DRI (JSW Salav)": 1.124,
+   "max_t_per_t_coal-DRI route median": 0.398,
+   "max_t_per_t_BF hot metal proxy": 0.348
+  },
+  {
+   "unit": "Mahindra Sanyo Special Steel",
+   "own_gei": 0.2957,
+   "output_t": 302518,
+   "max_t_per_t_gas DRI (JSW Salav)": 1.412,
+   "max_t_per_t_coal-DRI route median": 0.5,
+   "max_t_per_t_BF hot metal proxy": 0.438
+  },
+  {
+   "unit": "Unit K",
+   "own_gei": 0.2934,
+   "output_t": 338210,
+   "max_t_per_t_gas DRI (JSW Salav)": 1.415,
+   "max_t_per_t_coal-DRI route median": 0.501,
+   "max_t_per_t_BF hot metal proxy": 0.439
+  },
+  {
+   "unit": "Mahalaxmi TMT",
+   "own_gei": 0.5825,
+   "output_t": 495675,
+   "max_t_per_t_gas DRI (JSW Salav)": 1.102,
+   "max_t_per_t_coal-DRI route median": 0.39,
+   "max_t_per_t_BF hot metal proxy": 0.342
+  }
+ ],
+ "stainless": [
+  {
+   "unit": "Jindal Stainless (Kalinganagar)",
+   "own_gei": 0.8792,
+   "output_t": 4357478,
+   "max_virgin_Cr_share_409 (11% Cr)_FeCr4.349": 0.904,
+   "max_virgin_Cr_share_409 (11% Cr)_FeCr5.797": 0.678,
+   "max_virgin_Cr_share_201 (16% Cr)_FeCr4.349": 0.622,
+   "max_virgin_Cr_share_201 (16% Cr)_FeCr5.797": 0.466,
+   "max_virgin_Cr_share_304 (18% Cr)_FeCr4.349": 0.552,
+   "max_virgin_Cr_share_304 (18% Cr)_FeCr5.797": 0.414
+  },
+  {
+   "unit": "Jindal Stainless (Hisar)",
+   "own_gei": 0.492,
+   "output_t": 2304098,
+   "max_virgin_Cr_share_409 (11% Cr)_FeCr4.349": 1,
+   "max_virgin_Cr_share_409 (11% Cr)_FeCr5.797": 1,
+   "max_virgin_Cr_share_201 (16% Cr)_FeCr4.349": 0.955,
+   "max_virgin_Cr_share_201 (16% Cr)_FeCr5.797": 0.717,
+   "max_virgin_Cr_share_304 (18% Cr)_FeCr4.349": 0.849,
+   "max_virgin_Cr_share_304 (18% Cr)_FeCr5.797": 0.637
+  }
+ ]
+}

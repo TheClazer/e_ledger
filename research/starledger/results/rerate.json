@@ -1,0 +1,614 @@
+{
+ "baseline_FY23_24|yield 1.0|group": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 206,
+   "Mt": 130.08
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.0|best_domestic": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 206,
+   "Mt": 130.08
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.0|lot_197": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 36,
+   "Mt": 14.55
+  },
+  "not eligible": {
+   "units": 200,
+   "Mt": 119.36
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.0|lot_160": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 14,
+   "Mt": 12.4
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 200,
+   "Mt": 119.36
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|naive (CCTS GEI as star)": {
+  "5-star": {
+   "units": 17,
+   "Mt": 23.84
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 200,
+   "Mt": 119.36
+  },
+  "undecided": {
+   "units": 0,
+   "Mt": 0.0
+  }
+ },
+ "baseline_FY23_24|best domestic mill": "ArcelorMittal Nippon Steel India at 2.270",
+ "baseline_FY23_24|yield 1.05|group": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 206,
+   "Mt": 130.08
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.05|best_domestic": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 206,
+   "Mt": 130.08
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.05|lot_197": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 31,
+   "Mt": 7.09
+  },
+  "not eligible": {
+   "units": 205,
+   "Mt": 126.82
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.05|lot_160": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 14,
+   "Mt": 12.4
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 200,
+   "Mt": 119.36
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.08|group": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 206,
+   "Mt": 130.08
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.08|best_domestic": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 206,
+   "Mt": 130.08
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.08|lot_197": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 8,
+   "Mt": 1.68
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 206,
+   "Mt": 130.08
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "baseline_FY23_24|yield 1.08|lot_160": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 14,
+   "Mt": 12.4
+  },
+  "3-star": {
+   "units": 30,
+   "Mt": 3.83
+  },
+  "not eligible": {
+   "units": 200,
+   "Mt": 119.36
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.0|group": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 186,
+   "Mt": 119.45
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.0|best_domestic": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 186,
+   "Mt": 119.45
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.0|lot_197": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 45,
+   "Mt": 23.44
+  },
+  "not eligible": {
+   "units": 180,
+   "Mt": 108.73
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.0|lot_160": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 25,
+   "Mt": 14.13
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 180,
+   "Mt": 108.73
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|naive (CCTS GEI as star)": {
+  "5-star": {
+   "units": 17,
+   "Mt": 23.84
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 180,
+   "Mt": 108.73
+  },
+  "undecided": {
+   "units": 0,
+   "Mt": 0.0
+  }
+ },
+ "target_FY26_27|best domestic mill": "ArcelorMittal Nippon Steel India at 2.170",
+ "target_FY26_27|yield 1.05|group": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 186,
+   "Mt": 119.45
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.05|best_domestic": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 186,
+   "Mt": 119.45
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.05|lot_197": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 40,
+   "Mt": 15.99
+  },
+  "not eligible": {
+   "units": 185,
+   "Mt": 116.19
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.05|lot_160": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 25,
+   "Mt": 14.13
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 180,
+   "Mt": 108.73
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.08|group": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 186,
+   "Mt": 119.45
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.08|best_domestic": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 186,
+   "Mt": 119.45
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.08|lot_197": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 19,
+   "Mt": 3.41
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 186,
+   "Mt": 119.45
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "target_FY26_27|yield 1.08|lot_160": {
+  "5-star": {
+   "units": 1,
+   "Mt": 0.18
+  },
+  "4-star": {
+   "units": 25,
+   "Mt": 14.13
+  },
+  "3-star": {
+   "units": 39,
+   "Mt": 12.72
+  },
+  "not eligible": {
+   "units": 180,
+   "Mt": 108.73
+  },
+  "undecided": {
+   "units": 10,
+   "Mt": 12.94
+  }
+ },
+ "naive_5star_target_composition": [
+  {
+   "role": "flat_processor",
+   "size": 6,
+   "sum": 10.72
+  },
+  {
+   "role": "flat_processor_stainless",
+   "size": 1,
+   "sum": 0.6
+  },
+  {
+   "role": "intermediate_dri",
+   "size": 1,
+   "sum": 0.78
+  },
+  {
+   "role": "makes_own_iron_or_unclassified",
+   "size": 1,
+   "sum": 0.18
+  },
+  {
+   "role": "melt_bought_inputs",
+   "size": 7,
+   "sum": 11.35
+  },
+  {
+   "role": "rolling_processor",
+   "size": 1,
+   "sum": 0.21
+  }
+ ],
+ "min_gei_units_that_make_own_iron": {
+  "baseline": 1.5247,
+  "target": 1.4782
+ },
+ "total_output_Mt": 148.71,
+ "flat_processor_output_Mt": 10.72
+}
