@@ -2,6 +2,8 @@
 
 E-Ledger lets every firm in a steel supply chain pass on the carbon in each lot it sells, on the GST e-invoice, without showing its books to anyone. A public registry checks every step with a zero-knowledge proof (a short cryptographic proof that a hidden number follows the rules). At export, the exporter proves the lot's carbon figure for the EU Carbon Border Adjustment Mechanism (CBAM) declaration.
 
+Picking the project up? Read [HANDOFF.md](HANDOFF.md) first: state, how to run, APIs, numbers, demo script and next steps.
+
 ## What runs today
 
 | Part | Where | Status |
