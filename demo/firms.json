@@ -1,0 +1,26 @@
+{
+  "_note": "Demo directory. Plants and their registered intensities are real CCTS gazette rows (G.S.R. 517(E)). GSTINs are synthetic but pass the GSTIN check. Prices are demo assumptions, not market data.",
+  "registry": "http://localhost:7000",
+  "euChecker": "http://localhost:7200",
+  "firms": {
+    "mill": {
+      "name": "AM/NS India, Hazira", "ref": "INSOE0001GJ", "port": 7101, "kind": "mill", "product": 1,
+      "pan": "DMOCH0001H", "stcd": "24", "addr": "Hazira works", "loc": "Hazira", "pin": 394270,
+      "priceInrPerT": 51500, "docPrefix": "HZ"
+    },
+    "mill2": {
+      "name": "JSW Steel, Vijayanagar", "ref": "INSOE0008KA", "port": 7102, "kind": "mill", "product": 1,
+      "pan": "DMOCJ0002J", "stcd": "29", "addr": "Vijayanagar works", "loc": "Toranagallu", "pin": 583275,
+      "priceInrPerT": 50800, "docPrefix": "VJ"
+    },
+    "coater": {
+      "name": "Uttam Galva Steels, Khopoli", "ref": "INSOE0252MH", "port": 7103, "kind": "processor", "product": 2,
+      "pan": "DMOCU0003U", "stcd": "27", "addr": "Khopoli works", "loc": "Khopoli", "pin": 410203,
+      "priceInrPerT": 64000, "docPrefix": "UG", "yield": 1.05,
+      "suppliers": ["mill", "mill2"],
+      "marketOffers": [
+        { "supplier": "Coil trader (no ledger)", "product": 1, "tonnes": 3000, "priceInrPerT": 49200 }
+      ]
+    }
+  }
+}

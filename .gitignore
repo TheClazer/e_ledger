@@ -6,3 +6,6 @@ build/*.sym
 __pycache__/
 *.pyc
 app/public/app.js.map
+
+# runtime state of the demo chain: firm keys, books, outboxes, registry log
+var/
