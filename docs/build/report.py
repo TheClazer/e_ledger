@@ -232,7 +232,8 @@ def write_toc():
     tocb = new_num(_abstract_of("5"))
     def label(t):
         m = re.match(r"(CHAPTER \d+|APPENDIX [A-Z])\s*:\s*(.*)", t)
-        cap = lambda s: " ".join(w if w.isupper() and len(w) <= 4 and w not in ("AND", "THE", "OF") else
+        KEEP = {"CBAM", "CCTS", "GI", "EU", "SDG", "ZK", "IEEE", "GST"}
+        cap = lambda s: " ".join(w if w in KEEP else
                                  (w.lower() if w in ("AND", "THE", "OF", "FOR", "TO", "IN") else w.capitalize()) for w in s.split())
         if m: return f"{m.group(1).title()}: {cap(m.group(2))}"
         return cap(t)
