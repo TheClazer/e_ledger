@@ -402,8 +402,8 @@ T(["Rule", "What the firm proves (all values private unless listed)", "Public si
 P("The processing rule is the core of the carbon arithmetic. For a coater with its own verified intensity g, buying coil at intensity I_in "
   "with yield y (tonnes of input per tonne of output; we assume 1.05 for coil to coated coil):")
 eq("I_out = g + y · I_in,     t_out ≤ t_in / y")
-P("Rounding always goes up: a firm may declare a figure higher than its lot carries, never lower, so integer arithmetic inside the circuit "
-  "can only overstate carbon.")
+P("Rounding: the process rule floors the carbon figure at four decimals, so one step can understate by less than 0.0001 t CO2e/t. "
+  "A declarant rounds up to two decimals, so the declared figure is never below what the lot carries.")
 
 H("2.5 Flow of One Export Lot", 2)
 NUM(["The mill's verified pool is registered from the gazette figure (and, where present, its green steel certificate).",

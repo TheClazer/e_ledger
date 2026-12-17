@@ -98,7 +98,7 @@ PAPER = [
           "same intensity and binds the buyer key and the e-invoice hash. Claim proves I below a Green Steel Taxonomy threshold [21]. Close "
           "proves a plant issued all its verified output and that its issued average is not below its verified average, so selling green "
           "lots forces the remainder up. Declare spends a lot and publishes CN code, tonnes and declared intensity D, with I ≤ D. All "
-          "rounding is upward, so integer arithmetic can only overstate carbon."),
+          "the process rule floors carbon at four decimals (under 0.0001 t/t per step); declarations round up."),
     ("h", "V. Implementation"),
     ("p", f"Circuits are written in Circom 2.2.3 [8] ({min(N['cons'].values()):,} to {max(N['cons'].values()):,} constraints) and proved "
           "with snarkjs 0.8 on BN254. The registry and wallets are Node.js modules; the same wallet runs in a browser worker. CBAM cost "

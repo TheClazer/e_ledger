@@ -282,7 +282,7 @@ function Galvanise({ s }) {
       <aside className="sheet sheet--pad" style={{ background: 'var(--wash)' }}>
         <div className="h2">What the proof fixes</div>
         <ul style={{ margin: '8px 0 0', paddingLeft: 18, display: 'grid', gap: 6, fontSize: 13.5 }}>
-          <li>Carbon out = own emissions + yield × carbon in</li><li>Tonnes out ≤ tonnes in ÷ {y}</li><li>Inputs are lots this firm holds, used once</li><li>Rounding always goes up, never down</li>
+          <li>Carbon out = (own emissions × tonnes out + carbon in) ÷ tonnes out</li><li>Tonnes out ≤ tonnes in (default uses the {y} yield)</li><li>Inputs are lots this firm holds, used once</li><li>Carbon is floored at 4 decimals (under 0.0001 t/t per step)</li>
         </ul>
       </aside>
     </div>
