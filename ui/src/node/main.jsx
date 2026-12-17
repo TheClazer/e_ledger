@@ -406,8 +406,8 @@ function App() {
         <div className="summary">
           <Tip plain tip="Synthetic GSTIN that passes the checksum; used on every e-invoice this firm raises."><span>GSTIN <b>{s.firm.gstin}</b></span></Tip>
           <Tip plain tip="The CCTS gazette row this firm's key is bound to at the registry."><span>Plant <b>{s.firm.ref}</b></span></Tip>
-          <span>Verified <b>{fmtI(s.plant?.gei)}</b> t CO2/t</span>
-          <span><b>{(s.lots || []).length}</b> lots · <b>{fmtT((s.lots || []).reduce((a, l) => a + l.tonnes, 0))}</b> t held</span>
+          <Tip plain tip="The plant's verified emission intensity from the CCTS gazette. Every lot this firm draws starts from this figure."><span>Verified <b>{fmtI(s.plant?.gei)}</b> t CO2/t</span></Tip>
+          <Tip plain tip="Lots in this firm's private book. Only their hashes are at the registry."><span><b>{(s.lots || []).length}</b> lots · <b>{fmtT((s.lots || []).reduce((a, l) => a + l.tonnes, 0))}</b> t held</span></Tip>
           <Tip plain tip="This firm's public key, enrolled with the registry. The secret key never leaves this machine."><span>Key <Hash v={s.firm.pk} n={6} /></span></Tip>
         </div>
         <Tabs value={tab} onChange={setTab} tabs={[

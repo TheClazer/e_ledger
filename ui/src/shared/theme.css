@@ -151,6 +151,9 @@ a:hover { text-decoration-color: var(--ink); }
 .tip__bubble .mono { color: color-mix(in srgb, var(--paper) 80%, var(--ink)); }
 .tip:hover .tip__bubble, .tip:focus-visible .tip__bubble { opacity: 1; transform: translate(-50%, 0); }
 .tip--down .tip__bubble { bottom: auto; top: calc(100% + 8px); }
+/* the summary strip sits right under the masthead, so its cards open downward */
+.summary .tip__bubble { bottom: auto; top: calc(100% + 8px); transform: translate(-50%, -4px); }
+.summary .tip:hover .tip__bubble, .summary .tip:focus-visible .tip__bubble { transform: translate(-50%, 0); }
 .tip--left .tip__bubble { left: auto; right: -6px; transform: translate(0, 4px); }
 .tip--left:hover .tip__bubble { transform: none; }
 
