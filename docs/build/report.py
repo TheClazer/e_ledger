@@ -64,22 +64,24 @@ def new_num(abstract):
 BULLETS = new_num(BULLET_ABS)
 def numpr(nid): return f'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="{nid}"/></w:numPr>'
 
-# ---------------------------------------------------------------- content helpers (same calls as before)
-HEADS = []               # (level, text, bookmark) for the table of contents
-_bm = [0]
-def _bookmark(el, name):
-    _bm[0] += 1
-    el.insert(1, parse_xml(f'<w:bookmarkStart {nsdecls("w")} w:id="{_bm[0]}" w:name="{name}"/>'))
-    el.append(parse_xml(f'<w:bookmarkEnd {nsdecls("w")} w:id="{_bm[0]}"/>'))
+# ---------------------------------------------------------------- content helpers, in the template's exact styles
+# (values read from the RVCE EL report this template comes from: chapter heads 14 pt bold, section heads and body
+#  12 pt with 1.5 line spacing and 2.8 pt before, bullets and numbered lists hung at 0.5 in, tables with 6/9 pt cell
+#  padding and single borders, equations centred between grey rules, figures with a bold "Figure n —" caption,
+#  references as a numbered list; a chapter starts after a page-break paragraph)
+HEADS = []               # (level, text) for the table of contents
+def page_break():
+    put(parse_xml(f'<w:p {nsdecls("w")}><w:pPr><w:suppressAutoHyphens w:val="0"/><w:spacing w:after="0" w:line="360" w:lineRule="auto"/>'
+                  f'{rpr()}</w:pPr><w:r>{rpr()}<w:br w:type="page"/></w:r></w:p>'))
 def H(t, l=1):
-    name = f"_h{len(HEADS)+1}"
-    if l == 1:   # chapter-level: 14 pt bold, new page
-        el = put(para([run(t, size=14, bold=True)], line=240,
-                      extra='<w:keepNext/><w:pageBreakBefore/><w:outlineLvl w:val="0"/>'))
-    else:        # numbered section / subsection: 12 pt bold
-        el = put(para([run(t, bold=True)], extra=f'<w:keepNext/><w:outlineLvl w:val="{l-1}"/>'))
-    _bookmark(el, name); HEADS.append((l, t, name))
-def BR(): pass   # chapters already start on a new page (pageBreakBefore)
+    if t == "REFERENCES":                       # in the template: 12 pt bold, 1.5 lines
+        page_break(); put(para([run(t, bold=True)], extra='<w:outlineLvl w:val="0"/>'))
+    elif l == 1:                                # chapter / appendix: 14 pt bold, single line, new page
+        page_break(); put(para([run(t, size=14, bold=True)], line=240, extra='<w:keepNext/><w:outlineLvl w:val="0"/>'))
+    else:                                       # 1.1 and 1.1.1 heads: 12 pt bold, 1.5 lines
+        put(para([run(t, bold=True)], extra=f'<w:keepNext/><w:outlineLvl w:val="{l-1}"/>'))
+    HEADS.append((l, t))
+def BR(): pass   # H() starts every chapter on a new page
 def P(text, bold_lead=None, italic=False):
     rs = ([run(bold_lead, bold=True)] if bold_lead else []) + [run(text, italic=italic)]
     put(para(rs))
@@ -93,26 +95,27 @@ def B(items):
 def NUM(items):
     nid = new_num(DECIMAL_ABS)
     for rs in _items(items): put(para(rs, extra=numpr(nid)))
+_HR = ('<w:r><w:pict><v:rect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" '
+       'style="width:0;height:1.5pt" o:hralign="center" o:hrstd="t" o:hr="t" fillcolor="#a0a0a0" stroked="f"/></w:pict></w:r>')
 def eq(text):
-    put(para([run(text, bold=True)], jc="center"))
+    put(para([_HR], jc="center")); put(para([run(text)], jc="center")); put(para([_HR], jc="center"))
 NT = [0]; NF = [0]
 _BORDER = "".join(f'<w:{s} w:val="single" w:sz="6" w:space="0" w:color="auto"/>' for s in ("top", "left", "bottom", "right"))
-def T(head, rows, caption, widths=None, size=10):
+def T(head, rows, caption, widths=None, size=None):
     NT[0] += 1
-    put(para([run(f"Table {NT[0]} — {caption}", bold=True)], jc="center", line=240,
-             extra="<w:keepNext/>"))
+    put(para([run(f"Table {NT[0]} — {caption}", bold=True)], jc="center", line=240, extra="<w:keepNext/>"))
     widths = widths or [16.0 / len(head)] * len(head)
     tw = [int(w * 567) for w in widths]
     def cell(text, w, bold):
         return (f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:tcBorders>{_BORDER}</w:tcBorders>'
-                f'<w:tcMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/>'
-                f'<w:right w:w="100" w:type="dxa"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>'
-                f'<w:p><w:pPr><w:suppressAutoHyphens w:val="0"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
-                f'{run(str(text), size=size, bold=bold)}</w:p></w:tc>')
+                f'<w:tcMar><w:top w:w="120" w:type="dxa"/><w:left w:w="180" w:type="dxa"/><w:bottom w:w="120" w:type="dxa"/>'
+                f'<w:right w:w="180" w:type="dxa"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>'
+                f'<w:p><w:pPr><w:suppressAutoHyphens w:val="0"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/>{rpr(12, bold)}</w:pPr>'
+                f'{run(str(text), size=12, bold=bold)}</w:p></w:tc>')
     trs = [f'<w:tr><w:trPr><w:tblHeader/><w:tblCellSpacing w:w="15" w:type="dxa"/></w:trPr>'
            + "".join(cell(h, tw[i], True) for i, h in enumerate(head)) + "</w:tr>"]
     for r in rows:
-        trs.append('<w:tr><w:trPr><w:cantSplit/><w:tblCellSpacing w:w="15" w:type="dxa"/></w:trPr>'
+        trs.append('<w:tr><w:trPr><w:tblCellSpacing w:w="15" w:type="dxa"/></w:trPr>'
                    + "".join(cell(x, tw[i], False) for i, x in enumerate(r)) + "</w:tr>")
     tbl = (f'<w:tbl {nsdecls("w")}><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:jc w:val="center"/>'
            f'<w:tblCellSpacing w:w="15" w:type="dxa"/><w:tblLayout w:type="fixed"/>'
@@ -132,12 +135,13 @@ def F(name, caption, w=15.5):
 
 # ---------------------------------------------------------------- front pages (template paragraphs, filled in)
 els = list(body.iterchildren())
-# five members instead of the template's two: start the certificate and declaration on their own pages and drop
-# a few empty spacer lines so each front page still fits on one sheet
+# Five members instead of the template's two make the cover, certificate and declaration a few lines longer.
+# Their trailing blank lines (only there to reach the page end) go, and each of those pages starts with a page
+# break instead, so every line that shows keeps the template's spacing.
 for i in (20, 38):
     ppr = els[i].find(qn("w:pPr"))
     ppr.insert(0, parse_xml(f'<w:pageBreakBefore {nsdecls("w")}/>'))
-for i in (1, 8, 18, 19, 23, 30, 35, 36, 37, 41, 43, 47, 51, 52):
+for i in (8, 18, 19, 35, 36, 37, 51, 52):   # 8: one blank line under REPORT, for the extra team rows
     assert not "".join(t.text for t in els[i].iter(qn("w:t"))).strip(), i
     body.remove(els[i])
 els = list(body.iterchildren())
@@ -197,13 +201,13 @@ fill(i, [(f"{TEAM[0][0]} ({TEAM[0][1]})", b)]); last = els[i]
 for a, u in TEAM[1:]:
     e = copy.deepcopy(dproto); last.addnext(e); last = e
     for t in e.iter(qn("w:t")): t.text = t.text.replace("{{DNAME}}", f"{a} ({u})")
-i = find("{{ABS}}"); aproto = copy.deepcopy(els[i]); last = els[i]
+i = find("{{ABS}}"); aproto = copy.deepcopy(els[i]); blank = copy.deepcopy(els[i + 1]); last = els[i]
 for k, text in enumerate(PT.ABSTRACT_REPORT):
     e = els[i] if k == 0 else copy.deepcopy(aproto)
-    if k: last.addnext(e); last = e
+    if k:   # the template separates abstract paragraphs with one blank line
+        gap = copy.deepcopy(blank); last.addnext(gap); gap.addnext(e); last = e
     if text.startswith("Keywords:"): fill(e, [("Keywords: ", b), (text[len("Keywords: "):], n)])
     else: fill(e, [(text, n)])
-_bookmark(els[find("ABSTRACT")], "_abstract")
 els = list(body.iterchildren())
 
 # the contents list goes after "Page No"; the chapters go before the paragraph holding section 1's sectPr,
@@ -215,49 +219,35 @@ body.append(copy.deepcopy(sect_p.find(f"{W}pPr/{W}sectPr")))
 sect_p.find(qn("w:pPr")).remove(sect_p.find(f"{W}pPr/{W}sectPr"))
 ANCHOR = sect_p
 
-# page numbers, bottom centre, from the contents page on (the cover pages keep the RSST footer)
-ft = doc.sections[-1].footer
-ft.is_linked_to_previous = False
-fp = ft.paragraphs[0] if ft.paragraphs else ft.add_paragraph()
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-for x in (f'<w:r {nsdecls("w")}><w:fldChar w:fldCharType="begin"/></w:r>',
-          f'<w:r {nsdecls("w")}>{rpr(11)}<w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>',
-          f'<w:r {nsdecls("w")}><w:fldChar w:fldCharType="separate"/></w:r>',
-          f'<w:r {nsdecls("w")}>{rpr(11)}<w:t>1</w:t></w:r>', f'<w:r {nsdecls("w")}><w:fldChar w:fldCharType="end"/></w:r>'):
-    fp._p.append(parse_xml(x))
-
 def write_toc():
-    """Contents in the template's style: chapter lines plain, section lines as italic bullets; page numbers via PAGEREF."""
-    tocb = new_num(_abstract_of("5"))
+    """Contents exactly as the template lays it out: a blank line, then each entry at 12 pt with no page numbers,
+    chapters as plain lines, their sections as italic bullets, a blank line between groups."""
+    tocb = new_num(_abstract_of("1"))
+    KEEP = {"CBAM", "CCTS", "GI", "EU", "SDG", "ZK", "IEEE", "GST", "X"}
+    cap = lambda s: " ".join(w if w in KEEP else (w.lower() if w in ("AND", "THE", "OF", "FOR", "TO", "IN") else w.capitalize())
+                             for w in s.split())
     def label(t):
         m = re.match(r"(CHAPTER \d+|APPENDIX [A-Z])\s*:\s*(.*)", t)
-        KEEP = {"CBAM", "CCTS", "GI", "EU", "SDG", "ZK", "IEEE", "GST"}
-        cap = lambda s: " ".join(w if w in KEEP else
-                                 (w.lower() if w in ("AND", "THE", "OF", "FOR", "TO", "IN") else w.capitalize()) for w in s.split())
-        if m: return f"{m.group(1).title()}: {cap(m.group(2))}"
-        return cap(t)
-    def pageref(bm):
-        return (f'<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r>{rpr()}<w:instrText xml:space="preserve"> PAGEREF {bm} \\h </w:instrText></w:r>'
-                f'<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r>{rpr()}<w:t>0</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>')
-    tab = '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9600"/></w:tabs>'
+        return f"{m.group(1).title()}: {cap(m.group(2))}" if m else cap(t)
+    plain = lambda size=12: (f'<w:pPr><w:spacing w:after="0"/><w:jc w:val="both"/><w:rPr><w:rFonts w:ascii="Times New Roman" '
+                             f'w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="{size*2}"/><w:szCs w:val="{size*2}"/></w:rPr></w:pPr>')
+    def line(text):
+        return parse_xml(f'<w:p {nsdecls("w")}>{plain()}{run(text) if text else ""}</w:p>')
+    def bullet(text):
+        return parse_xml(f'<w:p {nsdecls("w")}><w:pPr><w:pStyle w:val="ListParagraph"/>{numpr(tocb)}<w:spacing w:after="0"/>'
+                         f'<w:jc w:val="both"/></w:pPr>{run(text, italic=True)}</w:p>')
     at = TOC_AT
     def add(el):
         nonlocal at; at.addnext(el); at = el
-    add(para([], jc="both", line=240, before=0))
-    add(parse_xml(f'<w:p {nsdecls("w")}><w:pPr>{tab}<w:spacing w:before="60" w:after="0" w:line="276" w:lineRule="auto"/>'
-                  f'</w:pPr>{run("Abstract" + chr(9))}{pageref("_abstract")}</w:p>'))
+    add(parse_xml(f'<w:p {nsdecls("w")}>{plain(14)}</w:p>'))
+    add(line("Abstract"))
     in_app = False
-    for lvl, t, bm in HEADS:
-        if lvl == 1: in_app = t.startswith("APPENDIX")
-        if lvl > 1 and in_app: continue
+    for lvl, t in HEADS:
         if lvl == 1:
-            add(parse_xml(f'<w:p {nsdecls("w")}><w:pPr>{tab}<w:spacing w:before="100" w:after="0" w:line="252" w:lineRule="auto"/>'
-                          f'</w:pPr>{run(label(t) + chr(9))}{pageref(bm)}</w:p>'))
-        elif lvl == 2:
-            add(parse_xml(f'<w:p {nsdecls("w")}><w:pPr><w:pStyle w:val="ListParagraph"/>{numpr(tocb)}{tab}'
-                          f'<w:spacing w:after="0" w:line="252" w:lineRule="auto"/></w:pPr>'
-                          f'{run(t + chr(9), italic=True)}{pageref(bm)}</w:p>'))
+            in_app = t.startswith("APPENDIX") or t == "REFERENCES"
+            add(line("")); add(line(label(t)))
+        elif lvl == 2 and not in_app:
+            add(bullet(t))
 
 # =================================== chapter 1 ===================================
 H("CHAPTER 1: INTRODUCTION")
@@ -637,8 +627,9 @@ NUM([("Nodes across real networks: ", "run the firm nodes on separate machines a
 
 # =================================== references ===================================
 H("REFERENCES")
-for i, r in enumerate(PT.REFS, 1):
-    put(para([run(f"[{i}]\t{r}")], extra='<w:tabs><w:tab w:val="left" w:pos="567"/></w:tabs><w:ind w:left="567" w:hanging="567"/>'))
+REFNUM = new_num(_abstract_of("31"))       # the template's numbered reference list
+for r in PT.REFS:
+    put(para([run(r)], extra=numpr(REFNUM)))
 
 # =================================== appendices ===================================
 BR(); H("APPENDIX A: DRAFT PAPER")
@@ -662,6 +653,5 @@ BR(); H("APPENDIX D: SUSTAIN X RUBRIC MAP")
 T(["Criterion (marks)", "Our evidence", "Where"], PT.RUBRIC, "Where each rubric row is answered", widths=[3.4, 9.0, 3.6], size=9)
 
 write_toc()
-doc.settings.element.append(parse_xml(f'<w:updateFields {nsdecls("w")} w:val="true"/>'))
 os.makedirs("docs", exist_ok=True)
 out = "docs/E-Ledger_Final_Report.docx"; doc.save(out); print("wrote", out)
