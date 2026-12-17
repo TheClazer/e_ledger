@@ -1,14 +1,18 @@
-"""E-Ledger final-phase EL report in the RVCE EL report format (cover, certificate, declaration,
-abstract, contents, chapters 1 to 5, references in IEEE style, appendices).
-Run from the repo root: python3 -I docs/build/report.py"""
-import os, sys
+"""E-Ledger final-phase EL report, laid out exactly like the RVCE EL report template
+(docs/build/template/rvce_el_template.docx: letterhead cover, certificate, declaration, abstract,
+table of contents, chapters 1 to 5, IEEE references, appendices; Times New Roman, letter size,
+double page border, RV watermark).
+Run from the repo root: python -I docs/build/report.py
+Then, on a machine with Word: powershell -File docs/build/word_pdf.ps1 docs/E-Ledger_Final_Report.docx
+(updates page numbers in the contents and writes the PDF)."""
+import os, sys, copy, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from docx import Document
-from docx.shared import Pt, Cm, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.oxml.ns import qn
-from docx.oxml import OxmlElement
+from docx.shared import Cm
+from docx.oxml import parse_xml
+from docx.oxml.ns import qn, nsdecls
+from docx.text.paragraph import Paragraph
+from docx.table import Table
 from nums import N, ATTACKS, CO26, CO30
 import paper_text as PT
 
@@ -18,146 +22,241 @@ TEAM = [("Rayyan Shaikh", "1RV24CY044"), ("Mohith S D Gowda", "1RV24CS158"), ("P
         ("Tentan M S", "1RV24IS138"), ("Sanjana", "1RV25IS410")]
 GUIDE = "Dr. K. N. Subramanya"
 GUIDE_ROLE = "Principal, RV College of Engineering"
+DEPTS = "Computer Science and Engineering (Cyber Security), Computer Science and Engineering, and Information Science and Engineering"
+YEAR = "2026-2027"
 
-doc = Document()
-st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(12)
-st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
-for lvl, sz in ((1, 16), (2, 14), (3, 12)):
-    h = doc.styles[f"Heading {lvl}"]; h.font.name = "Times New Roman"; h.font.size = Pt(sz); h.font.bold = True
-    h.font.color.rgb = RGBColor(0, 0, 0); h.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
-for s in doc.sections:
-    s.left_margin = Cm(3.0); s.right_margin = Cm(2.5); s.top_margin = s.bottom_margin = Cm(2.5)
+doc = Document(os.path.join(os.path.dirname(os.path.abspath(__file__)), "template", "rvce_el_template.docx"))
+body = doc.element.body
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
-def page_numbers():
-    p = doc.sections[0].footer.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run()
-    for t, txt in (("begin", None), (None, "PAGE"), ("end", None)):
-        if t:
-            e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), t); r._r.append(e)
-        else:
-            e = OxmlElement("w:instrText"); e.set(qn("xml:space"), "preserve"); e.text = txt; r._r.append(e)
-page_numbers()
+# ---------------------------------------------------------------- run / paragraph XML in the template's style
+def _esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+def rpr(size=12, bold=False, italic=False, color=None, font="Times New Roman"):
+    return (f'<w:rPr><w:rFonts w:ascii="{font}" w:eastAsia="{font}" w:hAnsi="{font}" w:cs="{font}"/>'
+            + ("<w:b/><w:bCs/>" if bold else "") + ("<w:i/><w:iCs/>" if italic else "")
+            + (f'<w:color w:val="{color}"/>' if color else "")
+            + f'<w:sz w:val="{int(size*2)}"/><w:szCs w:val="{int(size*2)}"/><w:lang w:eastAsia="en-IN"/></w:rPr>')
+def run(text, **k):
+    parts = text.split("\t")
+    inner = "<w:tab/>".join(f'<w:t xml:space="preserve">{_esc(p)}</w:t>' for p in parts)
+    return f"<w:r>{rpr(**k)}{inner}</w:r>"
+def para(runs, jc="both", before=56, line=360, extra="", size=12):
+    x = (f'<w:p {nsdecls("w")}><w:pPr>{extra}<w:suppressAutoHyphens w:val="0"/>'
+         f'<w:spacing w:before="{before}" w:after="0" w:line="{line}" w:lineRule="auto"/><w:jc w:val="{jc}"/>'
+         f'{rpr(size)}</w:pPr>{"".join(runs)}</w:p>')
+    return parse_xml(x)
 
-def C(text, size=12, bold=False, italic=False, after=4):
-    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_after = Pt(after)
-    r = p.add_run(text); r.font.size = Pt(size); r.bold = bold; r.italic = italic; return p
+ANCHOR = None            # content is inserted before this element (the paragraph carrying the last sectPr)
+def put(el):
+    ANCHOR.addprevious(el); return el
+
+# numbering: bullets reuse the template's bullet list; each numbered list restarts
+numbering = doc.part.numbering_part.element
+def _abstract_of(num_id):
+    n = numbering.find(f'{W}num[@{W}numId="{num_id}"]'); return n.find(f"{W}abstractNumId").get(f"{W}val")
+BULLET_ABS, DECIMAL_ABS = _abstract_of("17"), _abstract_of("18")
+_next_num = [max(int(n.get(f"{W}numId")) for n in numbering.findall(f"{W}num")) + 1]
+def new_num(abstract):
+    nid = _next_num[0]; _next_num[0] += 1
+    numbering.append(parse_xml(f'<w:num {nsdecls("w")} w:numId="{nid}"><w:abstractNumId w:val="{abstract}"/>'
+                               f'<w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>'))
+    return nid
+BULLETS = new_num(BULLET_ABS)
+def numpr(nid): return f'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="{nid}"/></w:numPr>'
+
+# ---------------------------------------------------------------- content helpers (same calls as before)
+HEADS = []               # (level, text, bookmark) for the table of contents
+_bm = [0]
+def _bookmark(el, name):
+    _bm[0] += 1
+    el.insert(1, parse_xml(f'<w:bookmarkStart {nsdecls("w")} w:id="{_bm[0]}" w:name="{name}"/>'))
+    el.append(parse_xml(f'<w:bookmarkEnd {nsdecls("w")} w:id="{_bm[0]}"/>'))
+def H(t, l=1):
+    name = f"_h{len(HEADS)+1}"
+    if l == 1:   # chapter-level: 14 pt bold, new page
+        el = put(para([run(t, size=14, bold=True)], line=240,
+                      extra='<w:keepNext/><w:pageBreakBefore/><w:outlineLvl w:val="0"/>'))
+    else:        # numbered section / subsection: 12 pt bold
+        el = put(para([run(t, bold=True)], extra=f'<w:keepNext/><w:outlineLvl w:val="{l-1}"/>'))
+    _bookmark(el, name); HEADS.append((l, t, name))
+def BR(): pass   # chapters already start on a new page (pageBreakBefore)
 def P(text, bold_lead=None, italic=False):
-    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p.paragraph_format.line_spacing = 1.5; p.paragraph_format.space_after = Pt(6)
-    if bold_lead: p.add_run(bold_lead).bold = True
-    r = p.add_run(text); r.italic = italic; return p
-def B(items):
+    rs = ([run(bold_lead, bold=True)] if bold_lead else []) + [run(text, italic=italic)]
+    put(para(rs))
+def C(text, size=12, bold=False, italic=False, after=4):
+    put(para([run(text, size=size, bold=bold, italic=italic)], jc="center", line=240))
+def _items(items):
     for t in items:
-        p = doc.add_paragraph(style="List Bullet"); p.paragraph_format.line_spacing = 1.3
-        if isinstance(t, tuple): p.add_run(t[0]).bold = True; p.add_run(t[1])
-        else: p.add_run(t)
+        yield [run(t[0], bold=True), run(t[1])] if isinstance(t, tuple) else [run(t)]
+def B(items):
+    for rs in _items(items): put(para(rs, extra=numpr(BULLETS)))
 def NUM(items):
-    for i, t in enumerate(items, 1):
-        p = doc.add_paragraph(); p.paragraph_format.line_spacing = 1.3
-        p.paragraph_format.left_indent = Cm(0.9); p.paragraph_format.first_line_indent = Cm(-0.6)
-        p.paragraph_format.space_after = Pt(3); p.add_run(f"{i}.  ")
-        if isinstance(t, tuple): p.add_run(t[0]).bold = True; p.add_run(t[1])
-        else: p.add_run(t)
-NT = [0]; NF = [0]
-def T(head, rows, caption, widths=None, size=10):
-    NT[0] += 1; C(f"Table {NT[0]}: {caption}", 11, bold=True, after=2)
-    t = doc.add_table(rows=1, cols=len(head)); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    for i, h in enumerate(head):
-        c = t.rows[0].cells[i]; c.text = ""; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(size)
-    for row in rows:
-        cells = t.add_row().cells
-        for i, x in enumerate(row):
-            cells[i].text = ""; r = cells[i].paragraphs[0].add_run(str(x)); r.font.size = Pt(size)
-    widths = widths or [16.0 / len(head)] * len(head)
-    t.autofit = False
-    grid = t._tbl.tblGrid
-    for i, gc in enumerate(grid.findall(qn("w:gridCol"))): gc.set(qn("w:w"), str(int(widths[i] * 567)))
-    for row in t.rows:
-        for i, w in enumerate(widths): row.cells[i].width = Cm(w)
-    doc.add_paragraph().paragraph_format.space_after = Pt(2)
-def F(name, caption, w=15.5):
-    doc.add_picture(os.path.join(FIG, name), width=Cm(w)); doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-    NF[0] += 1; C(f"Figure {NF[0]}: {caption}", 11, italic=True, after=10)
-def H(t, l=1): doc.add_heading(t, level=l)
-def BR(): doc.add_page_break()
+    nid = new_num(DECIMAL_ABS)
+    for rs in _items(items): put(para(rs, extra=numpr(nid)))
 def eq(text):
-    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run(text); r.font.name = "Cambria Math"; r.italic = True
+    put(para([run(text, bold=True)], jc="center"))
+NT = [0]; NF = [0]
+_BORDER = "".join(f'<w:{s} w:val="single" w:sz="6" w:space="0" w:color="auto"/>' for s in ("top", "left", "bottom", "right"))
+def T(head, rows, caption, widths=None, size=10):
+    NT[0] += 1
+    put(para([run(f"Table {NT[0]} — {caption}", bold=True)], jc="center", line=240,
+             extra="<w:keepNext/>"))
+    widths = widths or [16.0 / len(head)] * len(head)
+    tw = [int(w * 567) for w in widths]
+    def cell(text, w, bold):
+        return (f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:tcBorders>{_BORDER}</w:tcBorders>'
+                f'<w:tcMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/>'
+                f'<w:right w:w="100" w:type="dxa"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>'
+                f'<w:p><w:pPr><w:suppressAutoHyphens w:val="0"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
+                f'{run(str(text), size=size, bold=bold)}</w:p></w:tc>')
+    trs = [f'<w:tr><w:trPr><w:tblHeader/><w:tblCellSpacing w:w="15" w:type="dxa"/></w:trPr>'
+           + "".join(cell(h, tw[i], True) for i, h in enumerate(head)) + "</w:tr>"]
+    for r in rows:
+        trs.append('<w:tr><w:trPr><w:cantSplit/><w:tblCellSpacing w:w="15" w:type="dxa"/></w:trPr>'
+                   + "".join(cell(x, tw[i], False) for i, x in enumerate(r)) + "</w:tr>")
+    tbl = (f'<w:tbl {nsdecls("w")}><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:jc w:val="center"/>'
+           f'<w:tblCellSpacing w:w="15" w:type="dxa"/><w:tblLayout w:type="fixed"/>'
+           f'<w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>'
+           f'<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>'
+           f'</w:tblPr><w:tblGrid>' + "".join(f'<w:gridCol w:w="{w}"/>' for w in tw) + "</w:tblGrid>" + "".join(trs) + "</w:tbl>")
+    put(parse_xml(tbl)); put(para([], line=240))
+def F(name, caption, w=15.5):
+    # add the picture at the end of the body (python-docx), then move it before the anchor
+    doc.add_picture(os.path.join(FIG, name), width=Cm(w))
+    pic = doc.paragraphs[-1]._p
+    ppr = para([], jc="center", line=240, extra="<w:keepNext/>").find(qn("w:pPr"))
+    pic.insert(0, ppr); put(pic)
+    NF[0] += 1
+    put(para([run(f"Figure {NF[0]} — {caption}", bold=True)], jc="center", line=240))
+    put(para([], line=240))
 
-# =================================== cover ===================================
-C("RV COLLEGE OF ENGINEERING®, BENGALURU - 560059", 14, bold=True)
-C("(Autonomous Institution Affiliated to VTU, Belagavi)", 11, italic=True, after=14)
-C("DEPARTMENTS OF COMPUTER SCIENCE AND ENGINEERING (CYBER SECURITY),", 12, bold=True, after=0)
-C("COMPUTER SCIENCE AND ENGINEERING, AND INFORMATION SCIENCE AND ENGINEERING", 12, bold=True, after=18)
-C(TITLE, 17, bold=True, after=18)
-C("Experiential Learning, Semester V: Final Phase", 13, bold=True, after=0)
-C("Sustain X 2026, SDG Innovation Hackathon (SDG 9 and SDG 13)", 12, after=8)
-C("REPORT", 14, bold=True, after=12)
-C("Submitted by", 12, italic=True, after=6)
-t = doc.add_table(rows=0, cols=2); t.alignment = WD_TABLE_ALIGNMENT.CENTER
-for n, u in TEAM:
-    c = t.add_row().cells; c[0].text = n; c[1].text = u
-doc.add_paragraph()
-C("Under the guidance of", 12, italic=True, after=4)
-C(GUIDE, 13, bold=True, after=0); C(GUIDE_ROLE, 12, after=14)
-C("In partial fulfilment for the award of degree of", 12, italic=True, after=2)
-C("Bachelor of Engineering", 13, bold=True, after=14)
-C("2026-2027", 13, bold=True)
-BR()
+# ---------------------------------------------------------------- front pages (template paragraphs, filled in)
+els = list(body.iterchildren())
+# five members instead of the template's two: start the certificate and declaration on their own pages and drop
+# a few empty spacer lines so each front page still fits on one sheet
+for i in (20, 38):
+    ppr = els[i].find(qn("w:pPr"))
+    ppr.insert(0, parse_xml(f'<w:pageBreakBefore {nsdecls("w")}/>'))
+for i in (1, 8, 18, 19, 23, 30, 35, 36, 37, 41, 43, 47, 51, 52):
+    assert not "".join(t.text for t in els[i].iter(qn("w:t"))).strip(), i
+    body.remove(els[i])
+els = list(body.iterchildren())
+def P_(i): return Paragraph(els[i], doc)
+def fill(i, parts):
+    """Replace paragraph i's runs with parts [(text, {bold, italic, color})], keeping its paragraph format."""
+    p = els[i] if isinstance(i, int) else i
+    first = p.find(qn("w:r")); base = first.find(qn("w:rPr")) if first is not None else None
+    for r in p.findall(qn("w:r")): p.remove(r)
+    for text, k in parts:
+        r = parse_xml(f'<w:r {nsdecls("w")}><w:t xml:space="preserve">{_esc(text)}</w:t></w:r>')
+        rp = copy.deepcopy(base) if base is not None else parse_xml(f'<w:rPr {nsdecls("w")}/>')
+        for tag in ("b", "bCs", "i", "iCs", "color"):
+            for e in rp.findall(qn("w:" + tag)): rp.remove(e)
+        if k.get("color"): rp.insert(0, parse_xml(f'<w:color {nsdecls("w")} w:val="{k["color"]}"/>'))
+        if k.get("italic"): rp.insert(0, parse_xml(f'<w:i {nsdecls("w")}/>'))
+        if k.get("bold"): rp.insert(0, parse_xml(f'<w:b {nsdecls("w")}/>'))
+        r.insert(0, rp); p.append(r)
+def find(txt):
+    for i, e in enumerate(els):
+        if e.tag == qn("w:p") and txt in Paragraph(e, doc).text: return i
+    raise KeyError(txt)
+b = {"bold": True}; bi = {"bold": True, "italic": True}; n = {}
+names = ", ".join(f"{a} ({u})" for a, u in TEAM[:-1]) + f" and {TEAM[-1][0]} ({TEAM[-1][1]})"
 
-# =================================== certificate ===================================
-C("RV COLLEGE OF ENGINEERING®, BENGALURU - 560059", 13, bold=True, after=14)
-C("CERTIFICATE", 15, bold=True, after=14)
-names = ", ".join(f"{n} ({u})" for n, u in TEAM[:-1]) + f" and {TEAM[-1][0]} ({TEAM[-1][1]})"
-P(f"Certified that the project work titled “{TITLE}” is carried out by {names}, who are bonafide students of RV College of "
-  "Engineering, Bengaluru, in partial fulfilment for the award of degree of Bachelor of Engineering during the year 2026-2027. "
-  "It is certified that all corrections and suggestions indicated for the internal assessment have been incorporated in the report. "
-  "The report has been approved as it satisfies the academic requirements in respect of the Experiential Learning work prescribed by the institution.")
-for _ in range(3): doc.add_paragraph()
-t = doc.add_table(rows=2, cols=2)
-t.cell(0, 0).text = "Signature of Guide"; t.cell(0, 1).text = "Signature of Head of the Department / Programme Coordinator"
-t.cell(1, 0).text = f"{GUIDE}, {GUIDE_ROLE}"; t.cell(1, 1).text = ""
-for _ in range(2): doc.add_paragraph()
-P("External Viva", bold_lead="")
-t = doc.add_table(rows=3, cols=2); t.style = "Table Grid"
-t.cell(0, 0).text = "Name of Examiners"; t.cell(0, 1).text = "Signature with Date"
-t.cell(1, 0).text = "1"; t.cell(2, 0).text = "2"
-BR()
+fill(find("{{DEPT}}"), [("DEPARTMENTS OF CSE (CYBER SECURITY), CSE AND ISE", b)])
+fill(find("{{TITLE}}"), [(TITLE, {"bold": True, "color": "FF0000"})])
+fill(find("{{COURSE}}"), [("Sustain X 2026, SDG Innovation Hackathon (SDG 9 and SDG 13)", b)])
+fill(find("{{EL}}"), [("Experiential Learning, Semester V: Final Phase", b)])
+fill(find("{{DEPT2}}"), [("Departments of CSE (Cyber Security), CSE and ISE", b)])
+fill(find("{{YEAR}}"), [(YEAR, b)])
+# team table: one row per member
+tt = next(Table(e, doc) for e in els if e.tag == qn("w:tbl") and "{{NAME}}" in Table(e, doc).rows[0].cells[0].text)
+proto = copy.deepcopy(tt.rows[0]._tr)
+for r in list(tt.rows): tt._tbl.remove(r._tr)
+for a, u in TEAM:
+    tr = copy.deepcopy(proto); tt._tbl.append(tr)
+    for t in tr.iter(qn("w:t")): t.text = t.text.replace("{{NAME}}", a).replace("{{USN}}", u)
+for e in els:
+    if e.tag == qn("w:tbl"):
+        for t in e.iter(qn("w:t")):
+            t.text = t.text.replace("{{GUIDE}}", GUIDE).replace("{{GUIDE_ROLE}}", GUIDE_ROLE)
+fill(find("{{CERT}}"), [("Certified that the project work titled ", n), (TITLE, bi), (" is carried out by ", n), (names, b),
+     (", who are bonafide students of RV College of Engineering, Bengaluru, in partial fulfilment for the award of degree of ", n),
+     ("Bachelor of Engineering", b), (" of the ", n), ("Visvesvaraya Technological University", b),
+     (f", Belagavi during the academic year {YEAR}. It is certified that all corrections/suggestions indicated for the Internal "
+      "Assessment have been incorporated in the report deposited in the departmental library. The report has been approved as it "
+      "satisfies the academic requirements in respect of experiential learning work prescribed by the institution for the said degree.", n)])
+fill(find("{{GUIDE_LINE}}"), [(f" Guide Name: {GUIDE}" + " " * 52 + "Program Coordinator", b)])
+fill(find("{{DECL}}"), [("We, ", n), (", ".join(a for a, _ in TEAM), b),
+     (", students of Fifth semester B.E., departments of " + DEPTS + ", RV College of Engineering, Bengaluru, hereby declare that "
+      "the Experiential Learning project titled ", n), (f"‘{TITLE}’ ", bi),
+     ("has been carried out by us and submitted in partial fulfilment for the award of degree of ", n),
+     ("Bachelor of Engineering", b), (f" during the academic year {YEAR}.", n)])
+i = find("{{DNAME}}"); dproto = copy.deepcopy(els[i])
+fill(i, [(f"{TEAM[0][0]} ({TEAM[0][1]})", b)]); last = els[i]
+for a, u in TEAM[1:]:
+    e = copy.deepcopy(dproto); last.addnext(e); last = e
+    for t in e.iter(qn("w:t")): t.text = t.text.replace("{{DNAME}}", f"{a} ({u})")
+i = find("{{ABS}}"); aproto = copy.deepcopy(els[i]); last = els[i]
+for k, text in enumerate(PT.ABSTRACT_REPORT):
+    e = els[i] if k == 0 else copy.deepcopy(aproto)
+    if k: last.addnext(e); last = e
+    if text.startswith("Keywords:"): fill(e, [("Keywords: ", b), (text[len("Keywords: "):], n)])
+    else: fill(e, [(text, n)])
+_bookmark(els[find("ABSTRACT")], "_abstract")
+els = list(body.iterchildren())
 
-# =================================== declaration ===================================
-C("DECLARATION", 15, bold=True, after=14)
-P(f"We, {', '.join(n for n, _ in TEAM[:-1])} and {TEAM[-1][0]}, students of fifth semester B.E., RV College of Engineering, Bengaluru, "
-  f"hereby declare that the Experiential Learning project titled “{TITLE}” has been carried out by us and submitted in partial "
-  "fulfilment for the award of degree of Bachelor of Engineering during the year 2026-2027.")
-P("We also declare that any Intellectual Property Rights generated out of this project carried out at RVCE will be the property of "
-  "RV College of Engineering®, Bengaluru and we will be one of the authors of the same.")
-P("Place: Bengaluru"); P("Date:")
-t = doc.add_table(rows=1, cols=2); t.style = "Table Grid"
-t.cell(0, 0).text = "Name"; t.cell(0, 1).text = "Signature"
-for i, (n, u) in enumerate(TEAM, 1):
-    c = t.add_row().cells; c[0].text = f"{i}. {n} ({u})"
-BR()
+# the contents list goes after "Page No"; the chapters go before the paragraph holding section 1's sectPr,
+# whose settings then move to the body's final sectPr so no blank trailing section is left.
+TOC_AT = els[find("Page No")]
+sect_p = next(e for e in reversed(els) if e.tag == qn("w:p") and e.find(f"{W}pPr/{W}sectPr") is not None)
+final = body.find(qn("w:sectPr")); body.remove(final)
+body.append(copy.deepcopy(sect_p.find(f"{W}pPr/{W}sectPr")))
+sect_p.find(qn("w:pPr")).remove(sect_p.find(f"{W}pPr/{W}sectPr"))
+ANCHOR = sect_p
 
-# =================================== abstract ===================================
-C("ABSTRACT", 15, bold=True, after=12)
-for para in PT.ABSTRACT_REPORT: P(para)
-BR()
+# page numbers, bottom centre, from the contents page on (the cover pages keep the RSST footer)
+ft = doc.sections[-1].footer
+ft.is_linked_to_previous = False
+fp = ft.paragraphs[0] if ft.paragraphs else ft.add_paragraph()
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+for x in (f'<w:r {nsdecls("w")}><w:fldChar w:fldCharType="begin"/></w:r>',
+          f'<w:r {nsdecls("w")}>{rpr(11)}<w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>',
+          f'<w:r {nsdecls("w")}><w:fldChar w:fldCharType="separate"/></w:r>',
+          f'<w:r {nsdecls("w")}>{rpr(11)}<w:t>1</w:t></w:r>', f'<w:r {nsdecls("w")}><w:fldChar w:fldCharType="end"/></w:r>'):
+    fp._p.append(parse_xml(x))
 
-# =================================== contents ===================================
-C("TABLE OF CONTENTS", 15, bold=True, after=12)
-for line in ["Abstract", "Chapter 1: Introduction", "    1.1 Overview, evolution and significance", "    1.2 Literature survey",
-             "    1.3 Problem statement and definition", "    1.4 Objectives", "Chapter 2: Solution Design",
-             "    2.1 Technology stack and rationale", "    2.2 The lot and what each firm keeps private", "    2.3 System architecture",
-             "    2.4 The six proof rules", "    2.5 Flow of one export lot", "Chapter 3: Implementation Details",
-             "    3.1 Repository layout and build", "    3.2 Circuits", "    3.3 Registry and wallets", "    3.4 CBAM cost model",
-             "    3.5 Plant-level analysis on the CCTS gazette", "    3.6 Testing approach", "    3.7 Coding practices",
-             "Chapter 4: Results and Discussion", "    4.1 End-to-end export of one GI coil lot", "    4.2 Attack tests",
-             "    4.3 Proof size, speed and scale", "    4.4 What a proven value is worth at 239 plants", "    4.5 Processors that buy their steel",
-             "    4.6 Comparison with alternatives", "    4.7 Sustainability and cost analysis", "    4.8 The whole chain as separate programs", "    4.9 Limitations",
-             "Chapter 5: Conclusion and Future Scope", "References", "Appendix A: Draft paper",
-             "Appendix B: Target journals", "Appendix C: Evidence ledger (claim, script, source)", "Appendix D: Sustain X rubric map"]:
-    p = doc.add_paragraph(line); p.paragraph_format.space_after = Pt(1)
-BR()
+def write_toc():
+    """Contents in the template's style: chapter lines plain, section lines as italic bullets; page numbers via PAGEREF."""
+    tocb = new_num(_abstract_of("5"))
+    def label(t):
+        m = re.match(r"(CHAPTER \d+|APPENDIX [A-Z])\s*:\s*(.*)", t)
+        cap = lambda s: " ".join(w if w.isupper() and len(w) <= 4 and w not in ("AND", "THE", "OF") else
+                                 (w.lower() if w in ("AND", "THE", "OF", "FOR", "TO", "IN") else w.capitalize()) for w in s.split())
+        if m: return f"{m.group(1).title()}: {cap(m.group(2))}"
+        return cap(t)
+    def pageref(bm):
+        return (f'<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r>{rpr()}<w:instrText xml:space="preserve"> PAGEREF {bm} \\h </w:instrText></w:r>'
+                f'<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r>{rpr()}<w:t>0</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>')
+    tab = '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9600"/></w:tabs>'
+    at = TOC_AT
+    def add(el):
+        nonlocal at; at.addnext(el); at = el
+    add(para([], jc="both", line=240, before=0))
+    add(parse_xml(f'<w:p {nsdecls("w")}><w:pPr>{tab}<w:spacing w:before="60" w:after="0" w:line="276" w:lineRule="auto"/>'
+                  f'</w:pPr>{run("Abstract" + chr(9))}{pageref("_abstract")}</w:p>'))
+    in_app = False
+    for lvl, t, bm in HEADS:
+        if lvl == 1: in_app = t.startswith("APPENDIX")
+        if lvl > 1 and in_app: continue
+        if lvl == 1:
+            add(parse_xml(f'<w:p {nsdecls("w")}><w:pPr>{tab}<w:spacing w:before="100" w:after="0" w:line="252" w:lineRule="auto"/>'
+                          f'</w:pPr>{run(label(t) + chr(9))}{pageref(bm)}</w:p>'))
+        elif lvl == 2:
+            add(parse_xml(f'<w:p {nsdecls("w")}><w:pPr><w:pStyle w:val="ListParagraph"/>{numpr(tocb)}{tab}'
+                          f'<w:spacing w:after="0" w:line="252" w:lineRule="auto"/></w:pPr>'
+                          f'{run(t + chr(9), italic=True)}{pageref(bm)}</w:p>'))
 
 # =================================== chapter 1 ===================================
 H("CHAPTER 1: INTRODUCTION")
@@ -536,10 +635,9 @@ NUM([("Nodes across real networks: ", "run the firm nodes on separate machines a
      ("Pilot: ", "one real mill-coater-exporter chain on one shipment, run alongside the normal CBAM paperwork.")])
 
 # =================================== references ===================================
-BR(); H("REFERENCES")
+H("REFERENCES")
 for i, r in enumerate(PT.REFS, 1):
-    p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(3); p.paragraph_format.left_indent = Cm(0.8)
-    p.paragraph_format.first_line_indent = Cm(-0.8); rr = p.add_run(f"[{i}] {r}"); rr.font.size = Pt(10.5)
+    put(para([run(f"[{i}]\t{r}")], extra='<w:tabs><w:tab w:val="left" w:pos="567"/></w:tabs><w:ind w:left="567" w:hanging="567"/>'))
 
 # =================================== appendices ===================================
 BR(); H("APPENDIX A: DRAFT PAPER")
@@ -562,5 +660,7 @@ T(["Claim", "Value", "Command", "Source data"], PT.LEDGER, "Evidence ledger", wi
 BR(); H("APPENDIX D: SUSTAIN X RUBRIC MAP")
 T(["Criterion (marks)", "Our evidence", "Where"], PT.RUBRIC, "Where each rubric row is answered", widths=[3.4, 9.0, 3.6], size=9)
 
+write_toc()
+doc.settings.element.append(parse_xml(f'<w:updateFields {nsdecls("w")} w:val="true"/>'))
 os.makedirs("docs", exist_ok=True)
 out = "docs/E-Ledger_Final_Report.docx"; doc.save(out); print("wrote", out)
