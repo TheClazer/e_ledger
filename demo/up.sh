@@ -6,7 +6,17 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 command -v node >/dev/null || { echo "Needs Node.js 18+"; exit 1; }
 [ -d node_modules/snarkjs ] || npm install --no-audit --no-fund
-python3 -c "import highspy" 2>/dev/null || pip install highspy >/dev/null
+# the planner needs Python with highspy; on Windows "python3" is often a Store stub, so try both names
+if [ -z "${PYTHON:-}" ]; then
+  for c in python3 python; do
+    if command -v "$c" >/dev/null && "$c" -c "import highspy" 2>/dev/null; then PYTHON=$c; break; fi
+  done
+fi
+if [ -z "${PYTHON:-}" ]; then
+  for c in python3 python; do "$c" -c "import sys" 2>/dev/null && { PYTHON=$c; break; }; done
+  "${PYTHON:?Needs Python 3}" -m pip install highspy >/dev/null
+fi
+export PYTHON
 FIRMS="mill mill2 coater"
 if [ "${1:-}" = "--fresh" ]; then bash demo/down.sh >/dev/null 2>&1 || true; rm -rf var; fi
 mkdir -p var/logs var/pids

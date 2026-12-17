@@ -1,11 +1,12 @@
 // Measured run of StarLedger-ZK on the real plant list and the real green steel certificates.
 // 1) honest flows: proof and verify times per action, and per chain depth (1 to 8 sales/batches)
 // 2) attack suite: 13 kinds of cheating, each tried several times; count how many get through
+import { fileURLToPath } from 'url';
 import { readFileSync, writeFileSync, statSync } from 'fs';
 import { init, Registry, Party, SCALE_I, KG, H, prove, verify, rnd } from '../lib/zkledger.mjs';
 import { loadCerts } from '../research/starledger/web/core/certs.js';
 await init();
-const WEB = new URL('../research/starledger/web', import.meta.url).pathname;
+const WEB = fileURLToPath(new URL('../research/starledger/web', import.meta.url));
 const rows = JSON.parse(readFileSync(WEB + '/data/plants.json'));
 const certs = loadCerts(JSON.parse(readFileSync(WEB + '/data/gsc.json')));
 const I = x => BigInt(Math.round(x * SCALE_I)), T = x => BigInt(Math.round(x * KG));

@@ -4,6 +4,7 @@
 // tree of lot hashes, the spent tags and every root it has published. It accepts an action only if
 // its proof verifies. Every decision is appended to log.jsonl before it is answered, so a restart
 // replays the log and comes back with exactly the same roots.
+import { fileURLToPath } from 'url';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import { init, rnd, pkOf, toI, toT, starOf, H } from '../lib/core.mjs';
@@ -11,7 +12,7 @@ import { Registry, LAYOUT, verify } from '../lib/registry.mjs';
 import { args, serve, status, saveJSON, loadJSON, appendLine, readLines } from '../lib/sys.mjs';
 
 await init();
-const A = args(), ROOT = new URL('..', import.meta.url).pathname;
+const A = args(), ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PORT = +(A.port || process.env.REGISTRY_PORT || 7000);
 const DATA = A.data || join(ROOT, 'var/registry');
 const GENESIS = join(DATA, 'genesis.json'), LOG = join(DATA, 'log.jsonl');

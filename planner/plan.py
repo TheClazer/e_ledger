@@ -110,4 +110,17 @@ def solve(prob):
 
 
 if __name__ == "__main__":
-    print(json.dumps(solve(json.load(sys.stdin))))
+    import os
+    problem = json.load(sys.stdin)
+    # HiGHS (1.16 and later) prints a banner on the C-level stdout when a solver is created, before
+    # output_flag can be set. Send fd 1 to stderr while solving so stdout carries only the JSON answer.
+    sys.stdout.flush()
+    saved = os.dup(1)
+    os.dup2(2, 1)
+    try:
+        answer = solve(problem)
+    finally:
+        sys.stdout.flush()
+        os.dup2(saved, 1)
+        os.close(saved)
+    print(json.dumps(answer))

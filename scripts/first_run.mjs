@@ -1,7 +1,8 @@
+import { fileURLToPath } from 'url';
 import { readFileSync } from 'fs';
 import { init, Registry, Party, SCALE_I, KG, H } from '../lib/zkledger.mjs';
 await init();
-const WEB = new URL('../research/starledger/web', import.meta.url).pathname;
+const WEB = fileURLToPath(new URL('../research/starledger/web', import.meta.url));
 const rows = JSON.parse(readFileSync(WEB + '/data/plants.json'));
 const by = Object.fromEntries(rows.map(r => [r.registration, r]));
 const I = x => BigInt(Math.round(x * SCALE_I)), T = x => BigInt(Math.round(x * KG));

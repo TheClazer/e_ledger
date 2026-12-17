@@ -1,11 +1,12 @@
 // End-to-end over HTTP: firm wallets prove locally, the server only sees proofs and public values.
+import { fileURLToPath } from 'url';
 import { spawn } from 'child_process';
 import { init, toI, toT, fmtI, H, STARS } from '../lib/core.mjs';
 import { Wallet } from '../lib/wallet.mjs';
 import { nodeProve } from '../lib/local.mjs';
 import { httpClient } from '../lib/http.mjs';
 await init();
-const PORT = 8099, srv = spawn('node', [new URL('../app/server.mjs', import.meta.url).pathname], { env: { ...process.env, PORT } });
+const PORT = 8099, srv = spawn('node', [fileURLToPath(new URL('../app/server.mjs', import.meta.url))], { env: { ...process.env, PORT } });
 await new Promise(r => srv.stdout.once('data', r));
 const cl = httpClient(`http://localhost:${PORT}`);
 const W = n => new Wallet(n, cl, nodeProve);

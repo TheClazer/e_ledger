@@ -1,5 +1,6 @@
 // StarLedger registry server. It serves the app and the proving files, keeps the public
 // registry, and verifies every proof the firm wallets send. Run: node app/server.mjs
+import { fileURLToPath } from 'url';
 import http from 'http';
 import { readFileSync, existsSync, createReadStream, statSync } from 'fs';
 import { join, extname } from 'path';
@@ -7,7 +8,7 @@ import { init, rnd, pkOf, toI, toT, starOf } from '../lib/core.mjs';
 import { Registry, BUILD } from '../lib/registry.mjs';
 
 await init();
-const ROOT = new URL('..', import.meta.url).pathname, PUB = join(ROOT, 'app/public');
+const ROOT = fileURLToPath(new URL('..', import.meta.url)), PUB = join(ROOT, 'app/public');
 const PORT = +(process.env.PORT || 8080);
 const PLANTS = JSON.parse(readFileSync(join(ROOT, 'data/plants.json')));
 const GSC = JSON.parse(readFileSync(join(ROOT, 'data/gsc.json')));

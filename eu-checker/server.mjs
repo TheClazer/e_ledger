@@ -2,6 +2,7 @@
 // CBAM cost at the proven value against the default value. It sees the product, tonnes, declared
 // intensity and a shipping-bill hash. It never sees the mill, the prices or anyone's volumes.
 //   node eu-checker/server.mjs --port 7200 --registry http://localhost:7000
+import { fileURLToPath } from 'url';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import * as snarkjs from 'snarkjs';
@@ -9,7 +10,7 @@ import { args, serve, call, fieldOf, sha256 } from '../lib/sys.mjs';
 import { compare, SOURCES } from '../lib/cbam.mjs';
 import { BUILD } from '../lib/registry.mjs';
 
-const A = args(), ROOT = new URL('..', import.meta.url).pathname;
+const A = args(), ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CFG = JSON.parse(readFileSync(join(ROOT, 'demo/firms.json'), 'utf8'));
 const PORT = +(A.port || 7200), REG = A.registry || CFG.registry;
 const VK = JSON.parse(readFileSync(join(BUILD, 'declare.vkey.json')));

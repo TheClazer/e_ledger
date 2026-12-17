@@ -1,11 +1,12 @@
 // Drives the real browser app (app/public/app.js) inside jsdom against the real server.
 // The Web Worker is replaced by the same snarkjs prover running in Node.
+import { fileURLToPath } from 'url';
 import { JSDOM } from 'jsdom';
 import { spawn } from 'child_process';
 import { readFileSync, writeFileSync } from 'fs';
 import { nodeProve } from '../lib/local.mjs';
 const PORT = 8098, BASE = `http://localhost:${PORT}`;
-const srv = spawn('node', [new URL('../app/server.mjs', import.meta.url).pathname], { env: { ...process.env, PORT } });
+const srv = spawn('node', [fileURLToPath(new URL('../app/server.mjs', import.meta.url))], { env: { ...process.env, PORT } });
 await new Promise(r => srv.stdout.once('data', r));
 const dom = new JSDOM(readFileSync(new URL('../app/public/index.html', import.meta.url)).toString().replace(/<script.*<\/script>/, ''), { url: BASE + (process.argv[2] || '/'), runScripts: 'outside-only', pretendToBeVisual: true });
 const w = dom.window;

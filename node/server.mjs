@@ -5,6 +5,7 @@
 // public tree, so it can build proofs while the registry is down; finished proofs wait in an outbox on
 // disk and go out when the registry is back. Only proofs and hashes leave for the registry. A lot's
 // private details go only to its buyer's node, with the invoice.
+import { fileURLToPath } from 'url';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, chmodSync } from 'fs';
 import { join } from 'path';
 import { spawn } from 'child_process';
@@ -17,7 +18,7 @@ import { args, serve, status, saveJSON, loadJSON, appendLine, readLines, call, f
 import { buildInvoice, makeGstin, readInvoice, today } from '../lib/einvoice.mjs';
 
 await init();
-const A = args(), ROOT = new URL('..', import.meta.url).pathname;
+const A = args(), ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CFG = JSON.parse(readFileSync(A.config || join(ROOT, 'demo/firms.json'), 'utf8'));
 const NAME = A.firm, F = CFG.firms[NAME];
 if (!F) { console.error(`no firm "${NAME}" in config`); process.exit(1); }
@@ -262,7 +263,13 @@ function runPlanner(problem) {
   return new Promise((res, rej) => {
     const py = spawn(process.env.PYTHON || 'python3', ['-I', join(ROOT, 'planner/plan.py')]);
     let out = '', err = ''; py.stdout.on('data', d => (out += d)); py.stderr.on('data', d => (err += d));
-    py.on('close', c => (c === 0 ? res(JSON.parse(out)) : rej(new Error('planner failed: ' + err.slice(-400)))));
+    py.on('error', e => rej(new Error(`planner could not start (${e.message}); set PYTHON to a Python with highspy`)));
+    py.on('close', c => {
+      if (c !== 0) return rej(new Error('planner failed: ' + err.slice(-400)));
+      // the answer is the last JSON line; anything a solver library printed before it is ignored
+      const line = out.trim().split(/\r?\n/).reverse().find(l => l.startsWith('{'));
+      try { res(JSON.parse(line)); } catch { rej(new Error('planner gave no JSON answer: ' + out.slice(-200))); }
+    });
     py.stdin.end(JSON.stringify(problem));
   });
 }

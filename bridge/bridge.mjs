@@ -4,12 +4,13 @@
 //   node bridge/bridge.mjs --firm mill --watch DIR --node http://localhost:7101
 // Outcomes: processed/<file> + <file>.ack.json (IRN, registry entry), failed/<file> + reason,
 // or the file stays put and is retried (node busy, lot not on the ledger yet, registry down).
+import { fileURLToPath } from 'url';
 import { readFileSync, writeFileSync, readdirSync, renameSync, mkdirSync, existsSync, watch } from 'fs';
 import { join } from 'path';
 import { args, call } from '../lib/sys.mjs';
 import { readInvoice } from '../lib/einvoice.mjs';
 
-const A = args(), ROOT = new URL('..', import.meta.url).pathname;
+const A = args(), ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CFG = JSON.parse(readFileSync(A.config || join(ROOT, 'demo/firms.json'), 'utf8'));
 const F = CFG.firms[A.firm];
 if (!F) { console.error(`no firm "${A.firm}"`); process.exit(1); }

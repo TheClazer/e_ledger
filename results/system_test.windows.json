@@ -1,0 +1,202 @@
+{
+ "at": "2026-12-17T07:39:57.219Z",
+ "node": "v22.22.2",
+ "checks": [
+  {
+   "name": "Registry up with the CCTS plant list",
+   "ok": true,
+   "detail": "347 plants and certificates"
+  },
+  {
+   "name": "Mills drew production lots from their pools",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Planner solved (HiGHS)",
+   "ok": true,
+   "detail": "45.86 ms solve, 1281 ms to collect and check quotes"
+  },
+  {
+   "name": "Planner picks proven coil over the cheaper unproven offer",
+   "ok": true,
+   "detail": "buy 1000 t from AM/NS India, Hazira, 50 t from JSW Steel, Vijayanagar; export at proven 2.5750 t/t; Rs 157.60 lakh below buying the cheapest coil"
+  },
+  {
+   "name": "Ordered coil arrived at the coater through invoice, bridge, proof, registry and delivery",
+   "ok": true,
+   "detail": "2 lots in 1341 ms"
+  },
+  {
+   "name": "Bridge acknowledgement written with IRN and registry entry",
+   "ok": true,
+   "detail": "invoice HZ/2627/0001 -> entry #4 in 960 ms"
+  },
+  {
+   "name": "Dropped e-invoice became a sale and reached the buyer",
+   "ok": true,
+   "detail": "1148 ms from file to buyer's book"
+  },
+  {
+   "name": "Corrupted GSTIN refused by the bridge, nothing sent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Coater galvanised 1,000 t GI",
+   "ok": true,
+   "detail": "Process 1000 t of lot #337 + 50 t of lot #335 into 1,000 t GI coil at 2.5748; proof 1290 ms, registry 8.1 ms"
+  },
+  {
+   "name": "Export declaration accepted by the registry",
+   "ok": true,
+   "detail": "proof 549 ms"
+  },
+  {
+   "name": "EU checker: green tick",
+   "ok": true,
+   "detail": "Proof is valid for the stated figures: Groth16 check in 178.2 ms; Figures in the file are the ones the proof covers: CN 7210, 1000 t, 2.58 t CO2e/t; Bound to this shipping bill: 4821937; Recorded once at the Indian registry: registry entry #7, lot spent once"
+  },
+  {
+   "name": "EU checker sees no mill, price or volumes upstream",
+   "ok": true,
+   "detail": "{\"cn\":\"7210\",\"product\":\"Galvanised (GI) coil\",\"tonnes\":1000,\"declaredIntensity\":2.58,\"shippingBill\":\"4821937\",\"exporter\":\"Uttam Galva Steels, Khopoli\"}"
+  },
+  {
+   "name": "EU checker: red cross when the file is edited to 1.5",
+   "ok": true,
+   "detail": "Figures in the file are the ones the proof covers"
+  },
+  {
+   "name": "Second batch: 300 t into 285 t GI",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Cheat: edit own book to 1.5 and declare -> no proof can be made",
+   "ok": true,
+   "detail": "The declarant does not hold this lot as stated"
+  },
+  {
+   "name": "Cheat: declare 1.5 on a 2.6 lot -> no proof can be made",
+   "ok": true,
+   "detail": "Declared intensity is below the carbon the lot carries"
+  },
+  {
+   "name": "Cheat: declare the same lot on a second shipping bill -> registry says Already spent",
+   "ok": true,
+   "detail": "Already spent: this spent-tag has been seen before"
+  },
+  {
+   "name": "Cheat: sell more tonnes than the lot holds -> no proof can be made",
+   "ok": true,
+   "detail": "Sells more tonnes than the lot holds"
+  },
+  {
+   "name": "Registry down: coater still builds its proof and queues it",
+   "ok": true,
+   "detail": "proof 398 ms, kept in the outbox"
+  },
+  {
+   "name": "Registry down: mill e-invoice still turns into a queued sale proof",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Registry replayed its log",
+   "ok": true,
+   "detail": "10 entries in 565 ms"
+  },
+  {
+   "name": "Replayed state includes every accepted entry from before the crash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Queued proofs went through after restart",
+   "ok": true,
+   "detail": "1052 ms after restart"
+  },
+  {
+   "name": "Lot opening waited at the mill and was delivered once the coater came back",
+   "ok": true,
+   "detail": "2 ms"
+  },
+  {
+   "name": "Offline declaration file written once accepted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EU checker accepts the declaration made while the registry was down",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Node killed after the registry accepted: on restart it finds its entry and applies it once",
+   "ok": true,
+   "detail": "270 ms"
+  },
+  {
+   "name": "No lot lost or doubled at mill2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Registry log holds hashes only: no names, GSTINs, prices or tonnes",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "numbers": {
+  "startupMs": 15444,
+  "plan": {
+   "wallMs": 1297,
+   "quoteMs": 1281,
+   "solveMs": 45.86,
+   "buy": [
+    "1000 t AM/NS India, Hazira",
+    "50 t JSW Steel, Vijayanagar"
+   ],
+   "giIntensity": 2.574995,
+   "saveInrPerT": 15760,
+   "cbamPerT": {
+    "defaultEur": 245.11199300000004,
+    "planEur": 65.05919406
+   },
+   "claimCheckMs": [
+    6.1,
+    9
+   ]
+  },
+  "orderToReceiptMs": 1341,
+  "invoiceToLedgerMs": 960,
+  "fileDropToReceiptMs": 1148,
+  "processProveMs": 1290,
+  "giIntensity": 2.5748,
+  "declareProveMs": 549,
+  "euVerifyMs": 178.2,
+  "cbam": {
+   "tonnes": 1000,
+   "declared": 2.58,
+   "defaultEurT": 245.1,
+   "provenEurT": 65.4,
+   "saveEur": 179714,
+   "saveInrLakh": 181.06
+  },
+  "offlineDeclareMs": 433,
+  "registryRestart": {
+   "replayMs": 565,
+   "entriesReplayed": 10
+  },
+  "queueDrainMs": 1052,
+  "registry": {
+   "entries": 12,
+   "accepted": 11,
+   "refused": 1,
+   "meanVerifyMs": 41.3
+  }
+ },
+ "passed": 29,
+ "failed": 0
+}
