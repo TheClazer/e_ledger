@@ -109,7 +109,7 @@ def footer(c, side):
 
 W, H = A1; M = 22*mm; G = 16*mm; CW = (W - 2*M - G) / 2
 os.makedirs("docs/poster", exist_ok=True)
-c = canvas.Canvas("docs/poster/E-Ledger_Poster.pdf", pagesize=A1); c.setTitle("E-Ledger poster, Sustain X 2026")
+c = canvas.Canvas("docs/poster/E-Ledger_Poster_A1.pdf", pagesize=A1); c.setTitle("E-Ledger poster, Sustain X 2026")
 
 # ================================================= FRONT
 top = H
@@ -313,4 +313,4 @@ def reverse_right():
     return R
 fill_column(c, M + CW + G, colBot, CW, colH, reverse_right, "reverse right")
 footer(c, "Reverse"); c.showPage(); c.save()
-print("wrote docs/poster/E-Ledger_Poster.pdf")
+print("wrote docs/poster/E-Ledger_Poster_A1.pdf")
