@@ -103,19 +103,23 @@ export function useTab(ids, first) {
   return [tab, id => { history.replaceState(null, '', `#${id}`); setTab(id); }];
 }
 
-export function Masthead({ brand = 'E-Ledger', title, lead, rotate, side, variation = 0 }) {
+/** Compact top bar: identity on the left, a thin live ASCII band behind, status and the walkthrough on the right. */
+export function Masthead({ brand = 'E-Ledger', title, role, lead, rotate, side, variation = 0 }) {
   return (
     <header className="mast">
       <div className="mast__clip" aria-hidden="true"><div className="mast__field">
-        <GradientASCII lightMode colors={[C.ink, '#b8401c', C.brand, '#f6b89f', C.paper]} shape="pinch" characters=" .:-=+*#%" cellSize={13}
-          density={0.78} glyphOpacity={0.8} gradientOpacity={0.22} glow={0.15} grain={0.02} flicker={0.18} flow={0.5} speed={0.45}
-          softness={0.8} scale={1.25} variation={variation} clickEffect="none" scrambleRadius={0.08}
+        <GradientASCII lightMode colors={[C.ink, '#b8401c', C.brand, '#f6b89f', '#ffffff']} shape="pinch" characters=" .:-=+*#%" cellSize={11}
+          density={0.7} glyphOpacity={0.75} gradientOpacity={0.18} glow={0.12} grain={0.02} flicker={0.18} flow={0.5} speed={0.45}
+          softness={0.8} scale={1.4} variation={variation} clickEffect="none" scrambleRadius={0.08}
           fontFamily={'"IBM Plex Mono", ui-monospace, monospace'} />
       </div></div>
       <div className="mast__inner">
-        <div>
-          <div className="mast__brand">{brand}</div>
-          <h1>{title}</h1>
+        <div className="mast__id">
+          <div className="mast__mark">{brand}</div>
+          <div>
+            <h1>{title}</h1>
+            {role && <div className="mast__role">{role}</div>}
+          </div>
           {rotate && (
             <div className="mast__line">
               <span>{lead}</span>
@@ -127,6 +131,93 @@ export function Masthead({ brand = 'E-Ledger', title, lead, rotate, side, variat
         <div className="mast__side">{side}</div>
       </div>
     </header>
+  );
+}
+
+// ---------- console pieces ----------
+/** One segment of the stat strip. */
+export function Stat({ k, tip, v, unit, x, wide, tone }) {
+  const head = <span className="stat__k">{k}</span>;
+  return (
+    <div className={`stat${wide ? ' stat--wide' : ''}`}>
+      {tip ? <Tip plain tip={tip}>{head}</Tip> : head}
+      <div className={`stat__v${tone ? ` ${tone}` : ''}`}>{v}{unit && <small>{unit}</small>}</div>
+      <div className="stat__x">{x}</div>
+    </div>
+  );
+}
+
+/** A white panel with a header row. */
+export function Panel({ title, live, meta, children, pad = true, tour, className = '' }) {
+  return (
+    <section className={`sheet ${className}`} data-tour={tour}>
+      {title && <div className="ph"><div className="ph__t">{live && <span className="live" />}{title}</div>{meta && <div className="ph__m">{meta}</div>}</div>}
+      {pad ? <div className="pb">{children}</div> : children}
+    </section>
+  );
+}
+
+export function Meter({ value, max = 1, tone, style }) {
+  const w = max > 0 ? Math.max(0, Math.min(100, (100 * value) / max)) : 0;
+  return <div className="meter" data-tone={tone} style={style}><i style={{ width: `${w}%` }} /></div>;
+}
+
+/** Tiny line chart of a series; the last point is marked. */
+export function Spark({ data, w = 120, h = 28 }) {
+  const v = (data || []).filter(x => x != null && isFinite(x));
+  if (v.length < 2) return <svg className="spark" width={w} height={h} />;
+  const lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
+  const pts = v.map((y, i) => [(i / (v.length - 1)) * w, h - 3 - ((y - lo) / span) * (h - 6)]);
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+  const [lx, ly] = pts[pts.length - 1];
+  return (
+    <svg className="spark" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      <path className="a" d={`${d}L${w},${h}L0,${h}Z`} /><path className="l" d={d} /><circle cx={lx} cy={ly} r="2.6" />
+    </svg>
+  );
+}
+
+/** Column chart: [{label, value, tone, tip}] */
+export function Cols({ data, height = 120, fmt = x => x }) {
+  const max = Math.max(1e-9, ...data.map(d => d.value));
+  return (
+    <div className="cols" style={{ height }}>
+      {data.map((d, i) => (
+        <div className="cols__c" key={i}>
+          <Tip plain tip={d.tip || `${d.label}: ${fmt(d.value)}`}><span className="num" style={{ fontSize: 11 }}>{fmt(d.value)}</span></Tip>
+          <div className="cols__b" data-tone={d.tone} style={{ height: `${Math.max(2, (d.value / max) * (height - 44))}px` }} />
+          <span className="cols__l">{d.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The four stages a proof goes through, from this firm's machine to the registry's record. */
+export function Pipeline({ job }) {
+  if (!job) return <div className="faint" style={{ fontSize: 13 }}>No proof yet. The next one this firm makes is followed here, stage by stage.</div>;
+  const accepted = job.status === 'accepted', refused = job.status === 'rejected' || job.status === 'refused';
+  const atRegistry = accepted || refused;
+  const refusedHere = refused && job.entry?.stage !== 'registry' && !job.entry;
+  const st = [
+    { t: 'Proved here', v: job.proveMs != null ? `${job.proveMs} ms` : '…', s: refusedHere ? 'bad' : job.proveMs != null ? 'done' : 'run' },
+    { t: 'Sent', v: atRegistry ? 'delivered' : 'queued', s: refusedHere ? 'bad' : atRegistry ? 'done' : 'run' },
+    { t: 'Registry check', v: job.entry?.verifyMs != null ? `${job.entry.verifyMs} ms` : atRegistry ? '—' : 'waiting', s: refused ? 'bad' : accepted ? 'done' : '' },
+    { t: refused ? 'Refused' : 'Recorded', v: accepted ? `entry #${job.entry?.n}` : refused ? 'nothing kept' : '', s: refused ? 'bad' : accepted ? 'done' : '' },
+  ];
+  return (
+    <>
+      <p className="pipe-title"><b>{KIND_NAME[job.kind] || job.kind}</b> <span className="muted">· {job.label}</span></p>
+      <div className="pipe">
+        {st.map((x, i) => (
+          <div className="pipe__s" data-st={x.s} key={i}>
+            <span className="pipe__dot">{x.s === 'done' ? '✓' : x.s === 'bad' ? '✕' : ''}</span>
+            <b>{x.t}</b><span className="num">{x.v}</span>
+          </div>
+        ))}
+      </div>
+      {refused && <div className="callout" data-tone="bad" style={{ marginTop: 12 }}><b>Refused.</b> {job.reason || job.entry?.reason}</div>}
+    </>
   );
 }
 

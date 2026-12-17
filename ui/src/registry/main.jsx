@@ -1,7 +1,7 @@
 // Registry screen: the public side. Shows every decision as it happens and what the registry keeps for it.
 import { createRoot } from 'react-dom/client';
 import { useEffect, useMemo, useState } from 'react';
-import { api, Masthead, Tabs, useTab, Tip, Hash, Chip, KIND_NAME, clock, ago, useNow, useSeen, fmtT, Tour } from '../shared/ui.jsx';
+import { api, Masthead, Tabs, useTab, Tip, Hash, Chip, KIND_NAME, clock, ago, useNow, useSeen, fmtT, Tour, Stat, Panel, Meter } from '../shared/ui.jsx';
 
 const RULE_HELP = {
   issue: 'A mill draws a lot from its verified plant pool. The proof shows the lot is within the pool and at the plant\'s registered intensity.',
@@ -62,9 +62,9 @@ function Decisions({ log, onOpen }) {
   const isNew = useSeen();
   useNow(10000);
   const rows = [...log].reverse();
-  if (!rows.length) return <div className="sheet empty">No decisions yet. Every proof a firm submits appears here the moment it is checked.</div>;
+  if (!rows.length) return <div className="empty">No decisions yet. Every proof a firm submits appears here the moment it is checked.</div>;
   return (
-    <div className="sheet tbl-wrap">
+    <div className="tbl-wrap">
       <table className="tbl">
         <thead><tr><th style={{ width: 52 }}>#</th><th className="hide-sm">Time</th><th>Rule</th><th>Outcome</th><th className="hide-sm">Kept</th><th className="r">Check</th></tr></thead>
         <tbody>
@@ -87,11 +87,11 @@ function Decisions({ log, onOpen }) {
 
 function Inspect({ log, n, setN }) {
   const e = log.find(x => x.n === n) || log[log.length - 1];
-  if (!e) return <div className="sheet empty">Nothing stored yet.</div>;
+  if (!e) return <div className="empty">Nothing stored yet.</div>;
   const signals = e.signals || [];
   return (
     <div className="split">
-      <div className="sheet sheet--pad">
+      <div>
         <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
           <div>
             <div className="h2">Entry #{e.n} · {KIND_NAME[e.kind] || e.kind}</div>
@@ -115,7 +115,7 @@ function Inspect({ log, n, setN }) {
           <pre className="raw">{JSON.stringify(e, null, 2)}</pre>
         </details>
       </div>
-      <aside className="sheet sheet--pad">
+      <aside className="sheet sheet--pad" style={{ background: 'var(--wash)' }}>
         <div className="h2">What is not here</div>
         <p className="lede" style={{ margin: '6px 0 12px' }}>Every value above is a field element: a hash, a spent tag, a tree root or a rule parameter. The registry never receives:</p>
         <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6 }}>
@@ -128,9 +128,9 @@ function Inspect({ log, n, setN }) {
 }
 
 function Quotes({ claims }) {
-  if (!claims.length) return <div className="sheet empty">No quote checks since this page opened. When a processor plans a purchase, each supplier's claim proof is checked here.</div>;
+  if (!claims.length) return <div className="empty">No quote checks since this page opened. When a processor plans a purchase, each supplier's claim proof is checked here.</div>;
   return (
-    <div className="sheet sheet--pad chips">
+    <div className="chips">
       {claims.map(c => (
         <div className="chipline" key={c.id}>
           <Chip kind="claim" argument={c.ok ? `below ${c.threshold ? (Number(c.threshold) / 1e4).toFixed(4) : '?'} t CO2/t, at least ${c.tMin ? fmtT(Number(c.tMin) / 1000) : '?'} t` : c.reason}
@@ -142,33 +142,64 @@ function Quotes({ claims }) {
   );
 }
 
-function Rail({ claims, log }) {
-  const last = [...log].reverse().slice(0, 5);
+// The chain as the registry sees it: rule kinds only. It never learns which firm supplied which.
+const FLOW = ['issue', 'step', 'transfer', 'declare'];
+const FLOW_SUB = { issue: 'lots drawn from plant pools', step: 'processing steps', transfer: 'sales on e-invoices', declare: 'export declarations' };
+function Flow({ log }) {
+  const ok = k => log.filter(e => e.kind === k && e.ok).length;
+  const bad = k => log.filter(e => e.kind === k && !e.ok).length;
+  const lastAt = k => log.filter(e => e.kind === k).map(e => e.at).sort().pop();
+  const live = k => lastAt(k) && Date.now() - new Date(lastAt(k)) < 9000;
   return (
-    <aside className="rail" data-tour="rail">
-      <div className="sheet">
-        <div className="rail__h">Latest decisions</div>
-        {last.length ? <div className="chips">{last.map(e => (
-          <Chip key={e.n} kind={e.kind} argument={e.ok ? `#${e.n} · ${e.verifyMs} ms` : `#${e.n} · refused`} status={e.ok ? 'done' : 'error'} size={30} />))}</div>
-          : <div className="faint">Waiting for the first proof.</div>}
+    <Panel title="What passes through, by rule" meta="counts only, no firm names" pad={false} tour="flow">
+      <div className="flow">
+        {FLOW.map((k, i) => (
+          <div className="flow__item" key={k}>
+            {i > 0 && <div className="wire" data-live={!!live(k)} />}
+            <Tip plain tip={RULE_HELP[k]}>
+              <div className="node" data-tone={ok(k) ? 'ok' : undefined}>
+                <span className="node__dot" />
+                <span><b>{KIND_NAME[k]}</b><small>{bad(k) ? <span className="bad">{bad(k)} refused</span> : FLOW_SUB[k]}</small></span>
+                <span className="flow__n num">{ok(k)}</span>
+              </div>
+            </Tip>
+          </div>
+        ))}
       </div>
-      <div className="sheet">
-        <div className="rail__h">It never receives</div>
-        <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 5, fontSize: 13.5 }}>
+      <div className="lane__reg" style={{ margin: '0 20px 18px' }}>
+        <span className="faint">Each proof is checked here in milliseconds. Only hashes, spent tags and tree roots are kept.</span>
+      </div>
+    </Panel>
+  );
+}
+
+function Side({ log }) {
+  const last = [...log].reverse()[0];
+  return (
+    <aside className="side" data-tour="rail">
+      <Panel title="Latest decision" live meta={last ? ago(last.at) : null}>
+        {last ? <>
+          <Chip kind={last.kind} argument={last.ok ? `entry #${last.n} · ${last.verifyMs} ms` : `#${last.n} · refused`} status={last.ok ? 'done' : 'error'} size={32} />
+          {!last.ok && <div className="callout" data-tone="bad"><b>Refused.</b> {last.reason}</div>}
+          {last.ok && <p className="muted" style={{ fontSize: 13, margin: '12px 0 0' }}>{RULE_HELP[last.kind]}</p>}
+        </> : <div className="faint" style={{ fontSize: 13 }}>Waiting for the first proof.</div>}
+      </Panel>
+      <Panel title="It never receives">
+        <ul className="list">
           <li>firm names or GSTINs</li><li>prices or invoice amounts</li><li>tonnes held by any firm</li><li>who supplied whom</li></ul>
-        {claims.length > 0 && <p className="muted" style={{ fontSize: 13, margin: '10px 0 0' }}>{claims.length} quote check{claims.length > 1 ? 's' : ''} this session.</p>}
-      </div>
+      </Panel>
     </aside>
   );
 }
 
 const TOUR = [
   { sel: '[data-tour=pill]', title: 'Status', text: '<b>Online since.</b> Hover for how many decisions it replayed from its own log on start.' },
-  { sel: '.summary', title: 'Counters', text: '<b>Live counters.</b> Decisions, refusals, lot hashes and spent tags. Hover any of them.' },
+  { sel: '.summary', title: 'Counters', text: '<b>Three counters.</b> Decisions made, lot hashes kept and spent tags. Hover any of them.' },
+  { sel: '[data-tour=flow]', title: 'Flow', text: '<b>What passes through.</b> Proofs counted by rule. The registry never learns which firm traded with which.' },
   { tab: 'log', sel: '[data-tour=tab-log]', title: 'Decisions', text: '<b>Decisions.</b> Every proof a firm submits appears here the moment it is checked: accepted or refused, with the reason.' },
   { tab: 'stored', sel: '[data-tour=tab-stored]', title: 'What it keeps', text: '<b>What it keeps.</b> Open any entry: only hashes, spent tags and tree roots. Nothing a competitor could use.' },
   { tab: 'quotes', sel: '[data-tour=tab-quotes]', title: 'Quote checks', text: '<b>Quote checks.</b> When a buyer plans a purchase, each supplier\'s claim proof is checked here.' },
-  { sel: '[data-tour=rail]', title: 'Live rail', text: '<b>Live rail.</b> The latest decisions as they happen.' },
+  { sel: '[data-tour=rail]', title: 'Latest decision', text: '<b>Latest decision.</b> The newest proof checked, accepted or refused with the reason.' },
 ];
 
 function App() {
@@ -176,7 +207,7 @@ function App() {
   const ids = ['log', 'stored', 'quotes'];
   const [tab, setTab] = useTab(ids, 'log');
   const [n, setN] = useState(null);
-  useNow(5000);
+  useNow(3000);
   const refused = log.filter(e => !e.ok).length;
   const mean = useMemo(() => { const v = log.filter(e => e.verifyMs != null).map(e => e.verifyMs); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }, [log]);
   const side = (
@@ -189,29 +220,31 @@ function App() {
   );
   return (
     <>
-      <Masthead title="Public registry" lead="It keeps only" rotate={['proof hashes', 'spent tags', 'tree roots', 'plant keys']} side={side} variation={1} />
+      <Masthead title="Public registry" role={<>{state?.plants ?? '—'} enrolled plants · mean check {mean != null ? `${mean.toFixed(1)} ms` : '—'}</>} lead="Keeps only" rotate={['proof hashes', 'spent tags', 'tree roots', 'plant keys']} side={side} variation={1} />
       <main className="page" id="tour-stage">
-        <div className="summary">
-          <Tip plain tip="Each decision is appended to the registry's log and saved to disk before the firm gets an answer."><span><b>{log.length}</b> decisions</span></Tip>
-          <span><b className="ok">{log.length - refused}</b> accepted</span>
-          <Tip plain tip="Refused proofs change nothing. The reason is the rule that failed."><span><b className={refused ? 'bad' : ''}>{refused}</b> refused</span></Tip>
-          <Tip plain tip="Hashes of lots in the Merkle tree. A lot's contents stay with the firm that holds it."><span><b>{state?.lots ?? '—'}</b> lot hashes</span></Tip>
-          <Tip plain tip="One per used-up lot. A second use of the same lot is refused as already spent."><span><b>{state?.nullifiers ?? '—'}</b> spent tags</span></Tip>
-          <Tip plain tip="CCTS gazette plants and green steel certificates, each bound to a firm's public key."><span><b>{state?.plants ?? '—'}</b> enrolled plants</span></Tip>
-          {mean != null && <span>mean check <b>{mean.toFixed(1)} ms</b></span>}
+        <div className="overview">
+          <div className="summary summary--col">
+            <Stat k="Decisions" tip="Each decision is appended to the registry's log and saved to disk before the firm gets an answer." v={log.length}
+              x={<><span className="ok">{log.length - refused} accepted</span>{refused ? <> · <span className="bad">{refused} refused</span></> : ''}</>} />
+            <Stat k="Lot hashes" tip="Hashes of lots in the Merkle tree. A lot's contents stay with the firm that holds it." v={state?.lots ?? '—'} x="contents stay with each firm" />
+            <Stat k="Spent tags" tip="One per used-up lot. A second use of the same lot is refused as already spent." v={state?.nullifiers ?? '—'} x="stop any lot being used twice" />
+          </div>
+          <Flow log={log} />
         </div>
-        <Tabs value={tab} onChange={setTab} tabs={[
-          { id: 'log', label: 'Decisions', n: log.length },
-          { id: 'stored', label: 'What it keeps' },
-          { id: 'quotes', label: 'Quote checks', n: claims.length },
-        ]} />
-        <div className="withrail" style={{ marginTop: 22 }}>
-        <section className="panel" key={tab} style={{ paddingTop: 0 }}>
-          {tab === 'log' && <Decisions log={log} onOpen={k => { setN(k); setTab('stored'); }} />}
-          {tab === 'stored' && <Inspect log={log} n={n} setN={setN} />}
-          {tab === 'quotes' && <Quotes claims={claims} />}
-        </section>
-        <Rail claims={claims} log={log} />
+        <div className="console">
+          <div className="workspace">
+            <Tabs value={tab} onChange={setTab} tabs={[
+              { id: 'log', label: 'Decisions', n: log.length },
+              { id: 'stored', label: 'What it keeps' },
+              { id: 'quotes', label: 'Quote checks', n: claims.length },
+            ]} />
+            <section className="panel" key={tab}>
+              {tab === 'log' && <Decisions log={log} onOpen={k => { setN(k); setTab('stored'); }} />}
+              {tab === 'stored' && <Inspect log={log} n={n} setN={setN} />}
+              {tab === 'quotes' && <Quotes claims={claims} />}
+            </section>
+          </div>
+          <Side log={log} />
         </div>
         {!online && <div className="callout" data-tone="bad" style={{ marginTop: 18 }}><b>The registry is not answering.</b> Firms keep proving and queue their proofs; they go through in order when it is back.</div>}
       </main>

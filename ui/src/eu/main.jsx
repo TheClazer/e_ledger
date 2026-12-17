@@ -1,7 +1,7 @@
 // EU importer screen: drop an exporter's declaration file, see whether the proof holds and what it is worth under CBAM.
 import { createRoot } from 'react-dom/client';
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { api, usePoll, Masthead, Tabs, useTab, Tip, Hash, Chip, fmtT, fmtI, fmtEur, Tour } from '../shared/ui.jsx';
+import { api, usePoll, Masthead, Tabs, useTab, Tip, Hash, Chip, fmtT, fmtI, fmtEur, Tour, Panel, Meter } from '../shared/ui.jsx';
 
 const SEES_LABEL = { cn: 'CN code', product: 'Product', tonnes: 'Tonnes', declaredIntensity: 'Declared intensity (t CO2e/t)', shippingBill: 'Indian shipping bill', exporter: 'Exporter' };
 
@@ -12,7 +12,7 @@ function Drop({ onFile, busy }) {
   return (
     <div className="sheet" data-tour="drop" onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
       onDrop={e => { e.preventDefault(); setOver(false); read(e.dataTransfer.files[0]); }}
-      style={{ padding: '72px 24px', minHeight: 300, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', borderStyle: 'dashed', borderColor: over ? 'var(--ink)' : 'var(--rule)',
+      style={{ padding: '64px 24px', minHeight: 420, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', borderStyle: 'dashed', borderColor: over ? 'var(--ink)' : 'var(--rule)',
         background: over ? 'var(--wash)' : 'var(--sheet)', transition: 'background 120ms, border-color 120ms' }}>
       <div className="h2" style={{ fontSize: 17 }}>Drop the exporter's declaration file here</div>
       <p className="muted" style={{ margin: '6px auto 18px', maxWidth: '52ch' }}>A <span className="mono">.json</span> file from the Indian exporter's node. It is checked against the registry; nothing is sent back to the exporter.</p>
@@ -41,16 +41,16 @@ function Cost({ c }) {
   const max = Math.max(c.defaultEurT, c.provenEurT);
   return (
     <div className="split">
-      <div className="sheet sheet--pad">
+      <div>
         <div className="h2">CBAM cost on this shipment, {c.year}</div>
         <p className="lede">{fmtT(c.tonnes)} t of CN {c.cn}. Certificates owed on the embedded emissions above the free allocation.</p>
-        <div className="bars">
+        <div className="hbars">
           {[['India default value', c.defaultEurT, 'muted', `${c.defaultE.toFixed(3)} t CO2e/t including the mark-up`],
             ['Proven figure', c.provenEurT, 'ok', `${c.provenE.toFixed(3)} t CO2e/t direct share of the declared ${fmtI(c.I)}`]].map(([k, v, tone, tip]) => (
-            <div className="bar" key={k}>
+            <div className="hbar" key={k}>
               <Tip plain tip={tip}><span>{k}</span></Tip>
-              <div className="bar__track"><div className="bar__fill" data-tone={tone} style={{ width: `${(100 * v) / max}%` }} /></div>
-              <span className="num" style={{ textAlign: 'right' }}>{fmtEur(v)}/t</span>
+              <Meter value={v} max={max} tone={tone} />
+              <span className="num">{fmtEur(v)}/t</span>
             </div>
           ))}
         </div>
@@ -58,7 +58,7 @@ function Cost({ c }) {
           <b>{fmtEur(c.saveEur)} less</b> on this shipment ({fmtEur(c.saveEurT)}/t), about ₹{(c.saveInr / 1e5).toLocaleString('en-IN', { maximumFractionDigits: 1 })} lakh.
         </div>
       </div>
-      <aside className="sheet sheet--pad">
+      <aside className="sheet sheet--pad" style={{ background: 'var(--wash)' }}>
         <div className="h2">How it is worked out</div>
         <dl className="kv" style={{ marginTop: 10 }}>
           <dt>Benchmark × free share</dt><dd className="num">{c.benchmark.toFixed(4)}</dd>
@@ -88,6 +88,7 @@ function Result({ name, file, res, onReset }) {
         </div>
         <button className="btn btn--ghost" onClick={onReset}>Check another file</button>
       </div>
+      <div style={{ height: 20 }} />
       <Tabs value={tab} onChange={setTab} tabs={[
         { id: 'checks', label: 'Checks', n: res.checks.filter(c => !c.ok).length || null, tone: 'bad' },
         ...(ok && res.cost ? [{ id: 'cost', label: 'CBAM cost' }] : []),
@@ -96,15 +97,15 @@ function Result({ name, file, res, onReset }) {
         { id: 'file', label: 'File' },
       ]} />
       <section className="panel" key={tab}>
-        {tab === 'checks' && <div className="sheet sheet--pad"><Checks checks={res.checks} />
+        {tab === 'checks' && <div><Checks checks={res.checks} />
           <p className="muted" style={{ fontSize: 13, margin: '12px 0 0' }}>Proof checked in {res.verifyMs} ms against the Indian registry's record.</p></div>}
         {tab === 'cost' && res.cost && <Cost c={res.cost} />}
         {tab === 'sees' && (
           <div className="split">
-            <div className="sheet sheet--pad">
+            <div>
               <dl className="kv">{Object.entries(res.sees || {}).map(([k, v]) => <Fragment key={k}><dt>{SEES_LABEL[k] || k}</dt><dd className={typeof v === 'number' ? 'num' : ''}>{typeof v === 'number' ? fmtT(v) : v}</dd></Fragment>)}</dl>
             </div>
-            <aside className="sheet sheet--pad">
+            <aside className="sheet sheet--pad" style={{ background: 'var(--wash)' }}>
               <div className="h2">What the file does not show</div>
               <ul style={{ margin: '8px 0 0', paddingLeft: 18, display: 'grid', gap: 6, fontSize: 13.5 }}>
                 <li>which mill made the steel</li><li>what the exporter paid for it</li><li>how many tonnes anyone else holds</li><li>any other firm's emissions</li>
@@ -113,9 +114,9 @@ function Result({ name, file, res, onReset }) {
             </aside>
           </div>
         )}
-        {tab === 'sources' && <div className="sheet sheet--pad"><ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 8 }}>
+        {tab === 'sources' && <div><ul className="list" style={{ gap: 8 }}>
           {(res.sources || []).map(s => <li key={s} className={s.startsWith('ASSUMPTION') ? 'muted' : ''}>{s}</li>)}</ul></div>}
-        {tab === 'file' && <div className="sheet sheet--pad">
+        {tab === 'file' && <div>
           <dl className="kv"><dt>Format</dt><dd className="mono">{file.format}</dd><dt>Registry entry</dt><dd className="num">#{file.registryEntry}</dd>
             <dt>Shipping bill hash</dt><dd><Hash v={file.shippingBillHash} n={10} /></dd></dl>
           <details className="fold" style={{ marginTop: 16 }}><summary>Raw file</summary><pre className="raw">{JSON.stringify(file, null, 2)}</pre></details>
@@ -131,19 +132,17 @@ const CHECKS = [
   ['Bound to the shipping bill', 'The proof is tied to this Indian shipping bill, so it cannot be reused.'],
   ['Recorded once in India', 'The registry holds this declaration once and the lot is spent.'],
 ];
-function Rail() {
+function Side() {
   return (
-    <aside className="rail" data-tour="rail">
-      <div className="sheet">
-        <div className="rail__h">What gets checked</div>
-        <ol style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 8, fontSize: 13.5 }}>
-          {CHECKS.map(([a, b]) => <li key={a}><b>{a}.</b> <span className="muted">{b}</span></li>)}</ol>
-      </div>
-      <div className="sheet">
-        <div className="rail__h">What the importer never sees</div>
-        <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 5, fontSize: 13.5 }}>
-          <li>which mill made the steel</li><li>what the exporter paid</li><li>anyone else\'s tonnes or emissions</li></ul>
-      </div>
+    <aside className="side" data-tour="rail">
+      <Panel title="What gets checked">
+        <ol className="list" style={{ gap: 10 }}>
+          {CHECKS.map(([a, b]) => <li key={a}><b style={{ fontWeight: 600 }}>{a}.</b> <span className="muted">{b}</span></li>)}</ol>
+      </Panel>
+      <Panel title="The importer never sees">
+        <ul className="list">
+          <li>which mill made the steel</li><li>what the exporter paid</li><li>anyone else's tonnes or emissions</li></ul>
+      </Panel>
     </aside>
   );
 }
@@ -177,17 +176,17 @@ function App() {
   );
   return (
     <>
-      <Masthead brand="E-Ledger · EU side" title="CBAM declaration check" lead="The importer sees only" rotate={['the CN code', 'the tonnes', 'the intensity', 'the shipping bill']} side={side} variation={4} />
+      <Masthead title="CBAM declaration check" role="EU importer · checks files from Indian exporters" lead="Sees only" rotate={['the CN code', 'the tonnes', 'the intensity', 'the shipping bill']} side={side} variation={4} />
       <main className="page" id="tour-stage">
-        <div className="withrail" style={{ marginTop: 22 }}>
-        <div>
+        <div className="console">
+        <div className="workspace">
         {state?.res ? <Result {...state} onReset={() => { setState(null); history.replaceState(null, '', ' '); }} />
           : <>
             <Drop onFile={onFile} busy={busy} />
             {state?.error && <div className="callout" data-tone="bad"><b>Could not read {state.name}.</b> {state.error}</div>}
           </>}
         </div>
-        <Rail />
+        <Side />
         </div>
       </main>
     </>
