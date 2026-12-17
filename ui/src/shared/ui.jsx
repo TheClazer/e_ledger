@@ -106,12 +106,12 @@ export function useTab(ids, first) {
 export function Masthead({ brand = 'E-Ledger', title, lead, rotate, side, variation = 0 }) {
   return (
     <header className="mast">
-      <div className="mast__field" aria-hidden="true">
+      <div className="mast__clip" aria-hidden="true"><div className="mast__field">
         <GradientASCII lightMode colors={[C.ink, '#55657e', '#b9c0cb', C.paper]} shape="pinch" characters=" .:-=+*#" cellSize={13}
           density={0.7} glyphOpacity={0.62} gradientOpacity={0.14} glow={0} grain={0.02} flicker={0.12} flow={0.4} speed={0.4}
           softness={0.8} scale={1.25} variation={variation} clickEffect="none" scrambleRadius={0.08}
           fontFamily={'"IBM Plex Mono", ui-monospace, monospace'} />
-      </div>
+      </div></div>
       <div className="mast__inner">
         <div>
           <div className="mast__brand">{brand}</div>
