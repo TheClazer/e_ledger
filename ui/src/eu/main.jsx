@@ -1,7 +1,7 @@
 // EU importer screen: drop an exporter's declaration file, see whether the proof holds and what it is worth under CBAM.
 import { createRoot } from 'react-dom/client';
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { api, usePoll, Masthead, Tabs, useTab, Tip, Hash, Chip, fmtT, fmtI, fmtEur } from '../shared/ui.jsx';
+import { api, usePoll, Masthead, Tabs, useTab, Tip, Hash, Chip, fmtT, fmtI, fmtEur, Tour } from '../shared/ui.jsx';
 
 const SEES_LABEL = { cn: 'CN code', product: 'Product', tonnes: 'Tonnes', declaredIntensity: 'Declared intensity (t CO2e/t)', shippingBill: 'Indian shipping bill', exporter: 'Exporter' };
 
@@ -10,13 +10,13 @@ function Drop({ onFile, busy }) {
   const input = useRef(null);
   const read = f => f && f.text().then(t => onFile(f.name, t));
   return (
-    <div className="sheet" onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
+    <div className="sheet" data-tour="drop" onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
       onDrop={e => { e.preventDefault(); setOver(false); read(e.dataTransfer.files[0]); }}
-      style={{ padding: '44px 24px', textAlign: 'center', borderStyle: 'dashed', borderColor: over ? 'var(--ink)' : 'var(--rule)',
+      style={{ padding: '72px 24px', minHeight: 300, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', borderStyle: 'dashed', borderColor: over ? 'var(--ink)' : 'var(--rule)',
         background: over ? 'var(--wash)' : 'var(--sheet)', transition: 'background 120ms, border-color 120ms' }}>
       <div className="h2" style={{ fontSize: 17 }}>Drop the exporter's declaration file here</div>
       <p className="muted" style={{ margin: '6px auto 18px', maxWidth: '52ch' }}>A <span className="mono">.json</span> file from the Indian exporter's node. It is checked against the registry; nothing is sent back to the exporter.</p>
-      <button className="btn" disabled={busy} onClick={() => input.current.click()}>Choose a file</button>
+      <button className="btn btn--go" data-tour="choose" disabled={busy} onClick={() => input.current.click()}>Choose a file</button>
       <input ref={input} type="file" accept=".json,application/json" hidden onChange={e => read(e.target.files[0])} />
     </div>
   );
@@ -125,6 +125,34 @@ function Result({ name, file, res, onReset }) {
   );
 }
 
+const CHECKS = [
+  ['Proof is valid', 'The Groth16 proof checks against the stated figures.'],
+  ['Figures match the proof', 'CN code, tonnes and intensity in the file are the ones the proof covers.'],
+  ['Bound to the shipping bill', 'The proof is tied to this Indian shipping bill, so it cannot be reused.'],
+  ['Recorded once in India', 'The registry holds this declaration once and the lot is spent.'],
+];
+function Rail() {
+  return (
+    <aside className="rail" data-tour="rail">
+      <div className="sheet">
+        <div className="rail__h">What gets checked</div>
+        <ol style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 8, fontSize: 13.5 }}>
+          {CHECKS.map(([a, b]) => <li key={a}><b>{a}.</b> <span className="muted">{b}</span></li>)}</ol>
+      </div>
+      <div className="sheet">
+        <div className="rail__h">What the importer never sees</div>
+        <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 5, fontSize: 13.5 }}>
+          <li>which mill made the steel</li><li>what the exporter paid</li><li>anyone else\'s tonnes or emissions</li></ul>
+      </div>
+    </aside>
+  );
+}
+const TOUR = [
+  { sel: '[data-tour=pill]', title: 'Checker', text: '<b>Checker ready.</b> It checks files against the Indian registry; hover to see which one.' },
+  { sel: '[data-tour=drop]', title: 'Drop the file', text: '<b>Drop the declaration file</b> the exporter sent, or choose it. Nothing is sent back to the exporter.' },
+  { sel: '[data-tour=rail]', title: 'Four checks', text: '<b>Four checks</b> decide it: a green tick means the declared figure can be used for CBAM; a red cross means the default applies.' },
+];
+
 function App() {
   const [cfg, online] = usePoll('/api/config', 5000);
   const [state, setState] = useState(null);   // {name, file, res} | {error}
@@ -140,20 +168,27 @@ function App() {
     finally { setBusy(false); }
   };
   const side = (
-    <Tip down left plain tip={cfg ? <>Checks against the registry at {cfg.registry}.</> : 'Waiting for the checker'}>
-      <span className="pill" data-on={online}>{online ? 'Checker ready' : 'Checker offline'}</span>
-    </Tip>
+    <>
+      <Tip down left plain tip={cfg ? <>Checks against the registry at {cfg.registry}.</> : 'Waiting for the checker'}>
+        <span className="pill" data-tour="pill" data-on={online}>{online ? 'Checker ready' : 'Checker offline'}</span>
+      </Tip>
+      {!state?.res && <Tour steps={TOUR} />}
+    </>
   );
   return (
     <>
       <Masthead brand="E-Ledger · EU side" title="CBAM declaration check" lead="The importer sees only" rotate={['the CN code', 'the tonnes', 'the intensity', 'the shipping bill']} side={side} variation={4} />
-      <main className="page">
-        <div style={{ height: 22 }} />
+      <main className="page" id="tour-stage">
+        <div className="withrail" style={{ marginTop: 22 }}>
+        <div>
         {state?.res ? <Result {...state} onReset={() => { setState(null); history.replaceState(null, '', ' '); }} />
           : <>
             <Drop onFile={onFile} busy={busy} />
             {state?.error && <div className="callout" data-tone="bad"><b>Could not read {state.name}.</b> {state.error}</div>}
           </>}
+        </div>
+        <Rail />
+        </div>
       </main>
     </>
   );

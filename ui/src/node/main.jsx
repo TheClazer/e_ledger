@@ -1,7 +1,7 @@
 // Firm node screen: one firm's own machine. Its private book of lots, the proofs it makes, and the actions its role allows.
 import { createRoot } from 'react-dom/client';
 import { useEffect, useMemo, useState } from 'react';
-import { api, usePoll, useAction, Masthead, Tabs, useTab, Tip, Hash, Chip, ActionResult, KIND_NAME,
+import { api, usePoll, useAction, Masthead, Tabs, useTab, Tip, Hash, Chip, ActionResult, KIND_NAME, Tour,
   fmtT, fmtI, fmtEur, lakh, clock, ago, useNow, useSeen, PRODUCT } from '../shared/ui.jsx';
 
 // newest first, whatever order the node sends them in
@@ -106,7 +106,7 @@ function Sell({ s }) {
           <p className="lede">Creates a lot at the plant's registered intensity ({fmtI(s.plant?.gei)} t CO2/t). The proof shows the pool still covers it.</p>
           <div className="row">
             <label className="field">Tonnes<input type="number" min="1" value={tonnes} onChange={e => setTonnes(e.target.value)} /></label>
-            <button className="btn" disabled={draw.status === 'running'} onClick={() => runDraw(`Draw ${tonnes} t`, () => api('/api/issue', { tonnes: +tonnes }))}>Draw and prove</button>
+            <button className="btn btn--go" data-tour="draw" disabled={draw.status === 'running'} onClick={() => runDraw(`Draw ${tonnes} t`, () => api('/api/issue', { tonnes: +tonnes }))}>Draw and prove</button>
           </div>
           <ActionResult s={draw} kind="issue" okText={() => 'Proved here and sent to the registry. The lot appears in the book once accepted.'} />
         </div>
@@ -116,7 +116,7 @@ function Sell({ s }) {
           <div className="row">
             <label className="field">Buyer<select value={buyer} onChange={e => setBuyer(e.target.value)}>{(s.buyers || []).map(b => <option key={b.key} value={b.key}>{b.name}</option>)}</select></label>
             <label className="field">Tonnes<input type="number" min="1" value={invT} onChange={e => setInvT(e.target.value)} /></label>
-            <button className="btn" disabled={inv.status === 'running' || !buyer} onClick={() => runInv(`Invoice ${invT} t`, () => api('/api/erp/invoice', { buyer, tonnes: +invT }))}>Raise invoice</button>
+            <button className="btn btn--go" data-tour="invoice" disabled={inv.status === 'running' || !buyer} onClick={() => runInv(`Invoice ${invT} t`, () => api('/api/erp/invoice', { buyer, tonnes: +invT }))}>Raise invoice</button>
           </div>
           <ActionResult s={inv} kind="transfer" okText={o => <>Invoice <b className="num">{o.docNo}</b> is in the ERP folder. Watch the Proofs tab: the sale is proved and sent within a second or two.</>} />
         </div>
@@ -152,7 +152,7 @@ function Plan({ s }) {
         <div className="row">
           <label className="field">GI coil for the EU (t)<input type="number" min="1" value={t} onChange={e => setT(e.target.value)} /></label>
           <label className="field">CBAM year<select value={year} onChange={e => setYear(e.target.value)}>{[2026, 2027, 2028, 2030, 2034].map(y => <option key={y}>{y}</option>)}</select></label>
-          <button className="btn" disabled={pl.status === 'running'} onClick={() => runPlan('Plan purchase', () => api('/api/plan', { tonnesOut: +t, year: +year }))}>Collect quotes and plan</button>
+          <button className="btn btn--go" data-tour="plan" disabled={pl.status === 'running'} onClick={() => runPlan('Plan purchase', () => api('/api/plan', { tonnesOut: +t, year: +year }))}>Collect quotes and plan</button>
         </div>
         <ActionResult s={pl} kind="claim" />
       </div>
@@ -163,7 +163,7 @@ function Plan({ s }) {
               <div className="h2">{p.problem.tonnesOut.toLocaleString('en-IN')} t GI coil, CBAM {p.problem.cbam.year}</div>
               <div className="muted" style={{ fontSize: 13 }}>Planned {ago(p.at)} · quotes collected and checked in {p.quoteMs} ms · solved in {r.solveMs} ms (HiGHS)</div>
             </div>
-            <button className="btn" disabled={ord.status === 'running'} onClick={() => runOrder('Send purchase orders', () => api('/api/order', { planId: p.id }))}>Send purchase orders</button>
+            <button className="btn btn--go" data-tour="order" disabled={ord.status === 'running'} onClick={() => runOrder('Send purchase orders', () => api('/api/order', { planId: p.id }))}>Send purchase orders</button>
           </div>
           <div className="tbl-wrap">
             <table className="tbl">
@@ -236,7 +236,7 @@ function Galvanise({ s }) {
         ) : <div className="empty">No free HR coil. Order coil on the Plan and buy tab.</div>}
         <div className="row" style={{ marginTop: 16 }}>
           <label className="field">GI coil out (t)<input type="number" value={outT === '' ? out : outT} onChange={e => setOutT(e.target.value)} /></label>
-          <button className="btn" disabled={!picked.length || st.status === 'running'} onClick={() => run(`Galvanise ${fmtT(total)} t`, () => api('/api/process', { ins, outT: out, product: 2 }))}>Process and prove</button>
+          <button className="btn btn--go" data-tour="process" disabled={!picked.length || st.status === 'running'} onClick={() => run(`Galvanise ${fmtT(total)} t`, () => api('/api/process', { ins, outT: out, product: 2 }))}>Process and prove</button>
         </div>
         <ActionResult s={st} kind="step" okText={() => 'Step proved and sent. The GI lot appears in the book once accepted.'} />
       </div>
@@ -266,7 +266,7 @@ function Declare({ s }) {
           <label className="field">GI lot<select value={lot} onChange={e => setLot(e.target.value)}>{gi.length ? gi.map(l => <option key={l.at} value={l.at}>#{l.at} · {fmtT(l.tonnes)} t at {fmtI(l.I)}</option>) : <option value="">No free GI lot</option>}</select></label>
           <label className="field">Shipping bill<input value={sb} onChange={e => setSb(e.target.value)} /></label>
           <label className="field">Year<select value={year} onChange={e => setYear(e.target.value)}>{[2026, 2027, 2028].map(y => <option key={y}>{y}</option>)}</select></label>
-          <button className="btn" disabled={!lot || st.status === 'running'} onClick={() => run(`Declare lot #${lot}`, () => api('/api/declare', { lotAt: +lot, shippingBill: sb, year: +year }))}>Declare and prove</button>
+          <button className="btn btn--go" data-tour="declare" disabled={!lot || st.status === 'running'} onClick={() => run(`Declare lot #${lot}`, () => api('/api/declare', { lotAt: +lot, shippingBill: sb, year: +year }))}>Declare and prove</button>
         </div>
         <ActionResult s={st} kind="declare" okText={() => <>Declaration proved and sent. The file appears on the right once the registry accepts it.</>} />
       </div>
@@ -313,7 +313,7 @@ function RuleTests({ s }) {
   ].filter(Boolean);
   return (
     <div className="form">
-      <p className="lede" style={{ marginBottom: 0 }}>Each test runs the real code path with a cheat in it. What stops it is the circuit (no proof can be made) or the registry, never this screen.</p>
+      <p className="lede" data-tour="tests" style={{ marginBottom: 0 }}>Each test runs the real code path with a cheat in it. What stops it is the circuit (no proof can be made) or the registry, never this screen.</p>
       {TESTS.map(t => {
         const chosen = lot[t.id] ?? t.lots[0]?.at;
         return (
@@ -337,6 +337,46 @@ function RuleTests({ s }) {
   );
 }
 
+// ---------- live rail: what this node is doing right now ----------
+function Rail({ s }) {
+  const ev = [...(s.events || [])].sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 7);
+  const jobs = newest(s.outbox).slice(0, 4);
+  return (
+    <aside className="rail" data-tour="rail">
+      <div className="sheet">
+        <div className="rail__h">Latest proofs</div>
+        {jobs.length ? <div className="chips">{jobs.map(j => (
+          <Tip key={`${j.n}-${j.createdAt}`} plain tip={j.label}>
+            <Chip kind={j.kind} argument={j.status === 'accepted' ? `entry #${j.entry?.n}` : jobStatus(j) === 'error' ? 'refused' : 'queued'} status={jobStatus(j)} expectedMs={j.proveMs || 1200} size={30} />
+          </Tip>))}</div> : <div className="faint" style={{ fontSize: 13.5 }}>No proofs yet.</div>}
+      </div>
+      <div className="sheet">
+        <div className="rail__h">Live activity</div>
+        {ev.length ? <ul className="feed feed--rail">{ev.map((e, i) => (
+          <li key={`${e.at}-${i}`}><time>{clock(e.at)}</time><span>{e.text}</span></li>))}</ul> : <div className="faint">Nothing yet.</div>}
+      </div>
+    </aside>
+  );
+}
+
+const TOUR_COATER = [
+  { sel: '[data-tour=pill]', title: 'Registry link', text: '<b>Registry link.</b> Green while the public registry answers. If it goes down, this node keeps proving and queues its proofs.' },
+  { tab: 'plan', sel: '[data-tour=plan]', title: 'Plan and buy', text: '<b>Plan and buy.</b> Asks both mills for <b>proven</b> quotes and buys the cheapest mix once the EU carbon bill is counted.' },
+  { tab: 'process', sel: '[data-tour=process]', title: 'Galvanise', text: '<b>Galvanise.</b> Turns bought coil into GI coil. The proof adds this plant\'s own verified emissions to the carried carbon.' },
+  { tab: 'declare', sel: '[data-tour=declare]', title: 'Declare', text: '<b>Declare.</b> Proves the export figure, spends the lot and writes the file the EU importer checks.' },
+  { tab: 'proofs', sel: '[data-tour=tab-proofs]', title: 'Proofs', text: '<b>Proofs.</b> Every proof this firm made, live: queued, accepted or refused, with the reason.' },
+  { tab: 'tests', sel: '[data-tour=tests]', title: 'Rule tests', text: '<b>Rule tests.</b> Try real cheats. The circuit or the registry refuses them, never this screen.' },
+  { sel: '[data-tour=rail]', title: 'Live rail', text: '<b>Live rail.</b> The latest proofs and what this node is doing right now.' },
+];
+const TOUR_MILL = [
+  { sel: '[data-tour=pill]', title: 'Registry link', text: '<b>Registry link.</b> Green while the public registry answers. If it goes down, this node keeps proving and queues its proofs.' },
+  { tab: 'sell', sel: '[data-tour=draw]', title: 'Draw', text: '<b>Draw.</b> Creates a lot from the plant\'s verified figure. The proof shows the pool still covers it.' },
+  { tab: 'sell', sel: '[data-tour=invoice]', title: 'E-invoice', text: '<b>Raise an e-invoice.</b> The ERP writes it; the bridge checks the GSTIN and this node proves the sale against it.' },
+  { tab: 'proofs', sel: '[data-tour=tab-proofs]', title: 'Proofs', text: '<b>Proofs.</b> Every draw and sale proof, live: queued, accepted or refused.' },
+  { tab: 'deliveries', sel: '[data-tour=tab-deliveries]', title: 'Deliveries', text: '<b>Deliveries.</b> After a sale, the lot\'s private details go to the buyer\'s node, and wait here if it is down.' },
+  { sel: '[data-tour=rail]', title: 'Live rail', text: '<b>Live rail.</b> The latest proofs and what this node is doing right now.' },
+];
+
 function App() {
   const [s, online] = usePoll('/api/status', 1000);
   useNow(5000);
@@ -351,8 +391,9 @@ function App() {
   const side = (
     <>
       <Tip down left plain tip={regOn ? <>Registry at {s.registry.url}. Lot tree mirrored ({s.registry.mirroredLots} hashes), last sync {ago(s.registry.lastSync)}.</> : <>The registry cannot be reached. This node keeps proving from its mirror of the lot tree; finished proofs wait in the outbox.</>}>
-        <span className="pill" data-on={regOn}>{!online ? 'This node is offline' : s.registry.online ? 'Registry online' : 'Registry offline'}</span>
+        <span className="pill" data-tour="pill" data-on={regOn}>{!online ? 'This node is offline' : s.registry.online ? 'Registry online' : 'Registry offline'}</span>
       </Tip>
+      <Tour steps={proc ? TOUR_COATER : TOUR_MILL} setTab={setTab} />
       {last && <Tip down left plain tip={last.label}><Chip kind={last.kind} argument={last.status === 'accepted' ? `entry #${last.entry?.n}` : jobStatus(last) === 'error' ? 'refused' : 'queued'} status={jobStatus(last)} expectedMs={last.proveMs || 1200} size={28} /></Tip>}
     </>
   );
@@ -361,7 +402,7 @@ function App() {
     <>
       <Masthead brand={`E-Ledger · ${role} node`} title={s.firm.name} lead="Proves on this machine:"
         rotate={proc ? ['every purchase', 'every coating step', 'every export'] : ['every draw', 'every sale', 'the year close']} side={side} variation={proc ? 3 : 2} />
-      <main className="page">
+      <main className="page" id="tour-stage">
         <div className="summary">
           <Tip plain tip="Synthetic GSTIN that passes the checksum; used on every e-invoice this firm raises."><span>GSTIN <b>{s.firm.gstin}</b></span></Tip>
           <Tip plain tip="The CCTS gazette row this firm's key is bound to at the registry."><span>Plant <b>{s.firm.ref}</b></span></Tip>
@@ -378,7 +419,8 @@ function App() {
           { id: 'activity', label: 'Activity' },
           { id: 'tests', label: 'Rule tests' },
         ]} />
-        <section className="panel" key={tab}>
+        <div className="withrail" style={{ marginTop: 22 }}>
+        <section className="panel" key={tab} style={{ paddingTop: 0 }}>
           {tab === 'book' && <Book s={s} />}
           {tab === 'sell' && <Sell s={s} />}
           {tab === 'plan' && <Plan s={s} />}
@@ -389,6 +431,8 @@ function App() {
           {tab === 'activity' && <Activity s={s} />}
           {tab === 'tests' && <RuleTests s={s} />}
         </section>
+        <Rail s={s} />
+        </div>
       </main>
     </>
   );

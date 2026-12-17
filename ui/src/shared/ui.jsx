@@ -5,7 +5,7 @@ import RotatingText from '../components/RotatingText.jsx';
 import CallChip from '../components/CallChip.jsx';
 import './theme.css';
 
-export const C = { ink: '#16233b', paper: '#f6f4ee', ok: '#2e6a4e', bad: '#a8432b' };
+export const C = { ink: '#17191c', paper: '#faf9f6', ok: '#0e7c66', bad: '#e4572e', brand: '#e4572e' };
 
 // ---------- data ----------
 // BigInts travel as strings prefixed "n:" (lib/sys.mjs); screens only show them, so strip the prefix.
@@ -84,7 +84,7 @@ export function Tabs({ tabs, value, onChange }) {
   return (
     <div className="tabs" role="tablist">
       {tabs.map(t => (
-        <button key={t.id} className="tab" role="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)}>
+        <button key={t.id} className="tab" role="tab" data-tour={`tab-${t.id}`} aria-selected={value === t.id} onClick={() => onChange(t.id)}>
           {t.label}
           {t.n != null && t.n !== 0 && <span className="tab__n" data-tone={t.tone}>{t.n}</span>}
         </button>
@@ -107,8 +107,8 @@ export function Masthead({ brand = 'E-Ledger', title, lead, rotate, side, variat
   return (
     <header className="mast">
       <div className="mast__clip" aria-hidden="true"><div className="mast__field">
-        <GradientASCII lightMode colors={[C.ink, '#55657e', '#b9c0cb', C.paper]} shape="pinch" characters=" .:-=+*#" cellSize={13}
-          density={0.7} glyphOpacity={0.62} gradientOpacity={0.14} glow={0} grain={0.02} flicker={0.12} flow={0.4} speed={0.4}
+        <GradientASCII lightMode colors={[C.ink, '#b8401c', C.brand, '#f6b89f', C.paper]} shape="pinch" characters=" .:-=+*#%" cellSize={13}
+          density={0.78} glyphOpacity={0.8} gradientOpacity={0.22} glow={0.15} grain={0.02} flicker={0.18} flow={0.5} speed={0.45}
           softness={0.8} scale={1.25} variation={variation} clickEffect="none" scrambleRadius={0.08}
           fontFamily={'"IBM Plex Mono", ui-monospace, monospace'} />
       </div></div>
@@ -119,7 +119,7 @@ export function Masthead({ brand = 'E-Ledger', title, lead, rotate, side, variat
           {rotate && (
             <div className="mast__line">
               <span>{lead}</span>
-              <RotatingText texts={rotate} effect="slide" direction="up" highlight highlightColor={C.ink}
+              <RotatingText texts={rotate} effect="slide" direction="up" highlight highlightColor={C.brand}
                 staggerFrom="last" staggerDuration={0.018} rotationInterval={2600} splitLevelClassName="rt-split" />
             </div>
           )}
@@ -167,4 +167,71 @@ export function useSeen() {
   const seen = useRef(new Set()), first = useRef(true);
   useEffect(() => { first.current = false; });
   return id => { if (seen.current.has(id)) return false; seen.current.add(id); return !first.current; };
+}
+
+
+// ---------- guided walkthrough ----------
+// steps: [{ sel: 'css selector', text: 'what it does', tab?: 'tab id to open first', title?: 'short name' }]
+// An animated cursor glides to the element, the page zooms in on it, a click ring plays and a caption explains it.
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+export function Tour({ steps, setTab, label = 'How this screen works' }) {
+  const [on, setOn] = useState(false);
+  const [i, setI] = useState(0);
+  const [cur, setCur] = useState({ x: innerWidth - 120, y: 90 });
+  const [spot, setSpot] = useState(null);
+  const [cap, setCap] = useState(null);
+  const [ring, setRing] = useState(0);
+  const run = useRef(0);
+  const stop = () => { run.current++; setOn(false); setSpot(null); setCap(null); zoom(null); };
+  const K = 1.16;
+  // zooms the page body around the element; returns where the element will sit once the zoom has finished
+  function zoom(r, el) {
+    const st = document.getElementById('tour-stage'); if (!st) return r;
+    if (!r || !st.contains(el)) { st.style.transform = ''; return r; }   // only zoom into the page body
+    const base = st.getBoundingClientRect();                           // unscaled box (transform is cleared first)
+    const ox = r.left + r.width / 2 - base.left, oy = r.top + r.height / 2 - base.top;
+    st.style.transformOrigin = `${ox}px ${oy}px`; st.style.transform = `scale(${K})`;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;         // the origin stays put; the box grows around it
+    return { left: cx - (r.width * K) / 2, top: cy - (r.height * K) / 2, width: r.width * K, height: r.height * K,
+             right: cx + (r.width * K) / 2, bottom: cy + (r.height * K) / 2 };
+  }
+  async function show(k) {
+    const id = ++run.current; const s = steps[k]; setI(k);
+    setCap(null); zoom(null); setSpot(null); await sleepMs(60);
+    if (s.tab && setTab) { setTab(s.tab); await sleepMs(450); }
+    const el = document.querySelector(s.sel); if (!el || id !== run.current) return;
+    el.scrollIntoView({ block: 'center', behavior: 'instant' }); await sleepMs(120);
+    let r = el.getBoundingClientRect();
+    setCur({ x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2 }); await sleepMs(800);
+    if (id !== run.current) return;
+    setRing(n => n + 1); await sleepMs(250);
+    r = zoom(r, el); await sleepMs(780);
+    if (id !== run.current) return;
+    setSpot({ left: r.left - 6, top: r.top - 6, width: r.width + 12, height: r.height + 12 });
+    setCur({ x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2 });
+    const below = r.bottom + 170 < innerHeight;
+    setCap({ left: Math.max(12, Math.min(innerWidth - 400, r.left)), top: below ? r.bottom + 16 : Math.max(12, r.top - 150) });
+  }
+  useEffect(() => { if (on) show(0); document.documentElement.style.overflowX = on ? 'hidden' : ''; }, [on]);
+  useEffect(() => { const f = e => e.key === 'Escape' && stop(); addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
+  const next = () => (i + 1 < steps.length ? show(i + 1) : stop());
+  const s = steps[i];
+  return (
+    <>
+      <button className="tourbtn" onClick={() => setOn(true)}>{label}</button>
+      {on && <>
+        <div className="tour-veil" onClick={next} />
+        {spot && <div className="tour-spot" style={spot} />}
+        <div className="tour-ring go" key={ring} style={{ left: cur.x, top: cur.y }} />
+        <div className="tour-cursor" style={{ left: cur.x - 4, top: cur.y - 2 }}>
+          <svg viewBox="0 0 24 24"><path d="M4 2l15 9.2-6.4 1.4 3.7 7.4-2.9 1.4-3.7-7.5L4 18z" fill="#17191c" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" /></svg>
+        </div>
+        {cap && <div className="tour-cap" style={cap} onClick={e => e.stopPropagation()}>
+          <span className="n">{i + 1} / {steps.length}{s.title ? ` · ${s.title}` : ''}</span>
+          <span dangerouslySetInnerHTML={{ __html: s.text }} />
+          <div className="x"><button onClick={stop}>Close</button><button className="primary" onClick={next}>{i + 1 < steps.length ? 'Next' : 'Done'}</button></div>
+        </div>}
+      </>}
+    </>
+  );
 }
