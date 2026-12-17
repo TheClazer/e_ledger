@@ -168,16 +168,17 @@ R += bullets([
     f"against the default (€{N['co_save30_lo']} to {N['co_save30_hi']}/t in 2030).",
     f"<b>One real export run:</b> a {N['decl_lot_t']} t galvanised lot carrying {N['decl_lot_I']} t CO2e/t was declared at {N['decl_I']}: "
     f"€{N['decl_save_eur']:,} saved against the default on this lot alone.",
-    f"<b>Fast enough for every invoice:</b> {min(N['prove'].values())/1000:.1f} to {max(N['prove'].values())/1000:.1f} s per proof on a laptop-class machine; "
-    "the closest multi-firm system takes 6.25 to 464 s.",
+    f"<b>Runs as a system:</b> registry, firm nodes, e-invoice bridge, planner and EU checker as separate programs; "
+    f"{N['sys']['passed']} of {N['sys']['passed'] + N['sys']['failed']} checks pass, crashes included. Invoice to buyer's book "
+    f"{N['sys']['drop_ms']/1000:.1f} s; EU check {N['sys']['eu_ms']:.0f} ms.",
     "<b>Limits:</b> a proof shows a figure traces to a verified plant figure, not that the plant figure is true; the EU's accredited "
     "verifier is still needed. EU values taken from secondary sources; demo keys from a single-party setup."])
 R += head(6, "Conclusion and next steps")
 R += [Paragraph("E-Ledger makes product carbon checkable across firms that do not trust each other, for about a second and 256 bytes per sale. "
                 "On India's real plant data a proven figure is worth more than €100 per tonne for most exported steel, and it is the only "
                 "correct option for processors that buy coil.", BODY),
-      Paragraph("<b>Next:</b> one node program per firm reading the GST e-invoice, the Phase 2 sourcing optimiser on proven values, "
-                "an EU-side checker page, a public setup ceremony for the keys, and a pilot on one real shipment.", BODY)]
+      Paragraph("<b>Next:</b> nodes at three real firms reading their own e-invoice exports, a public setup ceremony for the keys, "
+                "and a pilot on one real shipment.", BODY)]
 R += head(7, "References")
 refs = ["[1] Regulation (EU) 2023/956 (CBAM) and Implementing Regs. (EU) 2025/2620, 2025/2621.",
         "[2] MoEFCC, draft G.S.R. 517(E), CCTS emission intensity targets, 26 Jun 2026.",

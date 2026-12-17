@@ -153,7 +153,7 @@ for line in ["Abstract", "Chapter 1: Introduction", "    1.1 Overview, evolution
              "    3.5 Plant-level analysis on the CCTS gazette", "    3.6 Testing approach", "    3.7 Coding practices",
              "Chapter 4: Results and Discussion", "    4.1 End-to-end export of one GI coil lot", "    4.2 Attack tests",
              "    4.3 Proof size, speed and scale", "    4.4 What a proven value is worth at 239 plants", "    4.5 Processors that buy their steel",
-             "    4.6 Comparison with alternatives", "    4.7 Sustainability and cost analysis", "    4.8 Limitations",
+             "    4.6 Comparison with alternatives", "    4.7 Sustainability and cost analysis", "    4.8 The whole chain as separate programs", "    4.9 Limitations",
              "Chapter 5: Conclusion and Future Scope", "References", "Appendix A: Draft paper",
              "Appendix B: Target journals", "Appendix C: Evidence ledger (claim, script, source)", "Appendix D: Sustain X rubric map"]:
     p = doc.add_paragraph(line); p.paragraph_format.space_after = Pt(1)
@@ -190,8 +190,9 @@ B([("Phase 2 (E-Ledger / CarbonShift): ", "a CBAM cost calculator and a sourcing
     "default values, mark-ups and benchmarks [11]."),
    ("Final phase, step 2 (proof): ", "replaced trusted numbers with proofs. Six proof rules (issue, process, sell, green claim, year close, "
     "export declaration) written as Circom circuits, a registry that checks them, and firm wallets that make them."),
-   ("Final phase, step 3 (system, in progress): ", "one node program per firm, a bridge that reads GST e-invoice JSON, the Phase 2 sourcing "
-    "optimiser rebuilt on proven values, and an EU-side checker page.")])
+   ("Final phase, step 3 (system): ", "the chain run as separate programs: one node per firm, a bridge that reads GST e-invoice JSON, "
+    "a coil-sourcing planner that buys on proven values (the Phase 2 optimiser idea, rewritten because its code was not available), and an "
+    "EU-side checker.")])
 
 H("1.1.3 Significance and SDG alignment", 3)
 P("SDG 9, target 9.4, asks industries to become cleaner and more resource-efficient, measured by CO2 emitted per unit of value added "
@@ -477,7 +478,28 @@ P("Adoption path: (1) one mill, one coater and one exporter run nodes on a real 
   "the existing free-text attribute field of the GST e-invoice, so no schema change is needed to start; (4) a multi-party trusted setup "
   "ceremony replaces our single-party demo keys before any real use.")
 
-H("4.8 Limitations", 2)
+H("4.8 The Whole Chain as Separate Programs", 2)
+SY = N["sys"]
+P(f"The registry, each firm's node, the e-invoice bridge, the planner and the EU checker were then run as separate programs that talk over HTTP, "
+  f"with the real plant list and certificates loaded. A system test of {SY['passed'] + SY['failed']} checks passed {SY['passed']} and failed "
+  f"{SY['failed']} (results/system_test.json, 17 Dec 2026).")
+T(["Step", "Measured", "What it shows"], [
+  ["Planner (linear program, HiGHS [18])", f"solve {SY['solve_ms']} ms; quotes with claim proofs checked in {SY['quote_ms']/1000:.1f} s",
+   f"buys {SY['buy'][0].split(' t ')[0]} t and {SY['buy'][1].split(' t ')[0]} t of proven coil over a cheaper unproven offer"],
+  ["Order to coil in the coater's book", f"{SY['order_ms']/1000:.1f} s", "invoice, bridge, proof, registry and delivery in one pass"],
+  ["E-invoice file dropped to buyer's book", f"{SY['drop_ms']/1000:.1f} s", "the bridge turns a GST e-invoice JSON into a sale proof"],
+  ["Galvanising proof (1,050 t in, 1,000 t GI out)", f"{SY['process_ms']/1000:.1f} s", f"GI carries {SY['gi']} t CO2e/t"],
+  ["Export declaration proof", f"{SY['declare_ms']} ms", f"declared at {SY['declared']} t/t"],
+  ["EU checker", f"{SY['eu_ms']} ms", "green tick; red cross when the file is edited to 1.5; sees no mill, price or upstream volume"],
+  ["Registry down", f"replay of {SY['replayed']} entries in {SY['replay_ms']} ms", "firms keep proving and queue; queue drains after restart"],
+  ["Node killed just after acceptance", f"reconciled in {SY['reconcile_ms']} ms", "the entry is applied once; no lot lost or doubled"],
+], "System test of the chain as separate programs", widths=[5.0, 4.6, 6.4], size=9)
+P(f"On this order the declared figure costs €{SY['proven_eur']}/t in CBAM against €{SY['default_eur']}/t on India's default: "
+  f"€{SY['save_eur']:,} (Rs {SY['save_lakh']} lakh) saved on {SY['t']:,} t. Four cheats run against the live nodes were refused: editing a "
+  "firm's own book, declaring below the carried figure, declaring the same lot on a second shipping bill, and selling more than a lot holds. "
+  "The registry log holds only hashes: no firm names, GSTINs, prices or tonnes.")
+
+H("4.9 Limitations", 2)
 B(["A proof shows that every figure traces back to a verified plant figure. It does not show that the plant figure is true, and it is not an "
    "EU-accredited verification; the CBAM site visit and verifier opinion are still required.",
    "EU default values and benchmarks were read from secondary sources because the official journal site was unreachable from our build "
@@ -486,8 +508,7 @@ B(["A proof shows that every figure traces back to a verified plant figure. It d
    "The gazette is a draft with baseline-year figures; plant figures for a given export year will differ.",
    "The proving keys come from a single-party setup. Anyone holding the setup secret could forge proofs; a real deployment needs a "
    "multi-party ceremony.",
-   "The separate node per firm, the e-invoice bridge, the sourcing optimiser on proven values and the EU checker page were being built at the "
-   "time of writing; this report measures the registry, wallets and circuits.",
+   "The separate programs were tested on one machine; they have not yet run across firms on different networks.",
    "No industry stakeholder has yet tested the system; the need is supported by published sector evidence [17], [22], not by our own interviews."])
 BR()
 
@@ -501,18 +522,16 @@ B([("A working zero-knowledge carbon ledger with six rules, ", "including the ne
    ("Measured value on real data: ", f"a proven figure beats India's default at {N['beats26']} of {N['pools']} plants (€{N['ow26']}/t output-weighted, 2026); "
     f"for coaters on bought coil, the carried figure saves €{N['co_save26_lo']} to €{N['co_save26_hi']}/t and fixes an understatement of "
     f"€{N['co_under_lo']} to €{N['co_under_hi']}/t."),
+   ("Runs as a system: ", f"registry, firm nodes, e-invoice bridge, planner and EU checker as separate programs; {N['sys']['passed']} of "
+    f"{N['sys']['passed'] + N['sys']['failed']} system checks pass, including registry and node crashes."),
    ("Honest scope: ", "the system feeds the accredited verifier; it does not replace it.")])
 H("5.2 Real-world Applicability", 2)
 P("The first users are Indian processors and exporters of flat steel to the EU, who today choose between understating and paying the default; "
   "the EU importers who must sign the declaration; and India's certification and CCTS bodies, who could run the registry. The same rules work for "
   "aluminium and cement, whose processors face the same gap, and for India's green steel stars, where the green claim rule already applies.")
 H("5.3 Future Roadmap", 2)
-NUM([("Separate node per firm: ", "each firm as its own program with its own key store and an HTTP interface (POST /receive, POST /invoice), "
-      "with a crash test that kills a node mid-sale."),
-     ("E-invoice bridge: ", "watch a folder of GST e-invoice JSON and generate the sale proof from each invoice automatically."),
-     ("Sourcing optimiser on proven values: ", "the Phase 2 CarbonShift optimiser (linear programming with HiGHS [18]) choosing suppliers on proven "
-      "rather than typed figures, and pricing the 2026 to 2034 CBAM path."),
-     ("EU checker page: ", "a static page that checks a declaration proof against the registry from the EU side."),
+NUM([("Nodes across real networks: ", "run the firm nodes on separate machines at three firms, reading their own ERP e-invoice exports."),
+     ("Planner on the full CBAM path: ", "price the 2026 to 2034 free-allocation phase-out inside the planner, not only 2026."),
      ("Multi-party setup and audit: ", "a public ceremony for the proving keys and an external review of the circuits."),
      ("Pilot: ", "one real mill-coater-exporter chain on one shipment, run alongside the normal CBAM paperwork.")])
 

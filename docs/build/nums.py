@@ -39,3 +39,15 @@ N = dict(
     price=75.32, fx=100.75, share=0.9, audit_eur=15000, default_india=4.28,
 )
 ATTACKS = B["attacks"]
+
+# whole chain run as separate programs (registry, firm nodes, e-invoice bridge, planner, EU checker)
+_ST = J("results/system_test.json"); _S = _ST["numbers"]
+SYS = dict(passed=_ST["passed"], failed=_ST["failed"], solve_ms=_S["plan"]["solveMs"], quote_ms=_S["plan"]["quoteMs"],
+           claim_ms=_S["plan"]["claimCheckMs"], buy=_S["plan"]["buy"], plan_save_lakh=_S["plan"]["saveInrPerT"] * 1000 / 1e5,
+           order_ms=_S["orderToReceiptMs"], bridge_ms=_S["invoiceToLedgerMs"], drop_ms=_S["fileDropToReceiptMs"],
+           process_ms=_S["processProveMs"], declare_ms=_S["declareProveMs"], eu_ms=_S["euVerifyMs"], gi=_S["giIntensity"],
+           declared=_S["cbam"]["declared"], t=_S["cbam"]["tonnes"], default_eur=_S["cbam"]["defaultEurT"], proven_eur=_S["cbam"]["provenEurT"],
+           save_eur=_S["cbam"]["saveEur"], save_lakh=_S["cbam"]["saveInrLakh"], replay_ms=_S["registryRestart"]["replayMs"],
+           replayed=_S["registryRestart"]["entriesReplayed"], reg_verify_ms=_S["registry"]["meanVerifyMs"], offline_ms=_S["offlineDeclareMs"],
+           reconcile_ms=next(int(c["detail"].split()[0]) for c in _ST["checks"] if c["name"].startswith("Node killed after")))
+N["sys"] = SYS

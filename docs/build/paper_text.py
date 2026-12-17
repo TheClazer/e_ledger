@@ -119,6 +119,12 @@ PAPER = [
           f"{N['co_save26_hi']}/t against the default in 2026 and EUR {N['co_save30_lo']} to {N['co_save30_hi']}/t in 2030. In an end-to-end "
           f"run, a {N['decl_lot_t']} t galvanised lot carrying {N['decl_lot_I']} t/t was declared at {N['decl_I']}: EUR {N['decl_proven']}/t "
           f"against EUR {N['decl_default']}/t on the default."),
+    ("p", f"System test: the registry, firm nodes, a GST e-invoice bridge, a linear-programming coil planner (HiGHS [18]) and an EU-side "
+          f"checker were run as separate programs. {N['sys']['passed']} of {N['sys']['passed'] + N['sys']['failed']} checks passed: an e-invoice "
+          f"file reaches the buyer's book in {N['sys']['drop_ms']/1000:.1f} s, the EU check takes {N['sys']['eu_ms']} ms, a registry crash is "
+          f"recovered by replaying its log ({N['sys']['replay_ms']} ms) while firms keep proving, and a node killed after acceptance applies "
+          f"its entry exactly once. The planned 1,000 t GI order declared at {N['sys']['declared']} t/t costs EUR {N['sys']['proven_eur']}/t "
+          f"against EUR {N['sys']['default_eur']}/t on the default."),
     ("h", "VII. Discussion and Limitations"),
     ("p", "The savings come from verified plant data; E-Ledger's contribution is that such data reaches the declaration through processors "
           "without disclosure, cannot be lowered, and cannot be reused. The registry does not replace the accredited verifier or its site "
@@ -128,8 +134,8 @@ PAPER = [
     ("h", "VIII. Conclusion"),
     ("p", "Zero-knowledge proofs make product carbon checkable across a chain of firms that do not trust each other, at a cost of about a "
           "second and 256 bytes per sale. On India's real plant data, carrying a proven figure is worth more than a hundred euros per tonne "
-          "for most exported steel and is the only correct option for processors that buy coil. Next: one node per firm on the GST e-invoice, "
-          "a pilot shipment, and a public setup ceremony."),
+          "for most exported steel and is the only correct option for processors that buy coil. The chain already runs as separate programs; next "
+          "are nodes at real firms, a pilot shipment, and a public setup ceremony."),
     ("h", "References"),
     ("p", "As in the report's reference list [1] to [25]."),
 ]
@@ -153,14 +159,15 @@ LEDGER = [
     ["Proof size", f"{N['proof_bytes']} bytes", "same", "Groth16 on BN254"],
     ["Attack tests", f"{N['attack_tries']} tries, {N['attack_through']} through", "bash test.sh", "results/bench.json"],
     ["Declaration test", f"EUR {N['decl_save_eur']:,} saved on {N['decl_lot_t']} t", "node scripts/test_declare.mjs", "lib/cbam.mjs"],
+    ["System test (separate programs)", f"{N['sys']['passed']} of {N['sys']['passed'] + N['sys']['failed']} checks pass", "node tests/system_test.mjs", "results/system_test.json"],
     ["CBAM price and rate", f"EUR {N['price']}; {N['fx']} INR/EUR", "lib/cbam.mjs", "Q1 and Q2 2026 CBAM prices; ECB 7 Dec 2026"],
 ]
 
 RUBRIC = [
     ["SDG alignment and problem relevance (10)", "SDG 9.4 (CO2 per unit value added) and 13.2 (climate measures in policy). Affected users named: exporters, processors, EU importers, regulators. Urgency: CBAM payments from 2027 on 2026 imports. Sector evidence: Down To Earth on MSME costs, Argus/Sandbag on export exposure. Our own stakeholder interviews are still to be done.", "Ch. 1.1.3, 1.3"],
     ["Innovation and impact (20)", "First system that carries a proven figure across firms to the CBAM declaration with conservation and no double use; measured value on 239 real plants and 6 coaters.", "Ch. 1.2, 4.4 to 4.6"],
-    ["Technical excellence and prototype (30)", "Six working proof rules, registry, wallets, browser demo; 102 attack tries plus 4 declaration cheats, none through; timing and size measured.", "Ch. 2 to 4.3"],
-    ["Feasibility, scalability, sustainability (20)", "Runs on office laptops; one small registry server; open source; adoption path through the GST e-invoice and NISST; limits stated.", "Ch. 4.7, 4.8"],
+    ["Technical excellence and prototype (30)", "Six working proof rules, registry, firm nodes, e-invoice bridge, planner, EU checker, browser demo; 29 of 29 system checks; 102 attack tries plus 4 declaration cheats, none through; timing and size measured.", "Ch. 2 to 4.3"],
+    ["Feasibility, scalability, sustainability (20)", "Runs on office laptops; one small registry server; open source; adoption path through the GST e-invoice and NISST; limits stated.", "Ch. 4.7 to 4.9"],
     ["Presentation, teamwork, demo (20)", "Live demo: issue, process, sell, declare, and a cheat being stopped; poster and slides.", "Poster, demo"],
     ["Paper and submission (20)", "Draft paper in IEEE article order; Q1 target Journal of Cleaner Production.", "Appendix A, B"],
 ]
